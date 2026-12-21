@@ -15,9 +15,9 @@
   try {
     if (maplibregl.getRTLTextPluginStatus?.() === "unavailable") {
       maplibregl.setRTLTextPlugin(
-        "https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.2.3/dist/mapbox-gl-rtl-text.js",
+        "https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-rtl-text@0.2.3/dist/mapbox-gl-rtl-text.js",
         null,
-        true // נטען רק כשמופיע טקסט RTL
+        false // טעינה מיידית: בטעינה עצלה התוויות נוצרות לפני שהתוסף מגיע והאותיות מתהפכות
       );
     }
   } catch (e) { /* בלי התוסף המפה עדיין עובדת, רק סדר האותיות בתוויות עלול להתהפך */ }

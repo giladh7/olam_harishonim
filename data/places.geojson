@@ -1,0 +1,425 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.215,
+          37.075
+        ]
+      },
+      "properties": {
+        "place_id": "place_nisibis",
+        "name_he": "נציבין",
+        "name_en": "Nisibis",
+        "region_he": "אחר",
+        "modern_name": "נוסייבין, טורקיה",
+        "identification_note": "זיהוי מקובל",
+        "location_confidence": "medium",
+        "tenure_count": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.833,
+          32.083
+        ]
+      },
+      "properties": {
+        "place_id": "place_bnei-brak",
+        "name_he": "בני ברק",
+        "name_en": "Bnei Brak",
+        "region_he": "ארץ ישראל",
+        "modern_name": "אזור בני ברק/אבן אבראק",
+        "identification_note": "זיהוי מקובל בקירוב",
+        "location_confidence": "medium",
+        "tenure_count": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.9,
+          32.5
+        ]
+      },
+      "properties": {
+        "place_id": "place_caesarea",
+        "name_he": "קיסריה",
+        "name_en": "Caesarea",
+        "region_he": "ארץ ישראל",
+        "modern_name": "קיסריה",
+        "identification_note": "זיהוי ודאי",
+        "location_confidence": "high",
+        "tenure_count": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "place_id": "place_galilee",
+        "name_he": "גליל",
+        "name_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "modern_name": "גליל (אזור)",
+        "identification_note": "שיוך אזורי כללי, לא עיר מסוימת",
+        "location_confidence": "low",
+        "tenure_count": 15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.2137,
+          31.7683
+        ]
+      },
+      "properties": {
+        "place_id": "place_jerusalem",
+        "name_he": "ירושלים",
+        "name_en": "Jerusalem",
+        "region_he": "ארץ ישראל",
+        "modern_name": "ירושלים",
+        "identification_note": "זיהוי ודאי",
+        "location_confidence": "high",
+        "tenure_count": 8
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.895,
+          31.951
+        ]
+      },
+      "properties": {
+        "place_id": "place_lod",
+        "name_he": "לוד",
+        "name_en": "Lod",
+        "region_he": "ארץ ישראל",
+        "modern_name": "לוד",
+        "identification_note": "זיהוי ודאי",
+        "location_confidence": "high",
+        "tenure_count": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.279,
+          32.753
+        ]
+      },
+      "properties": {
+        "place_id": "place_sepphoris",
+        "name_he": "ציפורי",
+        "name_en": "Sepphoris",
+        "region_he": "ארץ ישראל",
+        "modern_name": "ציפורי",
+        "identification_note": "זיהוי ודאי",
+        "location_confidence": "high",
+        "tenure_count": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.531,
+          32.795
+        ]
+      },
+      "properties": {
+        "place_id": "place_tiberias",
+        "name_he": "טבריה",
+        "name_en": "Tiberias",
+        "region_he": "ארץ ישראל",
+        "modern_name": "טבריה",
+        "identification_note": "זיהוי ודאי",
+        "location_confidence": "high",
+        "tenure_count": 14
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.213,
+          32.805
+        ]
+      },
+      "properties": {
+        "place_id": "place_usha",
+        "name_he": "אושא",
+        "name_en": "Usha",
+        "region_he": "ארץ ישראל",
+        "modern_name": "ח'רבת אושא ליד שפרעם",
+        "identification_note": "זיהוי מקובל",
+        "location_confidence": "medium",
+        "tenure_count": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.739,
+          31.878
+        ]
+      },
+      "properties": {
+        "place_id": "place_yavneh",
+        "name_he": "יבנה",
+        "name_en": "Yavneh",
+        "region_he": "ארץ ישראל",
+        "modern_name": "יבנה",
+        "identification_note": "זיהוי מקובל",
+        "location_confidence": "medium",
+        "tenure_count": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0,
+          33.0
+        ]
+      },
+      "properties": {
+        "place_id": "place_amotzia",
+        "name_he": "אמוציא",
+        "name_en": "Amotzia",
+        "region_he": "בבל",
+        "modern_name": "בבל (לא מזוהה)",
+        "identification_note": "מקום לא מזוהה; נקודה כללית בבבל",
+        "location_confidence": "low",
+        "tenure_count": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.366,
+          33.315
+        ]
+      },
+      "properties": {
+        "place_id": "place_baghdad",
+        "name_he": "בגדאד",
+        "name_en": "Baghdad",
+        "region_he": "בבל",
+        "modern_name": "בגדאד",
+        "identification_note": "זיהוי ודאי",
+        "location_confidence": "high",
+        "tenure_count": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.72,
+          33.44
+        ]
+      },
+      "properties": {
+        "place_id": "place_bei-chatim",
+        "name_he": "בי חתים",
+        "name_en": "Bei Chatim",
+        "region_he": "בבל",
+        "modern_name": "סביבות נהרדעא (לפי האגרת)",
+        "identification_note": "מיקום מדויק לא ידוע",
+        "location_confidence": "low",
+        "tenure_count": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.58,
+          33.09
+        ]
+      },
+      "properties": {
+        "place_id": "place_mahoza",
+        "name_he": "מחוזא",
+        "name_en": "Mahoza",
+        "region_he": "בבל",
+        "modern_name": "ליד קטסיפון העתיקה",
+        "identification_note": "זיהוי מקובל בקירוב",
+        "location_confidence": "medium",
+        "tenure_count": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7,
+          33.42
+        ]
+      },
+      "properties": {
+        "place_id": "place_nehardea",
+        "name_he": "נהרדעא",
+        "name_en": "Nehardea",
+        "region_he": "בבל",
+        "modern_name": "אזור אנבאר/פלוג'ה על הפרת",
+        "identification_note": "זיהוי שנוי במחלוקת; נקודה מקורבת על הפרת",
+        "location_confidence": "medium",
+        "tenure_count": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.35,
+          32.4
+        ]
+      },
+      "properties": {
+        "place_id": "place_neresh",
+        "name_he": "נרש",
+        "name_en": "Neresh",
+        "region_he": "בבל",
+        "modern_name": "אזור סורא",
+        "identification_note": "מיקום מדויק לא ידוע; נקודה מקורבת",
+        "location_confidence": "low",
+        "tenure_count": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.32,
+          33.43
+        ]
+      },
+      "properties": {
+        "place_id": "place_piruz-shapur",
+        "name_he": "פירוז שאבור",
+        "name_en": "Piruz Shapur",
+        "region_he": "בבל",
+        "modern_name": "אנבאר על הפרת",
+        "identification_note": "זיהוי מקובל",
+        "location_confidence": "medium",
+        "tenure_count": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.784,
+          33.359
+        ]
+      },
+      "properties": {
+        "place_id": "place_pumbedita",
+        "name_he": "פומבדיתא",
+        "name_en": "Pumbedita",
+        "region_he": "בבל",
+        "modern_name": "פלוג'ה",
+        "identification_note": "זיהוי מקובל בקירוב, שנוי במחלוקת בפרטים",
+        "location_confidence": "medium",
+        "tenure_count": 74
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.65,
+          33.45
+        ]
+      },
+      "properties": {
+        "place_id": "place_rov",
+        "name_he": "רוב",
+        "name_en": "Rov",
+        "region_he": "בבל",
+        "modern_name": "סביבות נהרדעא (לפי האגרת)",
+        "identification_note": "מיקום מדויק לא ידוע",
+        "location_confidence": "low",
+        "tenure_count": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9,
+          33.3
+        ]
+      },
+      "properties": {
+        "place_id": "place_shilhi",
+        "name_he": "שלחי",
+        "name_en": "Shilhi",
+        "region_he": "בבל",
+        "modern_name": "אזור נהרדעא",
+        "identification_note": "מיקום מדויק לא ידוע; נקודה מקורבת",
+        "location_confidence": "low",
+        "tenure_count": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.43,
+          32.48
+        ]
+      },
+      "properties": {
+        "place_id": "place_sura-mata-mehasia",
+        "name_he": "סורא / מתא מחסיא",
+        "name_en": "Sura / Mata Mehasia",
+        "region_he": "בבל",
+        "modern_name": "אזור חילה, דרומית לבגדאד",
+        "identification_note": "זיהוי מקורב; סורא ומתא מחסיא סמוכות זו לזו",
+        "location_confidence": "medium",
+        "tenure_count": 51
+      }
+    }
+  ]
+}

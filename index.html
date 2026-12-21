@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>מפת הדורות — אגרת רב שרירא גאון</title>
+  <link href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css" rel="stylesheet" />
+  <link href="src/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <aside id="panel">
+    <h1>מפת הדורות</h1>
+    <p class="sub">השתלשלות התורה שבעל פה לפי אגרת רב שרירא גאון</p>
+
+    <div class="year-row">
+      <button id="play" type="button" aria-label="הפעל ציר זמן">▶</button>
+      <div>
+        <div id="year-label">שנת 200</div>
+        <div id="active-label"></div>
+      </div>
+    </div>
+    <input id="year" type="range" min="-60" max="1038" step="1" value="200" />
+    <div class="ticks"><span>60 לפנה״ס</span><span>500</span><span>1038</span></div>
+
+    <h2>תקופות</h2>
+    <div id="periods"></div>
+
+    <h2>שכבות</h2>
+    <label><input type="checkbox" id="toggle-transitions" checked /> מעברי מרכזים (קשתות)</label>
+    <label><input type="checkbox" id="toggle-places" checked /> תוויות מקומות</label>
+
+    <h2>פעילים בשנה הנבחרת</h2>
+    <ul id="active-list"></ul>
+
+    <p class="note">התאריכים והמיקומים מקורבים. פירוט רמות הוודאות בחבילת הנתונים (date_confidence / location_confidence).</p>
+  </aside>
+
+  <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+  <script src="src/config.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

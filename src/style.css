@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
+#map { position: fixed; inset: 0; }
+
+#panel {
+  position: fixed; top: 12px; inset-inline-start: 12px; width: 300px;
+  max-height: calc(100vh - 24px); overflow-y: auto;
+  background: rgba(255,255,255,.95); border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.25); padding: 16px; z-index: 2;
+}
+#panel h1 { margin: 0; font-size: 20px; }
+#panel h2 { margin: 16px 0 6px; font-size: 14px; color: #444; }
+.sub { margin: 4px 0 12px; color: #555; font-size: 13px; }
+.year-row { display: flex; align-items: center; gap: 12px; }
+#play {
+  width: 40px; height: 40px; border-radius: 50%; border: 0;
+  background: #315f9e; color: #fff; font-size: 16px; cursor: pointer;
+}
+#year-label { font-size: 18px; font-weight: 700; }
+#active-label { font-size: 13px; color: #555; }
+#year { width: 100%; margin-top: 10px; }
+.ticks { display: flex; justify-content: space-between; font-size: 11px; color: #777; }
+#panel label { display: block; padding: 3px 0; font-size: 14px; cursor: pointer; }
+.dot {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  margin-inline-end: 6px; vertical-align: middle;
+}
+#active-list { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+#active-list li { padding: 5px 4px; border-bottom: 1px solid #eee; cursor: pointer; }
+#active-list li:hover { background: #f2f6fb; }
+#active-list .years { color: #888; font-size: 11px; }
+.note { font-size: 11px; color: #888; margin-top: 14px; }
+
+@media (max-width: 640px) {
+  #panel { width: calc(100vw - 24px); max-height: 46vh; }
+}

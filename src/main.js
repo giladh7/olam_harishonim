@@ -9,6 +9,7 @@
     playing: false,
     timer: null,
     tenures: [],
+    cities: {},
   };
 
   // תוויות בעברית/ערבית דורשות תוסף RTL (בגרסאות MapLibre שלפני 6.9)
@@ -74,20 +75,60 @@
     document.getElementById("active-list").innerHTML = active.map((f) => {
       const p = f.properties;
       const color = cfg.periods.find((x) => x.name_he === p.period_he)?.color || "#666";
-      return `<li data-lon="${f.geometry.coordinates[0]}" data-lat="${f.geometry.coordinates[1]}">
+      return `<li data-lon="${f.geometry.coordinates[0]}" data-lat="${f.geometry.coordinates[1]}" data-place="${p.place_id || ""}">
         <span class="dot" style="background:${color}"></span>
         <b>${p.name_he}</b> · ${p.role_he} · ${p.place_he}
         <span class="years">${p.year_start_ce}–${p.year_end_ce}</span></li>`;
     }).join("");
     document.querySelectorAll("#active-list li").forEach((li) => {
-      li.addEventListener("click", () =>
-        map.flyTo({ center: [+li.dataset.lon, +li.dataset.lat], zoom: 7 }));
+      li.addEventListener("click", () => {
+        map.flyTo({ center: [+li.dataset.lon, +li.dataset.lat], zoom: 7 });
+        if (li.dataset.place) openCityCard(li.dataset.place);
+      });
     });
+  }
+
+
+  // --- כרטיס עיר: אילוסטרציה + פרטים מ־data/cities.json ---
+  function esc(t) {
+    return String(t ?? "").replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function openCityCard(placeId) {
+    const c = state.cities[placeId];
+    const el = document.getElementById("city-card");
+    if (!c || !el) return;
+    const imgs = c.illustration == null ? []
+      : Array.isArray(c.illustration) ? c.illustration : [c.illustration];
+    const caps = Array.isArray(c.illustration_caption_he)
+      ? c.illustration_caption_he : [c.illustration_caption_he || ""];
+    const confHe = { high: "ביטחון גבוה", medium: "ביטחון בינוני", low: "ביטחון נמוך" }[c.confidence] || "";
+    el.innerHTML = `
+      <button id="city-close" type="button" aria-label="סגור כרטיס עיר">✕</button>
+      <h2>${esc(c.name_he)}</h2>
+      <div class="city-period">${esc(c.period_label || "")}</div>
+      ${imgs.map((src, i) => `<figure><img src="${esc((window.CITY_IMAGES || {})[src.split("/").pop().replace(/\.[^.]+$/, "")] || src)}" alt="אילוסטרציה של ${esc(c.name_he)}" loading="lazy" />
+        <figcaption>${esc(caps[i] || "")}</figcaption></figure>`).join("")}
+      ${imgs.length === 0 ? `<p class="city-noimg">אין אילוסטרציה — המקום לא מזוהה בוודאות.</p>` : ""}
+      <dl>
+        <dt>אכלוס יהודי</dt><dd>${esc(c.jewish_presence || "")}</dd>
+        <dt>מרכז תורה</dt><dd>${esc(c.torah_center_years || "")}</dd>
+      </dl>
+      <p>${esc(c.summary_he || "")}</p>
+      <ul>${(c.key_facts || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+      <p class="city-uncertainty">${esc(confHe)}${c.uncertainty_note ? " · " + esc(c.uncertainty_note) : ""}</p>
+      ${(c.sources || []).length ? `<p class="city-sources">מקורות: ${c.sources.map((u, i) =>
+        `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ")}</p>` : ""}`;
+    el.hidden = false;
+    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    document.getElementById("city-close").addEventListener("click", () => { el.hidden = true; });
   }
 
   map.on("load", async () => {
     const tenures = await (await fetch(cfg.data.tenures)).json();
     state.tenures = tenures.features;
+    try { state.cities = await (await fetch(cfg.data.cities)).json(); }
+    catch (e) { console.warn("cities.json failed to load", e); }
 
     map.addSource("places", { type: "geojson", data: cfg.data.places });
     map.addSource("tenures", { type: "geojson", data: tenures });
@@ -143,15 +184,18 @@
           <small>מקור: אגרת רב שרירא, פסקה ${p.source_paragraph}</small></div>`)
         .addTo(map);
     });
-    map.on("click", "places", (e) => {
+    const onPlaceClick = (e) => {
       const p = e.features[0].properties;
+      if (state.cities[p.place_id]) { openCityCard(p.place_id); return; }
       new maplibregl.Popup({ offset: 10 })
         .setLngLat(e.lngLat)
         .setHTML(`<div dir="rtl"><b>${p.name_he}</b> (${p.name_en})<br>
           ${p.modern_name}<br><small>${p.identification_note}</small></div>`)
         .addTo(map);
-    });
-    for (const layer of ["tenures", "places"]) {
+    };
+    map.on("click", "places", onPlaceClick);
+    map.on("click", "place-labels", onPlaceClick);
+    for (const layer of ["tenures", "places", "place-labels"]) {
       map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
       map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
     }

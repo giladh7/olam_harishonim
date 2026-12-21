@@ -16,8 +16,8 @@
         "name_en": "Nisibis",
         "region_he": "אחר",
         "modern_name": "נוסייבין, טורקיה",
-        "identification_note": "זיהוי מקובל",
-        "location_confidence": "medium",
+        "identification_note": "זיהוי ודאי: נוסייבין",
+        "location_confidence": "high",
         "tenure_count": 1
       }
     },
@@ -26,8 +26,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          34.833,
-          32.083
+          34.828,
+          32.037
         ]
       },
       "properties": {
@@ -35,8 +35,8 @@
         "name_he": "בני ברק",
         "name_en": "Bnei Brak",
         "region_he": "ארץ ישראל",
-        "modern_name": "אזור בני ברק/אבן אבראק",
-        "identification_note": "זיהוי מקובל בקירוב",
+        "modern_name": "תל בני ברק (אבן אבראק), דרומית לעיר המודרנית",
+        "identification_note": "התל העתיק, לא העיר המודרנית; זיהוי מקובל בקירוב",
         "location_confidence": "medium",
         "tenure_count": 1
       }
@@ -78,7 +78,7 @@
         "modern_name": "גליל (אזור)",
         "identification_note": "שיוך אזורי כללי, לא עיר מסוימת",
         "location_confidence": "low",
-        "tenure_count": 15
+        "tenure_count": 44
       }
     },
     {
@@ -138,7 +138,7 @@
         "modern_name": "ציפורי",
         "identification_note": "זיהוי ודאי",
         "location_confidence": "high",
-        "tenure_count": 4
+        "tenure_count": 7
       }
     },
     {
@@ -166,8 +166,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          35.213,
-          32.805
+          35.1467,
+          32.7994
         ]
       },
       "properties": {
@@ -186,8 +186,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          34.739,
-          31.878
+          34.748,
+          31.866
         ]
       },
       "properties": {
@@ -238,7 +238,7 @@
         "modern_name": "בגדאד",
         "identification_note": "זיהוי ודאי",
         "location_confidence": "high",
-        "tenure_count": 5
+        "tenure_count": 17
       }
     },
     {
@@ -266,8 +266,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.58,
-          33.09
+          44.554,
+          33.098
         ]
       },
       "properties": {
@@ -275,7 +275,7 @@
         "name_he": "מחוזא",
         "name_en": "Mahoza",
         "region_he": "בבל",
-        "modern_name": "ליד קטסיפון העתיקה",
+        "modern_name": "וה־ארדשיר, מול קטסיפון על החידקל",
         "identification_note": "זיהוי מקובל בקירוב",
         "location_confidence": "medium",
         "tenure_count": 6
@@ -296,9 +296,9 @@
         "name_en": "Nehardea",
         "region_he": "בבל",
         "modern_name": "אזור אנבאר/פלוג'ה על הפרת",
-        "identification_note": "זיהוי שנוי במחלוקת; נקודה מקורבת על הפרת",
-        "location_confidence": "medium",
-        "tenure_count": 7
+        "identification_note": "זיהוי שנוי במחלוקת; נקודה מקורבת על הפרת באזור אנבאר־פלוג'ה, בחפיפת זיהוי אפשרית עם פומבדיתא/פירוז שאבור",
+        "location_confidence": "low",
+        "tenure_count": 9
       }
     },
     {
@@ -306,8 +306,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.35,
-          32.4
+          44.6,
+          31.75
         ]
       },
       "properties": {
@@ -315,8 +315,8 @@
         "name_he": "נרש",
         "name_en": "Neresh",
         "region_he": "בבל",
-        "modern_name": "אזור סורא",
-        "identification_note": "מיקום מדויק לא ידוע; נקודה מקורבת",
+        "modern_name": "כ־20 ק\"מ דרום־מזרחית לסורא (זיהוי אופנהיימר), דרום בבל",
+        "identification_note": "מיקום מדויק לא ידוע; הנקודה הוזזה לכ־31.75, 44.60, דרום־מזרחית לסורא, בהתאם לזיהוי המצוטט (כ־20 ק\"מ דרום־מזרחית לסורא, אופנהיימר) — אי־ודאות גבוהה, ודאות מיקום low",
         "location_confidence": "low",
         "tenure_count": 1
       }
@@ -326,8 +326,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.32,
-          33.43
+          43.717,
+          33.375
         ]
       },
       "properties": {
@@ -335,9 +335,9 @@
         "name_he": "פירוז שאבור",
         "name_en": "Piruz Shapur",
         "region_he": "בבל",
-        "modern_name": "אנבאר על הפרת",
-        "identification_note": "זיהוי מקובל",
-        "location_confidence": "medium",
+        "modern_name": "אנבאר ליד פלוג'ה על הפרת",
+        "identification_note": "זיהוי מקובל: אנבאר ליד פלוג'ה; חפיפת זיהוי אפשרית עם נהרדעא/פומבדיתא באזור אנבאר־פלוג'ה",
+        "location_confidence": "high",
         "tenure_count": 3
       }
     },
@@ -356,9 +356,9 @@
         "name_en": "Pumbedita",
         "region_he": "בבל",
         "modern_name": "פלוג'ה",
-        "identification_note": "זיהוי מקובל בקירוב, שנוי במחלוקת בפרטים",
+        "identification_note": "זיהוי פלוג'ה מקובל במחקר (location_confidence: medium), אף שהאתר המדויק לא נחפר והפרטים שנויים במחלוקת; נקודה מקורבת באזור פלוג'ה, בחפיפת זיהוי אפשרית עם נהרדעא/פירוז שאבור באזור אנבאר־פלוג'ה. גאוני פומבדיתא מהאיי בר דוד (~890) ואילך משויכים פיזית לבגדאד, לא לנקודה זו",
         "location_confidence": "medium",
-        "tenure_count": 74
+        "tenure_count": 66
       }
     },
     {
@@ -406,8 +406,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -415,9 +415,9 @@
         "name_he": "סורא / מתא מחסיא",
         "name_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "modern_name": "אזור חילה, דרומית לבגדאד",
-        "identification_note": "זיהוי מקורב; סורא ומתא מחסיא סמוכות זו לזו",
-        "location_confidence": "medium",
+        "modern_name": "דרום בבל, אזור הפרת התחתון; מסורת זיהוי גם באזור חילה/אל־קאסם",
+        "identification_note": "זיהוי מקורב ושנוי במחלוקת; סורא ומתא מחסיא שתי עיירות סמוכות בדרום בבל. לצד הזיהוי הדרומי המקובל כאן קיימת גם מסורת זיהוי באזור חילה/אל־קאסם — הנקודה אינה מכריעה ביניהן",
+        "location_confidence": "low",
         "tenure_count": 51
       }
     }

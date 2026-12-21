@@ -34,3 +34,25 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 @media (max-width: 640px) {
   #panel { width: calc(100vw - 24px); max-height: 46vh; }
 }
+
+/* כרטיס עיר */
+#city-card {
+  position: relative; margin-top: 16px; padding-top: 4px;
+  border-top: 2px solid #315f9e; font-size: 13px; line-height: 1.5;
+}
+#city-card h2 { margin: 4px 0 0; font-size: 18px; color: #222; }
+#city-close {
+  position: absolute; top: 8px; inset-inline-end: 0; border: 0; background: none;
+  font-size: 16px; cursor: pointer; color: #666; padding: 4px;
+}
+.city-period { color: #555; margin-bottom: 8px; }
+#city-card figure { margin: 0 0 10px; }
+#city-card img { width: 100%; border-radius: 8px; display: block; }
+#city-card figcaption { font-size: 11px; color: #777; margin-top: 4px; }
+#city-card dl { margin: 8px 0; }
+#city-card dt { font-weight: 700; color: #315f9e; margin-top: 6px; }
+#city-card dd { margin: 0; }
+#city-card ul { margin: 6px 0; padding-inline-start: 18px; }
+.city-uncertainty, .city-noimg { font-size: 11px; color: #888; }
+.city-sources { font-size: 11px; }
+.city-sources a { color: #315f9e; }

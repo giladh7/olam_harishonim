@@ -8,6 +8,7 @@ window.CONFIG = {
     places: "data/places.geojson",
     tenures: "data/tenures.geojson",
     transitions: "data/transitions.geojson",
+    cities: "data/cities.json",
   },
   // חייב להתאים ל־periods.csv בחבילת הנתונים
   periods: [

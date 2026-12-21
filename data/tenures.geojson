@@ -17,7 +17,7 @@
         "name_en": "Shemaya",
         "period_he": "תנאים",
         "generation_order": 1,
-        "role_he": "אב בית דין",
+        "role_he": "נשיא",
         "place_id": "place_jerusalem",
         "place_he": "ירושלים",
         "place_en": "Jerusalem",
@@ -31,8 +31,8 @@
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "",
-        "successor_name": "אבטליון",
-        "notes": "מן הזוגות; רבו של הלל לפי האגרת",
+        "successor_name": "הלל הזקן",
+        "notes": "מן הזוגות; נשיא, ואבטליון אב בית דין לצדו (לא יורשו). הלל ושמאי קיבלו משניהם לפי האגרת",
         "source_paragraph": 2
       }
     },
@@ -52,7 +52,7 @@
         "name_en": "Avtalyon",
         "period_he": "תנאים",
         "generation_order": 2,
-        "role_he": "נשיא",
+        "role_he": "אב בית דין",
         "place_id": "place_jerusalem",
         "place_he": "ירושלים",
         "place_en": "Jerusalem",
@@ -65,9 +65,9 @@
         "year_mid_ce": -45.0,
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
-        "teacher_or_predecessor_name": "שמעיה",
-        "successor_name": "הלל הזקן",
-        "notes": "מן הזוגות",
+        "teacher_or_predecessor_name": "",
+        "successor_name": "שמאי הזקן",
+        "notes": "מן הזוגות; אב בית דין לצד שמעיה הנשיא (לא תלמידו/יורשו). הלל ושמאי קיבלו משניהם",
         "source_paragraph": 2
       }
     },
@@ -101,8 +101,8 @@
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "שמעיה ואבטליון",
-        "successor_name": "שמאי הזקן",
-        "notes": "עלה מבבל (פסקה 43); מונה נשיא בידי בני בתירא",
+        "successor_name": "שמעון בן הלל",
+        "notes": "עלה מבבל (פסקה 43); מונה נשיא בידי בני בתירא; קיבל משמעיה ואבטליון יחד עם שמאי, אב בית הדין לצדו (לא תלמידו)",
         "source_paragraph": 2
       }
     },
@@ -135,9 +135,9 @@
         "year_mid_ce": -10.0,
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
-        "teacher_or_predecessor_name": "הלל הזקן",
-        "successor_name": "שמעון בן הלל",
-        "notes": "",
+        "teacher_or_predecessor_name": "שמעיה ואבטליון",
+        "successor_name": "",
+        "notes": "אב בית דין לצד הלל הנשיא; קיבל משמעיה ואבטליון יחד עם הלל (הלל אינו רבו); מנחם, בן־זוגו המקורי של הלל, יצא והוחלף בשמאי (חגיגה ב,ב); האגרת והמאגר מתחילים משמעיה ואבטליון ואינם ממצים את הזוגות המוקדמים — היקף האגרת חלקי בראש השרשרת",
         "source_paragraph": 4
       }
     },
@@ -277,7 +277,7 @@
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "רבן שמעון בן גמליאל (הראשון)",
         "successor_name": "רבן יוחנן בן זכאי",
-        "notes": "כהן גדול לפי האגרת; מן הרוגי מלכות במסורת",
+        "notes": "כהן גדול לפי האגרת; מן הרוגי מלכות במסורת; הבחנה: זהו ישמעאל בן אלישע הכהן הגדול, מן הרוגי מלכות; נבדל מרבי ישמעאל בן אלישע התנא (בעל י\"ג מידות, מאה 2), שכנראה היה נכדו — שתי חוליות נפרדות, לא אותו אדם",
         "source_paragraph": 84
       }
     },
@@ -286,8 +286,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          34.739,
-          31.878
+          34.748,
+          31.866
         ]
       },
       "properties": {
@@ -302,8 +302,8 @@
         "place_he": "יבנה",
         "place_en": "Yavneh",
         "region_he": "ארץ ישראל",
-        "lat": 31.878,
-        "lon": 34.739,
+        "lat": 31.866,
+        "lon": 34.748,
         "location_confidence": "medium",
         "year_start_ce": 70,
         "year_end_ce": 90,
@@ -356,8 +356,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          34.739,
-          31.878
+          34.748,
+          31.866
         ]
       },
       "properties": {
@@ -372,8 +372,8 @@
         "place_he": "יבנה",
         "place_en": "Yavneh",
         "region_he": "ארץ ישראל",
-        "lat": 31.878,
-        "lon": 34.739,
+        "lat": 31.866,
+        "lon": 34.748,
         "location_confidence": "medium",
         "year_start_ce": 90,
         "year_end_ce": 110,
@@ -391,8 +391,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          34.739,
-          31.878
+          34.748,
+          31.866
         ]
       },
       "properties": {
@@ -407,8 +407,8 @@
         "place_he": "יבנה",
         "place_en": "Yavneh",
         "region_he": "ארץ ישראל",
-        "lat": 31.878,
-        "lon": 34.739,
+        "lat": 31.866,
+        "lon": 34.748,
         "location_confidence": "medium",
         "year_start_ce": 90,
         "year_end_ce": 120,
@@ -461,8 +461,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          34.739,
-          31.878
+          34.748,
+          31.866
         ]
       },
       "properties": {
@@ -477,8 +477,8 @@
         "place_he": "יבנה",
         "place_en": "Yavneh",
         "region_he": "ארץ ישראל",
-        "lat": 31.878,
-        "lon": 34.739,
+        "lat": 31.866,
+        "lon": 34.748,
         "location_confidence": "medium",
         "year_start_ce": 95,
         "year_end_ce": 110,
@@ -601,8 +601,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          34.739,
-          31.878
+          34.748,
+          31.866
         ]
       },
       "properties": {
@@ -617,8 +617,8 @@
         "place_he": "יבנה",
         "place_en": "Yavneh",
         "region_he": "ארץ ישראל",
-        "lat": 31.878,
-        "lon": 34.739,
+        "lat": 31.866,
+        "lon": 34.748,
         "location_confidence": "medium",
         "year_start_ce": 100,
         "year_end_ce": 130,
@@ -636,8 +636,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          34.739,
-          31.878
+          34.748,
+          31.866
         ]
       },
       "properties": {
@@ -652,8 +652,8 @@
         "place_he": "יבנה",
         "place_en": "Yavneh",
         "region_he": "ארץ ישראל",
-        "lat": 31.878,
-        "lon": 34.739,
+        "lat": 31.866,
+        "lon": 34.748,
         "location_confidence": "medium",
         "year_start_ce": 100,
         "year_end_ce": 130,
@@ -671,8 +671,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          34.833,
-          32.083
+          34.828,
+          32.037
         ]
       },
       "properties": {
@@ -687,8 +687,8 @@
         "place_he": "בני ברק",
         "place_en": "Bnei Brak",
         "region_he": "ארץ ישראל",
-        "lat": 32.083,
-        "lon": 34.833,
+        "lat": 32.037,
+        "lon": 34.828,
         "location_confidence": "medium",
         "year_start_ce": 100,
         "year_end_ce": 135,
@@ -732,7 +732,7 @@
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "רבי עקיבא בן יוסף",
         "successor_name": "רבי אלעזר המודעי",
-        "notes": "בעל י\"ג מידות (פסקה 53)",
+        "notes": "בעל י\"ג מידות (פסקה 53); הבחנה: זהו רבי ישמעאל בן אלישע התנא (בעל י\"ג מידות); נבדל מישמעאל בן אלישע הכהן הגדול שנהרג בחורבן/אחריו, שכנראה היה סבו — שתי חוליות נפרדות, לא אותו אדם",
         "source_paragraph": 6
       }
     },
@@ -776,8 +776,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          35.213,
-          32.805
+          35.1467,
+          32.7994
         ]
       },
       "properties": {
@@ -792,8 +792,8 @@
         "place_he": "אושא",
         "place_en": "Usha",
         "region_he": "ארץ ישראל",
-        "lat": 32.805,
-        "lon": 35.213,
+        "lat": 32.7994,
+        "lon": 35.1467,
         "location_confidence": "medium",
         "year_start_ce": 120,
         "year_end_ce": 135,
@@ -836,8 +836,148 @@
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "רבי יהודה בן בבא",
-        "successor_name": "רבי יהודה בן בתירא (נציבין)",
+        "successor_name": "רבי יוחנן בן ברוקא",
         "notes": "",
+        "source_paragraph": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_025",
+        "person_id": "person_01_025",
+        "name_he": "רבי יוחנן בן ברוקא",
+        "name_en": "Rabbi Yochanan ben Beroka",
+        "period_he": "תנאים",
+        "generation_order": 25,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 100,
+        "year_end_ce": 130,
+        "year_mid_ce": 115.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי יוסי בן קיסמא",
+        "successor_name": "רבי אלעזר בן תרדיון",
+        "notes": "מרשימת חכמי הדור בפסקה 5; שיוך אזורי לגליל, לא מפורש באגרת",
+        "source_paragraph": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_026",
+        "person_id": "person_01_026",
+        "name_he": "רבי אלעזר בן תרדיון",
+        "name_en": "Rabbi Elazar ben Teradyon",
+        "period_he": "תנאים",
+        "generation_order": 26,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 100,
+        "year_end_ce": 130,
+        "year_mid_ce": 115.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי יוחנן בן ברוקא",
+        "successor_name": "רבי אלעזר חסמא",
+        "notes": "מרשימת פסקה 5 ככתבו באגרת; זיהויו המדויק אינו ודאי",
+        "source_paragraph": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_027",
+        "person_id": "person_01_027",
+        "name_he": "רבי אלעזר חסמא",
+        "name_en": "Rabbi Elazar Chasma",
+        "period_he": "תנאים",
+        "generation_order": 27,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 100,
+        "year_end_ce": 135,
+        "year_mid_ce": 117.5,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי אלעזר בן תרדיון",
+        "successor_name": "אבא חלפתא",
+        "notes": "מרשימת חכמי הדור בפסקה 5; שיוך אזורי לגליל",
+        "source_paragraph": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.279,
+          32.753
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_028",
+        "person_id": "person_01_028",
+        "name_he": "אבא חלפתא",
+        "name_en": "Abba Chalafta",
+        "period_he": "תנאים",
+        "generation_order": 28,
+        "role_he": "חכם",
+        "place_id": "place_sepphoris",
+        "place_he": "ציפורי",
+        "place_en": "Sepphoris",
+        "region_he": "ארץ ישראל",
+        "lat": 32.753,
+        "lon": 35.279,
+        "location_confidence": "high",
+        "year_start_ce": 100,
+        "year_end_ce": 140,
+        "year_mid_ce": 120.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי אלעזר חסמא",
+        "successor_name": "רבי יהודה בן בתירא (נציבין)",
+        "notes": "מרשימת פסקה 5; אביו של ר' יוסי בן חלפתא, שיוך לציפורי מקובל",
         "source_paragraph": 5
       }
     },
@@ -851,12 +991,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_025",
-        "person_id": "person_01_025",
+        "tenure_id": "tenure_01_029",
+        "person_id": "person_01_029",
         "name_he": "רבי יהודה בן בתירא (נציבין)",
         "name_en": "Rabbi Yehuda ben Beteira",
         "period_he": "תנאים",
-        "generation_order": 25,
+        "generation_order": 29,
         "role_he": "חכם",
         "place_id": "place_nisibis",
         "place_he": "נציבין",
@@ -864,16 +1004,51 @@
         "region_he": "אחר",
         "lat": 37.075,
         "lon": 41.215,
-        "location_confidence": "medium",
+        "location_confidence": "high",
         "year_start_ce": 70,
         "year_end_ce": 130,
         "year_mid_ce": 100.0,
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
-        "teacher_or_predecessor_name": "רבי יוסי בן קיסמא",
-        "successor_name": "רבי מאיר",
-        "notes": "האגרת: ר' יהודה היה בנציבין בזמן הבית ואחרי החורבן",
+        "teacher_or_predecessor_name": "אבא חלפתא",
+        "successor_name": "רבי חנינא בן אחי רבי יהושע",
+        "notes": "האגרת: ר' יהודה היה בנציבין בזמן הבית ואחרי החורבן; זהות/טווח לא נקיים: \"ר' יהודה בנציבין\" של האגרת מזוהה כאן עם ר' יהודה בן בתירא, אך ייתכן שמדובר ביותר מדור אחד של יהודה בן בתירא; טווח 70–130 חוצה את החורבן ואינו תוחלת חיים נקייה של אדם אחד — אומדן גס",
         "source_paragraph": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.784,
+          33.359
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_030",
+        "person_id": "person_01_030",
+        "name_he": "רבי חנינא בן אחי רבי יהושע",
+        "name_en": "Rabbi Chanina ben Achi Rabbi Yehoshua",
+        "period_he": "תנאים",
+        "generation_order": 30,
+        "role_he": "חכם",
+        "place_id": "place_pumbedita",
+        "place_he": "פומבדיתא",
+        "place_en": "Pumbedita",
+        "region_he": "בבל",
+        "lat": 33.359,
+        "lon": 43.784,
+        "location_confidence": "medium",
+        "year_start_ce": 120,
+        "year_end_ce": 150,
+        "year_mid_ce": 135.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי יהודה בן בתירא (נציבין)",
+        "successor_name": "רבי מאיר",
+        "notes": "הרביץ תורה בפומבדיתא/גולה ועיבר שנים שם לפי האגרת (פסקה 42)",
+        "source_paragraph": 42
       }
     },
     {
@@ -886,12 +1061,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_026",
-        "person_id": "person_01_026",
+        "tenure_id": "tenure_01_031",
+        "person_id": "person_01_031",
         "name_he": "רבי מאיר",
         "name_en": "Rabbi Meir",
         "period_he": "תנאים",
-        "generation_order": 26,
+        "generation_order": 31,
         "role_he": "חכם",
         "place_id": "place_tiberias",
         "place_he": "טבריה",
@@ -916,24 +1091,24 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          35.213,
-          32.805
+          35.1467,
+          32.7994
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_027",
-        "person_id": "person_01_027",
+        "tenure_id": "tenure_01_032",
+        "person_id": "person_01_032",
         "name_he": "רבי יהודה בר אילעאי",
         "name_en": "Rabbi Yehuda bar Ilai",
         "period_he": "תנאים",
-        "generation_order": 27,
+        "generation_order": 32,
         "role_he": "חכם",
         "place_id": "place_usha",
         "place_he": "אושא",
         "place_en": "Usha",
         "region_he": "ארץ ישראל",
-        "lat": 32.805,
-        "lon": 35.213,
+        "lat": 32.7994,
+        "lon": 35.1467,
         "location_confidence": "medium",
         "year_start_ce": 135,
         "year_end_ce": 170,
@@ -956,12 +1131,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_028",
-        "person_id": "person_01_028",
+        "tenure_id": "tenure_01_033",
+        "person_id": "person_01_033",
         "name_he": "רבי יוסי בן חלפתא",
         "name_en": "Rabbi Yosi ben Chalafta",
         "period_he": "תנאים",
-        "generation_order": 28,
+        "generation_order": 33,
         "role_he": "חכם",
         "place_id": "place_sepphoris",
         "place_he": "ציפורי",
@@ -991,12 +1166,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_029",
-        "person_id": "person_01_029",
+        "tenure_id": "tenure_01_034",
+        "person_id": "person_01_034",
         "name_he": "רבי שמעון בר יוחאי",
         "name_en": "Rabbi Shimon bar Yochai",
         "period_he": "תנאים",
-        "generation_order": 29,
+        "generation_order": 34,
         "role_he": "חכם",
         "place_id": "place_galilee",
         "place_he": "גליל",
@@ -1026,12 +1201,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_030",
-        "person_id": "person_01_030",
+        "tenure_id": "tenure_01_035",
+        "person_id": "person_01_035",
         "name_he": "רבי אלעזר בן שמוע",
         "name_en": "Rabbi Elazar ben Shamua",
         "period_he": "תנאים",
-        "generation_order": 30,
+        "generation_order": 35,
         "role_he": "חכם",
         "place_id": "place_galilee",
         "place_he": "גליל",
@@ -1061,12 +1236,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_031",
-        "person_id": "person_01_031",
+        "tenure_id": "tenure_01_036",
+        "person_id": "person_01_036",
         "name_he": "רבי נחמיה",
         "name_en": "Rabbi Nehemiah",
         "period_he": "תנאים",
-        "generation_order": 31,
+        "generation_order": 36,
         "role_he": "חכם",
         "place_id": "place_galilee",
         "place_he": "גליל",
@@ -1091,24 +1266,24 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          35.213,
-          32.805
+          35.1467,
+          32.7994
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_032",
-        "person_id": "person_01_032",
+        "tenure_id": "tenure_01_037",
+        "person_id": "person_01_037",
         "name_he": "רבן שמעון בן גמליאל (השני)",
         "name_en": "Rabban Shimon ben Gamliel II",
         "period_he": "תנאים",
-        "generation_order": 32,
+        "generation_order": 37,
         "role_he": "נשיא",
         "place_id": "place_usha",
         "place_he": "אושא",
         "place_en": "Usha",
         "region_he": "ארץ ישראל",
-        "lat": 32.805,
-        "lon": 35.213,
+        "lat": 32.7994,
+        "lon": 35.1467,
         "location_confidence": "medium",
         "year_start_ce": 135,
         "year_end_ce": 165,
@@ -1126,24 +1301,24 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          35.213,
-          32.805
+          35.1467,
+          32.7994
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_033",
-        "person_id": "person_01_033",
+        "tenure_id": "tenure_01_038",
+        "person_id": "person_01_038",
         "name_he": "רבי נתן הבבלי",
         "name_en": "Rabbi Nathan the Babylonian",
         "period_he": "תנאים",
-        "generation_order": 33,
+        "generation_order": 38,
         "role_he": "אב בית דין",
         "place_id": "place_usha",
         "place_he": "אושא",
         "place_en": "Usha",
         "region_he": "ארץ ישראל",
-        "lat": 32.805,
-        "lon": 35.213,
+        "lat": 32.7994,
+        "lon": 35.1467,
         "location_confidence": "medium",
         "year_start_ce": 140,
         "year_end_ce": 170,
@@ -1166,12 +1341,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_034",
-        "person_id": "person_01_034",
+        "tenure_id": "tenure_01_039",
+        "person_id": "person_01_039",
         "name_he": "רבי אלעזר ברבי שמעון",
         "name_en": "Rabbi Elazar bar Rabbi Shimon",
         "period_he": "תנאים",
-        "generation_order": 34,
+        "generation_order": 39,
         "role_he": "חכם",
         "place_id": "place_galilee",
         "place_he": "גליל",
@@ -1201,12 +1376,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_035",
-        "person_id": "person_01_035",
+        "tenure_id": "tenure_01_040",
+        "person_id": "person_01_040",
         "name_he": "רבי פנחס בן יאיר",
         "name_en": "Rabbi Pinchas ben Yair",
         "period_he": "תנאים",
-        "generation_order": 35,
+        "generation_order": 40,
         "role_he": "חכם",
         "place_id": "place_galilee",
         "place_he": "גליל",
@@ -1221,8 +1396,848 @@
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "רבי אלעזר ברבי שמעון",
-        "successor_name": "רבי יהודה הנשיא (רבי)",
+        "successor_name": "רבי ישמעאל בנו של רבי יוחנן בן ברוקא",
         "notes": "",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_041",
+        "person_id": "person_01_041",
+        "name_he": "רבי ישמעאל בנו של רבי יוחנן בן ברוקא",
+        "name_en": "Rabbi Yishmael ben Yochanan ben Beroka",
+        "period_he": "תנאים",
+        "generation_order": 41,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי פנחס בן יאיר",
+        "successor_name": "רבי יהושע בן קרחא",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_042",
+        "person_id": "person_01_042",
+        "name_he": "רבי יהושע בן קרחא",
+        "name_en": "Rabbi Yehoshua ben Karcha",
+        "period_he": "תנאים",
+        "generation_order": 42,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי ישמעאל בנו של רבי יוחנן בן ברוקא",
+        "successor_name": "רבי אלעזר בן יהודה",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_043",
+        "person_id": "person_01_043",
+        "name_he": "רבי אלעזר בן יהודה",
+        "name_en": "Rabbi Elazar ben Yehuda",
+        "period_he": "תנאים",
+        "generation_order": 43,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי יהושע בן קרחא",
+        "successor_name": "רבי שמעון בן יהודה",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_044",
+        "person_id": "person_01_044",
+        "name_he": "רבי שמעון בן יהודה",
+        "name_en": "Rabbi Shimon ben Yehuda",
+        "period_he": "תנאים",
+        "generation_order": 44,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי אלעזר בן יהודה",
+        "successor_name": "רבי יעקב איש כפר חיטייא",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_045",
+        "person_id": "person_01_045",
+        "name_he": "רבי יעקב איש כפר חיטייא",
+        "name_en": "Rabbi Yaakov of Kfar Chitaya",
+        "period_he": "תנאים",
+        "generation_order": 45,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי שמעון בן יהודה",
+        "successor_name": "רבי פרידא",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_046",
+        "person_id": "person_01_046",
+        "name_he": "רבי פרידא",
+        "name_en": "Rabbi Preida",
+        "period_he": "תנאים",
+        "generation_order": 46,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי יעקב איש כפר חיטייא",
+        "successor_name": "רבי פדה",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_047",
+        "person_id": "person_01_047",
+        "name_he": "רבי פדה",
+        "name_en": "Rabbi Pada",
+        "period_he": "תנאים",
+        "generation_order": 47,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי פרידא",
+        "successor_name": "רבי זכריה בן הקצב",
+        "notes": "מרשימת פסקה 11 (ר' פדה קדמאה); שיוך אזורי לגליל",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_048",
+        "person_id": "person_01_048",
+        "name_he": "רבי זכריה בן הקצב",
+        "name_en": "Rabbi Zecharya ben ha-Katzav",
+        "period_he": "תנאים",
+        "generation_order": 48,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי פדה",
+        "successor_name": "רבי מתיא בן חרש",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_049",
+        "person_id": "person_01_049",
+        "name_he": "רבי מתיא בן חרש",
+        "name_en": "Rabbi Matya ben Charash",
+        "period_he": "תנאים",
+        "generation_order": 49,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 120,
+        "year_end_ce": 160,
+        "year_mid_ce": 140.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני נמוך־ודאות (טווח פעילות מקורב; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי זכריה בן הקצב",
+        "successor_name": "רבי אלעזר בן ירמיה",
+        "notes": "מרשימת פסקה 11; פעל גם ברומא לפי המסורת, כאן שיוך אזורי כללי; פעל כנראה לפני/סביב 150 (לפי המסורת יצא לרומא אחרי מרד בר כוכבא); הטווח תוקן מ־150–190 האחיד. רשימת פסקה 11 אינה כרונולוגית וטווחיה אומדני דור גסים",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_050",
+        "person_id": "person_01_050",
+        "name_he": "רבי אלעזר בן ירמיה",
+        "name_en": "Rabbi Elazar ben Yirmeya",
+        "period_he": "תנאים",
+        "generation_order": 50,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי מתיא בן חרש",
+        "successor_name": "חנין בן פנחס",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_051",
+        "person_id": "person_01_051",
+        "name_he": "חנין בן פנחס",
+        "name_en": "Chanin ben Pinchas",
+        "period_he": "תנאים",
+        "generation_order": 51,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי אלעזר בן ירמיה",
+        "successor_name": "אבא חנין",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_052",
+        "person_id": "person_01_052",
+        "name_he": "אבא חנין",
+        "name_en": "Abba Chanin",
+        "period_he": "תנאים",
+        "generation_order": 52,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "חנין בן פנחס",
+        "successor_name": "פלימו",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_053",
+        "person_id": "person_01_053",
+        "name_he": "פלימו",
+        "name_en": "Plimo",
+        "period_he": "תנאים",
+        "generation_order": 53,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "אבא חנין",
+        "successor_name": "סומכוס",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_054",
+        "person_id": "person_01_054",
+        "name_he": "סומכוס",
+        "name_en": "Symmachus",
+        "period_he": "תנאים",
+        "generation_order": 54,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "פלימו",
+        "successor_name": "רבי שמעון בן אלעזר",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_055",
+        "person_id": "person_01_055",
+        "name_he": "רבי שמעון בן אלעזר",
+        "name_en": "Rabbi Shimon ben Elazar",
+        "period_he": "תנאים",
+        "generation_order": 55,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "סומכוס",
+        "successor_name": "רבי חנינא בן גמליאל",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_056",
+        "person_id": "person_01_056",
+        "name_he": "רבי חנינא בן גמליאל",
+        "name_en": "Rabbi Chanina ben Gamliel",
+        "period_he": "תנאים",
+        "generation_order": 56,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 110,
+        "year_end_ce": 145,
+        "year_mid_ce": 127.5,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני נמוך־ודאות (טווח פעילות מקורב; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי שמעון בן אלעזר",
+        "successor_name": "רבי יהודה בן גמלא",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת; בנו של רבן גמליאל דיבנה, פעל כנראה לפני 150 (דור יבנה/אושא המוקדם); הטווח תוקן מ־150–190 האחיד. רשימת פסקה 11 אינה כרונולוגית וטווחיה אומדני דור גסים",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_057",
+        "person_id": "person_01_057",
+        "name_he": "רבי יהודה בן גמלא",
+        "name_en": "Rabbi Yehuda ben Gamla",
+        "period_he": "תנאים",
+        "generation_order": 57,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי חנינא בן גמליאל",
+        "successor_name": "רבי אלעזר בן תדאי",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_058",
+        "person_id": "person_01_058",
+        "name_he": "רבי אלעזר בן תדאי",
+        "name_en": "Rabbi Elazar ben Taddai",
+        "period_he": "תנאים",
+        "generation_order": 58,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי יהודה בן גמלא",
+        "successor_name": "רבי יעקב בן דוסאי",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_059",
+        "person_id": "person_01_059",
+        "name_he": "רבי יעקב בן דוסאי",
+        "name_en": "Rabbi Yaakov ben Dosai",
+        "period_he": "תנאים",
+        "generation_order": 59,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי אלעזר בן תדאי",
+        "successor_name": "איסי בן יהודה",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_060",
+        "person_id": "person_01_060",
+        "name_he": "איסי בן יהודה",
+        "name_en": "Isi ben Yehuda",
+        "period_he": "תנאים",
+        "generation_order": 60,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי יעקב בן דוסאי",
+        "successor_name": "רבי חנינא בן חכינאי",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_061",
+        "person_id": "person_01_061",
+        "name_he": "רבי חנינא בן חכינאי",
+        "name_en": "Rabbi Chanina ben Chachinai",
+        "period_he": "תנאים",
+        "generation_order": 61,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 110,
+        "year_end_ce": 150,
+        "year_mid_ce": 130.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני נמוך־ודאות (טווח פעילות מקורב; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "איסי בן יהודה",
+        "successor_name": "רבי ישבב הסופר",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת; תלמיד ר' עקיבא, פעל כנראה לפני 150; הטווח תוקן מ־150–190 האחיד. רשימת פסקה 11 אינה כרונולוגית וטווחיה אומדני דור גסים",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_062",
+        "person_id": "person_01_062",
+        "name_he": "רבי ישבב הסופר",
+        "name_en": "Rabbi Yeshvav ha-Sofer",
+        "period_he": "תנאים",
+        "generation_order": 62,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 110,
+        "year_end_ce": 140,
+        "year_mid_ce": 125.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני נמוך־ודאות (טווח פעילות מקורב; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי חנינא בן חכינאי",
+        "successor_name": "רבי אלעזר הקפר",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת; מן הרוגי מלכות במסורת, פעל כנראה לפני 150; הטווח תוקן מ־150–190 האחיד. רשימת פסקה 11 אינה כרונולוגית וטווחיה אומדני דור גסים",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_063",
+        "person_id": "person_01_063",
+        "name_he": "רבי אלעזר הקפר",
+        "name_en": "Rabbi Elazar ha-Kappar",
+        "period_he": "תנאים",
+        "generation_order": 63,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי ישבב הסופר",
+        "successor_name": "רבי ראובן האיצטרובולי",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
+        "source_paragraph": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_064",
+        "person_id": "person_01_064",
+        "name_he": "רבי ראובן האיצטרובולי",
+        "name_en": "Rabbi Reuven ha-Itzrobuli",
+        "period_he": "תנאים",
+        "generation_order": 64,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 150,
+        "year_end_ce": 190,
+        "year_mid_ce": 170.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי אלעזר הקפר",
+        "successor_name": "רבי יהודה הנשיא (רבי)",
+        "notes": "מרשימת החכמים בפסקה 11; שיוך אזורי לגליל, מקום פעילות מדויק לא מפורש באגרת",
         "source_paragraph": 11
       }
     },
@@ -1236,12 +2251,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_036",
-        "person_id": "person_01_036",
+        "tenure_id": "tenure_01_065",
+        "person_id": "person_01_065",
         "name_he": "רבי יהודה הנשיא (רבי)",
         "name_en": "Rabbi Yehuda HaNasi",
         "period_he": "תנאים",
-        "generation_order": 36,
+        "generation_order": 65,
         "role_he": "נשיא",
         "place_id": "place_sepphoris",
         "place_he": "ציפורי",
@@ -1271,12 +2286,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_037",
-        "person_id": "person_01_037",
+        "tenure_id": "tenure_01_066",
+        "person_id": "person_01_066",
         "name_he": "רבי חייא",
         "name_en": "Rabbi Chiya",
         "period_he": "תנאים",
-        "generation_order": 37,
+        "generation_order": 66,
         "role_he": "חכם",
         "place_id": "place_sepphoris",
         "place_he": "ציפורי",
@@ -1306,12 +2321,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_038",
-        "person_id": "person_01_038",
+        "tenure_id": "tenure_01_067",
+        "person_id": "person_01_067",
         "name_he": "רבי אושעיא",
         "name_en": "Rabbi Oshaya",
         "period_he": "תנאים",
-        "generation_order": 38,
+        "generation_order": 67,
         "role_he": "חכם",
         "place_id": "place_caesarea",
         "place_he": "קיסריה",
@@ -1341,12 +2356,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_01_039",
-        "person_id": "person_01_039",
+        "tenure_id": "tenure_01_068",
+        "person_id": "person_01_068",
         "name_he": "בר קפרא",
         "name_en": "Bar Kappara",
         "period_he": "תנאים",
-        "generation_order": 39,
+        "generation_order": 68,
         "role_he": "חכם",
         "place_id": "place_galilee",
         "place_he": "גליל",
@@ -1361,9 +2376,149 @@
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "רבי אושעיא",
-        "successor_name": "",
+        "successor_name": "רבי ישמעאל ברבי יוסי",
         "notes": "",
         "source_paragraph": 41
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_069",
+        "person_id": "person_01_069",
+        "name_he": "רבי ישמעאל ברבי יוסי",
+        "name_en": "Rabbi Yishmael bar Rabbi Yosi",
+        "period_he": "תנאים",
+        "generation_order": 69,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 180,
+        "year_end_ce": 220,
+        "year_mid_ce": 200.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "בר קפרא",
+        "successor_name": "רבי יוסי ברבי יהודה",
+        "notes": "בנו של ר' יוסי בן חלפתא; מרשימת פסקה 13",
+        "source_paragraph": 13
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4,
+          32.9
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_070",
+        "person_id": "person_01_070",
+        "name_he": "רבי יוסי ברבי יהודה",
+        "name_en": "Rabbi Yosi bar Rabbi Yehuda",
+        "period_he": "תנאים",
+        "generation_order": 70,
+        "role_he": "חכם",
+        "place_id": "place_galilee",
+        "place_he": "גליל",
+        "place_en": "Galilee",
+        "region_he": "ארץ ישראל",
+        "lat": 32.9,
+        "lon": 35.4,
+        "location_confidence": "low",
+        "year_start_ce": 180,
+        "year_end_ce": 220,
+        "year_mid_ce": 200.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי ישמעאל ברבי יוסי",
+        "successor_name": "רבן גמליאל ברבי",
+        "notes": "בנו של ר' יהודה בר אילעאי; מרשימת פסקה 13",
+        "source_paragraph": 13
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.279,
+          32.753
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_071",
+        "person_id": "person_01_071",
+        "name_he": "רבן גמליאל ברבי",
+        "name_en": "Rabban Gamliel bar Rabbi",
+        "period_he": "תנאים",
+        "generation_order": 71,
+        "role_he": "נשיא",
+        "place_id": "place_sepphoris",
+        "place_he": "ציפורי",
+        "place_en": "Sepphoris",
+        "region_he": "ארץ ישראל",
+        "lat": 32.753,
+        "lon": 35.279,
+        "location_confidence": "high",
+        "year_start_ce": 220,
+        "year_end_ce": 230,
+        "year_mid_ce": 225.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי יהודה הנשיא (רבי)",
+        "successor_name": "",
+        "notes": "בנו של רבי ויורשו בנשיאות; מרשימת פסקה 13; שיוך לציפורי מקובל; אחיו שמעון ברבי לא ירש את הנשיאות אחריו — קשר היורש אליו הוסר; מיקומו אחריו ברשימה הוא סדר רשימה בלבד",
+        "source_paragraph": 13
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.279,
+          32.753
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_01_072",
+        "person_id": "person_01_072",
+        "name_he": "רבי שמעון ברבי",
+        "name_en": "Rabbi Shimon bar Rabbi",
+        "period_he": "תנאים",
+        "generation_order": 72,
+        "role_he": "חכם",
+        "place_id": "place_sepphoris",
+        "place_he": "ציפורי",
+        "place_en": "Sepphoris",
+        "region_he": "ארץ ישראל",
+        "lat": 32.753,
+        "lon": 35.279,
+        "location_confidence": "high",
+        "year_start_ce": 200,
+        "year_end_ce": 240,
+        "year_mid_ce": 220.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבי יהודה הנשיא (רבי)",
+        "successor_name": "",
+        "notes": "בנו של רבי; מרשימת פסקה 13; שיוך לציפורי מקובל; לא ירש את הנשיאות מאחיו רבן גמליאל ברבי",
+        "source_paragraph": 13
       }
     },
     {
@@ -1502,7 +2657,7 @@
         "years_source": "פטירה 279 לפי האגרת (שנת תק\"צ לשטרות); תחילת כהונה אומדן חיצוני",
         "teacher_or_predecessor_name": "רבי חנינא בר חמא",
         "successor_name": "ריש לקיש",
-        "notes": "מלך 80 שנה בארץ ישראל לפי האגרת",
+        "notes": "מלך 80 שנה בארץ ישראל לפי האגרת; אזהרה: \"מלך 80 שנה\" באגרת אינה תואמת את הטווח כאן (250–279, כ־29 שנה); 80 שנה עד 279 היו מחייבות התחלה סביב 199 — המספר באגרת כנראה מוגזם/מסורתי ואינו בסיס לטווח",
         "source_paragraph": 95
       }
     },
@@ -2041,12 +3196,47 @@
         ]
       },
       "properties": {
+        "tenure_id": "tenure_03_042",
+        "person_id": "person_03_042",
+        "name_he": "ר' יאשיה דמן הוצל",
+        "name_en": "Rabbi Yoshia of Hutzal",
+        "period_he": "אמוראי בבל",
+        "generation_order": 1,
+        "role_he": "חכם",
+        "place_id": "place_nehardea",
+        "place_he": "נהרדעא",
+        "place_en": "Nehardea",
+        "region_he": "בבל",
+        "lat": 33.42,
+        "lon": 43.7,
+        "location_confidence": "low",
+        "year_start_ce": 180,
+        "year_end_ce": 220,
+        "year_mid_ce": 200.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני נמוך־ודאות (~180–220; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "",
+        "successor_name": "",
+        "notes": "חוליית מעבר בבבל (פסקה 69), נוספה בבדיקה החוזרת. הוצל אינה ברשימת המקומות במאגר ואין לה קואורדינטה מנומקת דיה לנקודה נפרדת; שויך לנהרדעא כעוגן האזורי הקרוב הקיים (הוצל בסביבת נהרדעא) — שיוך מקורב בלבד, לא קביעה שפעל בנהרדעא עצמה. לא נקבע רב/יורש",
+        "source_paragraph": 69
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7,
+          33.42
+        ]
+      },
+      "properties": {
         "tenure_id": "tenure_03_001",
         "person_id": "person_03_001",
         "name_he": "רבי שילא",
         "name_en": "Rabbi Shila",
         "period_he": "אמוראי בבל",
-        "generation_order": 1,
+        "generation_order": 2,
         "role_he": "ראש ישיבה",
         "place_id": "place_nehardea",
         "place_he": "נהרדעא",
@@ -2054,7 +3244,7 @@
         "region_he": "בבל",
         "lat": 33.42,
         "lon": 43.7,
-        "location_confidence": "medium",
+        "location_confidence": "low",
         "year_start_ce": 200,
         "year_end_ce": 220,
         "year_mid_ce": 210.0,
@@ -2071,8 +3261,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -2081,15 +3271,15 @@
         "name_he": "רב (אבא אריכא)",
         "name_en": "Rav (Abba Arikha)",
         "period_he": "אמוראי בבל",
-        "generation_order": 2,
+        "generation_order": 3,
         "role_he": "ראש ישיבה",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 219,
         "year_end_ce": 247,
         "year_mid_ce": 233.0,
@@ -2116,7 +3306,7 @@
         "name_he": "שמואל",
         "name_en": "Shmuel",
         "period_he": "אמוראי בבל",
-        "generation_order": 3,
+        "generation_order": 4,
         "role_he": "ראש ישיבה",
         "place_id": "place_nehardea",
         "place_he": "נהרדעא",
@@ -2124,7 +3314,7 @@
         "region_he": "בבל",
         "lat": 33.42,
         "lon": 43.7,
-        "location_confidence": "medium",
+        "location_confidence": "low",
         "year_start_ce": 220,
         "year_end_ce": 253,
         "year_mid_ce": 236.5,
@@ -2151,7 +3341,7 @@
         "name_he": "רב כהנא (הראשון)",
         "name_en": "Rav Kahana I",
         "period_he": "אמוראי בבל",
-        "generation_order": 4,
+        "generation_order": 5,
         "role_he": "חכם",
         "place_id": "place_nehardea",
         "place_he": "נהרדעא",
@@ -2159,7 +3349,7 @@
         "region_he": "בבל",
         "lat": 33.42,
         "lon": 43.7,
-        "location_confidence": "medium",
+        "location_confidence": "low",
         "year_start_ce": 220,
         "year_end_ce": 250,
         "year_mid_ce": 235.0,
@@ -2186,7 +3376,7 @@
         "name_he": "רב אסי (איסי בן היני)",
         "name_en": "Rav Asi",
         "period_he": "אמוראי בבל",
-        "generation_order": 5,
+        "generation_order": 6,
         "role_he": "חכם",
         "place_id": "place_nehardea",
         "place_he": "נהרדעא",
@@ -2194,14 +3384,14 @@
         "region_he": "בבל",
         "lat": 33.42,
         "lon": 43.7,
-        "location_confidence": "medium",
+        "location_confidence": "low",
         "year_start_ce": 220,
         "year_end_ce": 250,
         "year_mid_ce": 235.0,
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "רב כהנא (הראשון)",
-        "successor_name": "רב אדא בר אהבה",
+        "successor_name": "רבה בר בר חנה",
         "notes": "",
         "source_paragraph": 70
       }
@@ -2218,10 +3408,10 @@
       "properties": {
         "tenure_id": "tenure_03_006",
         "person_id": "person_03_006",
-        "name_he": "רב אדא בר אהבה",
-        "name_en": "Rav Ada bar Ahava",
+        "name_he": "רבה בר בר חנה",
+        "name_en": "Rabba bar bar Chana",
         "period_he": "אמוראי בבל",
-        "generation_order": 6,
+        "generation_order": 7,
         "role_he": "חכם",
         "place_id": "place_nehardea",
         "place_he": "נהרדעא",
@@ -2229,15 +3419,15 @@
         "region_he": "בבל",
         "lat": 33.42,
         "lon": 43.7,
-        "location_confidence": "medium",
-        "year_start_ce": 240,
+        "location_confidence": "low",
+        "year_start_ce": 220,
         "year_end_ce": 270,
-        "year_mid_ce": 255.0,
+        "year_mid_ce": 245.0,
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "רב אסי (איסי בן היני)",
-        "successor_name": "רבה בר אבוה",
-        "notes": "",
+        "successor_name": "רב אדא בר אהבה",
+        "notes": "מרשימת האמוראים בפסקה 70; שיוך לנהרדעא מקובל בקירוב, לא מפורש באגרת",
         "source_paragraph": 70
       }
     },
@@ -2253,10 +3443,10 @@
       "properties": {
         "tenure_id": "tenure_03_007",
         "person_id": "person_03_007",
-        "name_he": "רבה בר אבוה",
-        "name_en": "Rabba bar Avuha",
+        "name_he": "רב אדא בר אהבה",
+        "name_en": "Rav Ada bar Ahava",
         "period_he": "אמוראי בבל",
-        "generation_order": 7,
+        "generation_order": 8,
         "role_he": "חכם",
         "place_id": "place_nehardea",
         "place_he": "נהרדעא",
@@ -2264,7 +3454,42 @@
         "region_he": "בבל",
         "lat": 33.42,
         "lon": 43.7,
-        "location_confidence": "medium",
+        "location_confidence": "low",
+        "year_start_ce": 240,
+        "year_end_ce": 270,
+        "year_mid_ce": 255.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "רבה בר בר חנה",
+        "successor_name": "רבה בר אבוה",
+        "notes": "",
+        "source_paragraph": 70
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7,
+          33.42
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_03_008",
+        "person_id": "person_03_008",
+        "name_he": "רבה בר אבוה",
+        "name_en": "Rabba bar Avuha",
+        "period_he": "אמוראי בבל",
+        "generation_order": 9,
+        "role_he": "חכם",
+        "place_id": "place_nehardea",
+        "place_he": "נהרדעא",
+        "place_en": "Nehardea",
+        "region_he": "בבל",
+        "lat": 33.42,
+        "lon": 43.7,
+        "location_confidence": "low",
         "year_start_ce": 240,
         "year_end_ce": 259,
         "year_mid_ce": 249.5,
@@ -2286,12 +3511,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_008",
-        "person_id": "person_03_008",
+        "tenure_id": "tenure_03_009",
+        "person_id": "person_03_009",
         "name_he": "רב נחמן בר יעקב",
         "name_en": "Rav Nachman bar Yaakov",
         "period_he": "אמוראי בבל",
-        "generation_order": 8,
+        "generation_order": 10,
         "role_he": "חכם",
         "place_id": "place_shilhi",
         "place_he": "שלחי",
@@ -2321,12 +3546,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_009",
-        "person_id": "person_03_009",
+        "tenure_id": "tenure_03_010",
+        "person_id": "person_03_010",
         "name_he": "רב יהודה בר יחזקאל",
         "name_en": "Rav Yehuda bar Yechezkel",
         "period_he": "אמוראי בבל",
-        "generation_order": 9,
+        "generation_order": 11,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2356,12 +3581,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_010",
-        "person_id": "person_03_010",
+        "tenure_id": "tenure_03_011",
+        "person_id": "person_03_011",
         "name_he": "רב ששת",
         "name_en": "Rav Sheshet",
         "period_he": "אמוראי בבל",
-        "generation_order": 10,
+        "generation_order": 12,
         "role_he": "חכם",
         "place_id": "place_shilhi",
         "place_he": "שלחי",
@@ -2376,8 +3601,8 @@
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "שמואל",
-        "successor_name": "רב הונא",
-        "notes": "",
+        "successor_name": "",
+        "notes": "עולא, החוליה הבאה ברשימה, אינו יורשו (חכם ארץ־ישראלי נודד) — קשר היורש הוסר",
         "source_paragraph": 93
       }
     },
@@ -2386,33 +3611,68 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          43.784,
+          33.359
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_011",
-        "person_id": "person_03_011",
+        "tenure_id": "tenure_03_012",
+        "person_id": "person_03_012",
+        "name_he": "עולא",
+        "name_en": "Ulla",
+        "period_he": "אמוראי בבל",
+        "generation_order": 13,
+        "role_he": "חכם",
+        "place_id": "place_pumbedita",
+        "place_he": "פומבדיתא",
+        "place_en": "Pumbedita",
+        "region_he": "בבל",
+        "lat": 33.359,
+        "lon": 43.784,
+        "location_confidence": "medium",
+        "year_start_ce": 260,
+        "year_end_ce": 310,
+        "year_mid_ce": 285.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "",
+        "successor_name": "",
+        "notes": "חכם ארץ־ישראלי נודד, מן העולים והיורדים בין ארץ ישראל לבבל (פסקאות 71, 75); מקום בסיס קבוע אינו ודאי והשיוך לפומבדיתא מקורב בלבד. הוסרו קשרי רב־יורש מטעים: רב ששת אינו רבו המוכח ורב הונא בן־דורו/מוקדם ממנו, לא יורשו — אין לקרוא את מיקומו ברשימה כשרשרת",
+        "source_paragraph": 71
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.45,
+          31.88
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_03_013",
+        "person_id": "person_03_013",
         "name_he": "רב הונא",
         "name_en": "Rav Huna",
         "period_he": "אמוראי בבל",
-        "generation_order": 11,
+        "generation_order": 14,
         "role_he": "ראש ישיבה",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
-        "year_start_ce": 253,
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
+        "year_start_ce": 257,
         "year_end_ce": 297,
-        "year_mid_ce": 275.0,
-        "date_confidence": "high",
-        "years_source": "מלך 40 שנה; פטירה 297 (תר\"ח לשטרות) לפי האגרת",
+        "year_mid_ce": 277.0,
+        "date_confidence": "medium",
+        "years_source": "מלך 40 שנה ופטירה 297 (תר\"ח לשטרות) לפי האגרת; התחלה ~257 בקירוב לפי המשך",
         "teacher_or_predecessor_name": "רב (אבא אריכא)",
         "successor_name": "רב חסדא",
-        "notes": "מבני הנשיאים; בית מדרשו קרוב למתא מחסיא",
+        "notes": "מבני הנשיאים; בית מדרשו קרוב למתא מחסיא; תחילת הכהונה תוקנה ל־~257 כדי שתתאים למשך 40 השנה שבאגרת (לא 253)",
         "source_paragraph": 94
       }
     },
@@ -2421,25 +3681,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_012",
-        "person_id": "person_03_012",
+        "tenure_id": "tenure_03_014",
+        "person_id": "person_03_014",
         "name_he": "רב חסדא",
         "name_en": "Rav Chisda",
         "period_he": "אמוראי בבל",
-        "generation_order": 12,
+        "generation_order": 15,
         "role_he": "ראש ישיבה",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 299,
         "year_end_ce": 309,
         "year_mid_ce": 304.0,
@@ -2461,12 +3721,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_013",
-        "person_id": "person_03_013",
+        "tenure_id": "tenure_03_015",
+        "person_id": "person_03_015",
         "name_he": "רב הונא בר חייא",
         "name_en": "Rav Huna bar Chiya",
         "period_he": "אמוראי בבל",
-        "generation_order": 13,
+        "generation_order": 16,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2482,7 +3742,7 @@
         "years_source": "אומדן חיצוני; מלך בפומבדיתא בשנים שבהן רבה סירב לשררה (פסקה 97)",
         "teacher_or_predecessor_name": "רב חסדא",
         "successor_name": "רבה בר נחמני",
-        "notes": "",
+        "notes": "נזכר בפסקה 97 לצד רבה בר נחמני; חפיפת הטווחים עמו אינה שרשרת ירושה פשוטה",
         "source_paragraph": 97
       }
     },
@@ -2496,12 +3756,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_014",
-        "person_id": "person_03_014",
+        "tenure_id": "tenure_03_016",
+        "person_id": "person_03_016",
         "name_he": "רבה בר נחמני",
         "name_en": "Rabba bar Nachmani",
         "period_he": "אמוראי בבל",
-        "generation_order": 14,
+        "generation_order": 17,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2517,7 +3777,7 @@
         "years_source": "מלך 22 שנה; פטירה 320 (תרל\"א לשטרות) לפי האגרת",
         "teacher_or_predecessor_name": "רב יהודה בר יחזקאל",
         "successor_name": "רב יוסף בר חייא",
-        "notes": "",
+        "notes": "בפסקה 97 נזכר לצדו הונא בר חייא כראש בפומבדיתא באותו דור — החפיפה עמו (300–310) אינה שרשרת ירושה פשוטה",
         "source_paragraph": 97
       }
     },
@@ -2531,12 +3791,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_015",
-        "person_id": "person_03_015",
+        "tenure_id": "tenure_03_017",
+        "person_id": "person_03_017",
         "name_he": "רב יוסף בר חייא",
         "name_en": "Rav Yosef bar Chiya",
         "period_he": "אמוראי בבל",
-        "generation_order": 15,
+        "generation_order": 18,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2561,25 +3821,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_016",
-        "person_id": "person_03_016",
+        "tenure_id": "tenure_03_018",
+        "person_id": "person_03_018",
         "name_he": "רבה בר חייא",
         "name_en": "Rabba bar Chiya",
         "period_he": "אמוראי בבל",
-        "generation_order": 16,
+        "generation_order": 19,
         "role_he": "ראש ישיבה",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 310,
         "year_end_ce": 330,
         "year_mid_ce": 320.0,
@@ -2601,12 +3861,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_017",
-        "person_id": "person_03_017",
+        "tenure_id": "tenure_03_019",
+        "person_id": "person_03_019",
         "name_he": "אביי",
         "name_en": "Abaye",
         "period_he": "אמוראי בבל",
-        "generation_order": 17,
+        "generation_order": 20,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2615,14 +3875,14 @@
         "lat": 33.359,
         "lon": 43.784,
         "location_confidence": "medium",
-        "year_start_ce": 323,
+        "year_start_ce": 325,
         "year_end_ce": 338,
-        "year_mid_ce": 330.5,
-        "date_confidence": "high",
-        "years_source": "מלך 13 שנה; פטירה 338 (תרמ\"ט לשטרות) לפי האגרת",
+        "year_mid_ce": 331.5,
+        "date_confidence": "medium",
+        "years_source": "מלך 13 שנה ופטירה 338 (תרמ\"ט לשטרות) לפי האגרת; התחלה ~325 בקירוב לפי המשך",
         "teacher_or_predecessor_name": "רבה בר נחמני",
         "successor_name": "רבא בר יוסף בר חמא",
-        "notes": "",
+        "notes": "תחילת הכהונה תוקנה ל־~325 כדי שתתאים למשך 13 השנה שבאגרת",
         "source_paragraph": 99
       }
     },
@@ -2631,24 +3891,24 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.58,
-          33.09
+          44.554,
+          33.098
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_018",
-        "person_id": "person_03_018",
+        "tenure_id": "tenure_03_020",
+        "person_id": "person_03_020",
         "name_he": "רבא בר יוסף בר חמא",
         "name_en": "Rava bar Yosef bar Chama",
         "period_he": "אמוראי בבל",
-        "generation_order": 18,
+        "generation_order": 21,
         "role_he": "ראש ישיבה",
         "place_id": "place_mahoza",
         "place_he": "מחוזא",
         "place_en": "Mahoza",
         "region_he": "בבל",
-        "lat": 33.09,
-        "lon": 44.58,
+        "lat": 33.098,
+        "lon": 44.554,
         "location_confidence": "medium",
         "year_start_ce": 338,
         "year_end_ce": 352,
@@ -2671,12 +3931,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_019",
-        "person_id": "person_03_019",
+        "tenure_id": "tenure_03_021",
+        "person_id": "person_03_021",
         "name_he": "רב נחמן בר יצחק",
         "name_en": "Rav Nachman bar Yitzchak",
         "period_he": "אמוראי בבל",
-        "generation_order": 19,
+        "generation_order": 22,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2701,24 +3961,24 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.35,
-          32.4
+          44.6,
+          31.75
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_020",
-        "person_id": "person_03_020",
+        "tenure_id": "tenure_03_022",
+        "person_id": "person_03_022",
         "name_he": "רב פפא",
         "name_en": "Rav Papa",
         "period_he": "אמוראי בבל",
-        "generation_order": 20,
+        "generation_order": 23,
         "role_he": "ראש ישיבה",
         "place_id": "place_neresh",
         "place_he": "נרש",
         "place_en": "Neresh",
         "region_he": "בבל",
-        "lat": 32.4,
-        "lon": 44.35,
+        "lat": 31.75,
+        "lon": 44.6,
         "location_confidence": "low",
         "year_start_ce": 356,
         "year_end_ce": 376,
@@ -2741,12 +4001,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_021",
-        "person_id": "person_03_021",
+        "tenure_id": "tenure_03_023",
+        "person_id": "person_03_023",
         "name_he": "רב חמא",
         "name_en": "Rav Chama",
         "period_he": "אמוראי בבל",
-        "generation_order": 21,
+        "generation_order": 24,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2776,12 +4036,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_022",
-        "person_id": "person_03_022",
+        "tenure_id": "tenure_03_024",
+        "person_id": "person_03_024",
         "name_he": "רב זביד",
         "name_en": "Rav Zevid",
         "period_he": "אמוראי בבל",
-        "generation_order": 22,
+        "generation_order": 25,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2811,12 +4071,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_023",
-        "person_id": "person_03_023",
+        "tenure_id": "tenure_03_025",
+        "person_id": "person_03_025",
         "name_he": "רב דימי מנהרדעא",
         "name_en": "Rav Dimi of Nehardea",
         "period_he": "אמוראי בבל",
-        "generation_order": 23,
+        "generation_order": 26,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2846,12 +4106,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_024",
-        "person_id": "person_03_024",
+        "tenure_id": "tenure_03_026",
+        "person_id": "person_03_026",
         "name_he": "רפרם (הראשון)",
         "name_en": "Rafram I",
         "period_he": "אמוראי בבל",
-        "generation_order": 24,
+        "generation_order": 27,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2881,12 +4141,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_025",
-        "person_id": "person_03_025",
+        "tenure_id": "tenure_03_027",
+        "person_id": "person_03_027",
         "name_he": "רב כהנא (האחרון)",
         "name_en": "Rav Kahana (the later)",
         "period_he": "אמוראי בבל",
-        "generation_order": 25,
+        "generation_order": 28,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2916,12 +4176,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_026",
-        "person_id": "person_03_026",
+        "tenure_id": "tenure_03_028",
+        "person_id": "person_03_028",
         "name_he": "רב אחא בריה דרבא",
         "name_en": "Rav Acha bar Rava",
         "period_he": "אמוראי בבל",
-        "generation_order": 26,
+        "generation_order": 29,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -2946,33 +4206,33 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_027",
-        "person_id": "person_03_027",
+        "tenure_id": "tenure_03_029",
+        "person_id": "person_03_029",
         "name_he": "רב אשי",
         "name_en": "Rav Ashi",
         "period_he": "אמוראי בבל",
-        "generation_order": 27,
+        "generation_order": 30,
         "role_he": "ראש ישיבה",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
-        "year_start_ce": 376,
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
+        "year_start_ce": 367,
         "year_end_ce": 427,
-        "year_mid_ce": 401.5,
-        "date_confidence": "high",
-        "years_source": "נהג שררה קרוב ל־60 שנה; פטירה 427 (תשל\"ח לשטרות) לפי האגרת",
+        "year_mid_ce": 397.0,
+        "date_confidence": "medium",
+        "years_source": "נהג שררה קרוב ל־60 שנה ופטירה 427 (תשל\"ח לשטרות) לפי האגרת; התחלה ~367 בקירוב לפי המשך",
         "teacher_or_predecessor_name": "רב אחא בריה דרבא",
         "successor_name": "רב יימא",
-        "notes": "במתא מחסיא; רב אשי ורבינא סוף הוראה",
+        "notes": "במתא מחסיא; רב אשי ורבינא סוף הוראה; תחילת הכהונה תוקנה ל־~367 כדי שתתאים ל\"קרוב ל־60 שנה\" שבאגרת",
         "source_paragraph": 102
       }
     },
@@ -2981,25 +4241,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_028",
-        "person_id": "person_03_028",
+        "tenure_id": "tenure_03_030",
+        "person_id": "person_03_030",
         "name_he": "רב יימא",
         "name_en": "Rav Yeima",
         "period_he": "אמוראי בבל",
-        "generation_order": 28,
+        "generation_order": 31,
         "role_he": "ראש ישיבה",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 427,
         "year_end_ce": 432,
         "year_mid_ce": 429.5,
@@ -3016,25 +4276,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_029",
-        "person_id": "person_03_029",
+        "tenure_id": "tenure_03_031",
+        "person_id": "person_03_031",
         "name_he": "רב אידי בר אבין",
         "name_en": "Rav Idi bar Avin",
         "period_he": "אמוראי בבל",
-        "generation_order": 29,
+        "generation_order": 32,
         "role_he": "ראש ישיבה",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 432,
         "year_end_ce": 452,
         "year_mid_ce": 442.0,
@@ -3051,25 +4311,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_030",
-        "person_id": "person_03_030",
+        "tenure_id": "tenure_03_032",
+        "person_id": "person_03_032",
         "name_he": "רב נחמן בר רב הונא",
         "name_en": "Rav Nachman bar Rav Huna",
         "period_he": "אמוראי בבל",
-        "generation_order": 30,
+        "generation_order": 33,
         "role_he": "ראש ישיבה",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 452,
         "year_end_ce": 455,
         "year_mid_ce": 453.5,
@@ -3086,25 +4346,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_031",
-        "person_id": "person_03_031",
+        "tenure_id": "tenure_03_033",
+        "person_id": "person_03_033",
         "name_he": "מר בר רב אשי (רב טביומי)",
         "name_en": "Mar bar Rav Ashi (Rav Tavyumi)",
         "period_he": "אמוראי בבל",
-        "generation_order": 31,
+        "generation_order": 34,
         "role_he": "ראש ישיבה",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 455,
         "year_end_ce": 468,
         "year_mid_ce": 461.5,
@@ -3121,25 +4381,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_032",
-        "person_id": "person_03_032",
+        "tenure_id": "tenure_03_034",
+        "person_id": "person_03_034",
         "name_he": "רבה תוספאה",
         "name_en": "Rabba Tosfa'a",
         "period_he": "אמוראי בבל",
-        "generation_order": 32,
+        "generation_order": 35,
         "role_he": "ראש ישיבה",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 468,
         "year_end_ce": 470,
         "year_mid_ce": 469.0,
@@ -3161,12 +4421,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_033",
-        "person_id": "person_03_033",
+        "tenure_id": "tenure_03_035",
+        "person_id": "person_03_035",
         "name_he": "רב גביהא מבי כתיל",
         "name_en": "Rav Gevihah of Bei Katil",
         "period_he": "אמוראי בבל",
-        "generation_order": 33,
+        "generation_order": 36,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3196,12 +4456,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_034",
-        "person_id": "person_03_034",
+        "tenure_id": "tenure_03_036",
+        "person_id": "person_03_036",
         "name_he": "רפרם מפומבדיתא",
         "name_en": "Rafram of Pumbedita",
         "period_he": "אמוראי בבל",
-        "generation_order": 34,
+        "generation_order": 37,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3231,12 +4491,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_035",
-        "person_id": "person_03_035",
+        "tenure_id": "tenure_03_037",
+        "person_id": "person_03_037",
         "name_he": "רב ריחומאי",
         "name_en": "Rav Richomai",
         "period_he": "אמוראי בבל",
-        "generation_order": 35,
+        "generation_order": 38,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3252,7 +4512,7 @@
         "years_source": "פטירה 449 (תש\"ס לשטרות, בעדן שמדא) לפי האגרת",
         "teacher_or_predecessor_name": "רפרם מפומבדיתא",
         "successor_name": "רב סמא בריה דרבא",
-        "notes": "",
+        "notes": "אמורא שנפטר ב־449; נבדל מרב ריחומי/ריחומאי הסבוראי שנפטר ב־506",
         "source_paragraph": 108
       }
     },
@@ -3266,12 +4526,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_036",
-        "person_id": "person_03_036",
+        "tenure_id": "tenure_03_038",
+        "person_id": "person_03_038",
         "name_he": "רב סמא בריה דרבא",
         "name_en": "Rav Sama bar Rava",
         "period_he": "אמוראי בבל",
-        "generation_order": 36,
+        "generation_order": 39,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3287,7 +4547,7 @@
         "years_source": "פטירה 476 (תשפ\"ז לשטרות) לפי האגרת",
         "teacher_or_predecessor_name": "רב ריחומאי",
         "successor_name": "רב יוסי (סוף הוראה)",
-        "notes": "",
+        "notes": "אמימר בר מר ינקא נהרג ב־470 באמצע כהונתו ולא ירש אותו",
         "source_paragraph": 108
       }
     },
@@ -3301,12 +4561,47 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_037",
-        "person_id": "person_03_037",
+        "tenure_id": "tenure_03_039",
+        "person_id": "person_03_039",
+        "name_he": "אמימר בר מר ינקא",
+        "name_en": "Amemar bar Mar Yenuka",
+        "period_he": "אמוראי בבל",
+        "generation_order": 40,
+        "role_he": "חכם",
+        "place_id": "place_pumbedita",
+        "place_he": "פומבדיתא",
+        "place_en": "Pumbedita",
+        "region_he": "בבל",
+        "lat": 33.359,
+        "lon": 43.784,
+        "location_confidence": "medium",
+        "year_start_ce": 440,
+        "year_end_ce": 470,
+        "year_mid_ce": 455.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני נמוך־ודאות לתחילת הטווח; נהרג באדר 470 (תשפ\"א לשטרות) לפי האגרת (פסקה 109)",
+        "teacher_or_predecessor_name": "",
+        "successor_name": "",
+        "notes": "נאסר עם הונא ראש הגולה ומשרשיא בר פקוד ונהרג בשמד; שיוך לפומבדיתא מקובל בקירוב; נהרג ב־470 באמצע כהונת רב סמא (449–476) ולא ירש אותו; קשרי השרשרת מול סמא ורב יוסי הוסרו כמטעים. ודאות תארוך נמוכה",
+        "source_paragraph": 109
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.784,
+          33.359
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_03_040",
+        "person_id": "person_03_040",
         "name_he": "רב יוסי (סוף הוראה)",
         "name_en": "Rav Yosi (end of hora'ah)",
         "period_he": "אמוראי בבל",
-        "generation_order": 37,
+        "generation_order": 41,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3331,25 +4626,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
-        "tenure_id": "tenure_03_038",
-        "person_id": "person_03_038",
+        "tenure_id": "tenure_03_041",
+        "person_id": "person_03_041",
         "name_he": "רב אבינא בר רב הונא (רבינא)",
         "name_en": "Rav Avina bar Rav Huna (Ravina)",
         "period_he": "אמוראי בבל",
-        "generation_order": 38,
+        "generation_order": 42,
         "role_he": "חכם",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 449,
         "year_end_ce": 500,
         "year_mid_ce": 474.5,
@@ -3373,8 +4668,8 @@
       "properties": {
         "tenure_id": "tenure_04_001",
         "person_id": "person_04_001",
-        "name_he": "רב ריחומי",
-        "name_en": "Rav Richumi",
+        "name_he": "רב ריחומי (ריחומאי הסבוראי)",
+        "name_en": "Rav Richumi (Richumai the Savora)",
         "period_he": "סבוראים",
         "generation_order": 1,
         "role_he": "חכם",
@@ -3386,14 +4681,14 @@
         "lon": 43.784,
         "location_confidence": "medium",
         "year_start_ce": 500,
-        "year_end_ce": 520,
-        "year_mid_ce": 510.0,
+        "year_end_ce": 506,
+        "year_mid_ce": 503.0,
         "date_confidence": "low",
-        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "years_source": "פטירה בניסן 506 (תתי\"ז לשטרות) לפי האגרת (פסקה 110); תחילת הטווח אומדן חיצוני בלבד",
         "teacher_or_predecessor_name": "",
         "successor_name": "רבה (סבוראי)",
-        "notes": "מן הסבוראים המפרשים (פסקה 80); שיוך לפומבדיתא מקובל",
-        "source_paragraph": 80
+        "notes": "איחוד כפילות (בדיקה חוזרת 2026-12-21): \"רב ריחומי\" מן הסבוראים המפרשים (פסקה 80) ו\"רב ריחומאי (הסבוראי)\" שנפטר בניסן 506 (פסקה 110; אית דמחלפין: רב ניחומאי) הם אותו אדם (Jewish Encyclopedia, ערך Sabora) — חוליה אחת, מקורות פסקאות 80+110, תחילת הטווח אומדן. אין לבלבלו עם רב ריחומאי האמורא שנפטר ב־449 (חוליה נפרדת). שיוך לפומבדיתא מקובל",
+        "source_paragraph": 110
       }
     },
     {
@@ -3425,9 +4720,9 @@
         "year_mid_ce": 510.0,
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
-        "teacher_or_predecessor_name": "רב ריחומי",
+        "teacher_or_predecessor_name": "רב ריחומי (ריחומאי הסבוראי)",
         "successor_name": "רב יוסף (סבוראי)",
-        "notes": "",
+        "notes": "אי־ודאות זהות: רבה ורב יוסף הסבוראים (פסקה 80) מול רבה יוסף (פסקה 110) — ייתכן שמדובר באותם אנשים/שיבוש שם; לא הוכרע, נשמרו כחוליות נפרדות כבמקור",
         "source_paragraph": 80
       }
     },
@@ -3462,7 +4757,7 @@
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "רבה (סבוראי)",
         "successor_name": "רב אחא מבי חתים",
-        "notes": "",
+        "notes": "אי־ודאות זהות: רבה ורב יוסף הסבוראים (פסקה 80) מול רבה יוסף (פסקה 110) — ייתכן שמדובר באותם אנשים/שיבוש שם; לא הוכרע, נשמרו כחוליות נפרדות כבמקור",
         "source_paragraph": 80
       }
     },
@@ -3496,43 +4791,8 @@
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "רב יוסף (סבוראי)",
-        "successor_name": "רב רבאי מרוב",
-        "notes": "בי חתים עיר בסביבי נהרדעא לפי האגרת",
-        "source_paragraph": 80
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          43.65,
-          33.45
-        ]
-      },
-      "properties": {
-        "tenure_id": "tenure_04_005",
-        "person_id": "person_04_005",
-        "name_he": "רב רבאי מרוב",
-        "name_en": "Rav Rabai of Rov",
-        "period_he": "סבוראים",
-        "generation_order": 5,
-        "role_he": "חכם",
-        "place_id": "place_rov",
-        "place_he": "רוב",
-        "place_en": "Rov",
-        "region_he": "בבל",
-        "lat": 33.45,
-        "lon": 43.65,
-        "location_confidence": "low",
-        "year_start_ce": 500,
-        "year_end_ce": 560,
-        "year_mid_ce": 530.0,
-        "date_confidence": "low",
-        "years_source": "אומדן חיצוני; האגרת: גאון היה והאריך שנים הרבה",
-        "teacher_or_predecessor_name": "רב אחא מבי חתים",
         "successor_name": "רב סמא בריה דרבנא יהודה",
-        "notes": "רוב בסביב ישיבות נהרדעא לפי האגרת",
+        "notes": "בי חתים עיר בסביבי נהרדעא לפי האגרת",
         "source_paragraph": 80
       }
     },
@@ -3551,7 +4811,7 @@
         "name_he": "רב סמא בריה דרבנא יהודה",
         "name_en": "Rav Sama bar Yehuda",
         "period_he": "סבוראים",
-        "generation_order": 6,
+        "generation_order": 5,
         "role_he": "חכם",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3565,7 +4825,7 @@
         "year_mid_ce": 502.0,
         "date_confidence": "high",
         "years_source": "פטירה 504 (תתט\"ו לשטרות) לפי האגרת; דיינא דבבא היה",
-        "teacher_or_predecessor_name": "רב רבאי מרוב",
+        "teacher_or_predecessor_name": "רב אחא מבי חתים",
         "successor_name": "רב אחאי בר רב הונא",
         "notes": "",
         "source_paragraph": 110
@@ -3586,7 +4846,7 @@
         "name_he": "רב אחאי בר רב הונא",
         "name_en": "Rav Achai bar Rav Huna",
         "period_he": "סבוראים",
-        "generation_order": 7,
+        "generation_order": 6,
         "role_he": "חכם",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3616,12 +4876,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_04_008",
-        "person_id": "person_04_008",
+        "tenure_id": "tenure_04_009",
+        "person_id": "person_04_009",
         "name_he": "רב שמואל בר יהודה",
         "name_en": "Rav Shmuel bar Yehuda",
         "period_he": "סבוראים",
-        "generation_order": 8,
+        "generation_order": 7,
         "role_he": "חכם",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3651,12 +4911,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_04_009",
-        "person_id": "person_04_009",
+        "tenure_id": "tenure_04_010",
+        "person_id": "person_04_010",
         "name_he": "רבינא מאמוציא",
         "name_en": "Ravina of Amotzia",
         "period_he": "סבוראים",
-        "generation_order": 9,
+        "generation_order": 8,
         "role_he": "חכם",
         "place_id": "place_amotzia",
         "place_he": "אמוציא",
@@ -3686,12 +4946,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_04_010",
-        "person_id": "person_04_010",
+        "tenure_id": "tenure_04_011",
+        "person_id": "person_04_011",
         "name_he": "רב אחא בריה דרבה בר אבוה",
         "name_en": "Rav Acha bar Rabba bar Avuha",
         "period_he": "סבוראים",
-        "generation_order": 10,
+        "generation_order": 9,
         "role_he": "חכם",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3721,12 +4981,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_04_011",
-        "person_id": "person_04_011",
+        "tenure_id": "tenure_04_012",
+        "person_id": "person_04_012",
         "name_he": "רב תחנא בר רב חיננא",
         "name_en": "Rav Tachna bar Rav Chinina",
         "period_he": "סבוראים",
-        "generation_order": 11,
+        "generation_order": 10,
         "role_he": "חכם",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3756,12 +5016,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_04_012",
-        "person_id": "person_04_012",
+        "tenure_id": "tenure_04_013",
+        "person_id": "person_04_013",
         "name_he": "מר זוטרא בר רב חיננא",
         "name_en": "Mar Zutra bar Rav Chinina",
         "period_he": "סבוראים",
-        "generation_order": 12,
+        "generation_order": 11,
         "role_he": "חכם",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3791,12 +5051,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_04_013",
-        "person_id": "person_04_013",
+        "tenure_id": "tenure_04_014",
+        "person_id": "person_04_014",
         "name_he": "רבה יוסף",
         "name_en": "Rabba Yosef",
         "period_he": "סבוראים",
-        "generation_order": 13,
+        "generation_order": 12,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3812,7 +5072,7 @@
         "years_source": "אומדן חיצוני; נשאר גאון במתיבתא כמה שנים (פסקה 110)",
         "teacher_or_predecessor_name": "מר זוטרא בר רב חיננא",
         "successor_name": "רב עינא",
-        "notes": "",
+        "notes": "אי־ודאות זהות: רבה ורב יוסף הסבוראים (פסקה 80) מול רבה יוסף (פסקה 110) — ייתכן שמדובר באותם אנשים/שיבוש שם; לא הוכרע, נשמרו כחוליות נפרדות כבמקור",
         "source_paragraph": 110
       }
     },
@@ -3821,25 +5081,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
-        "tenure_id": "tenure_04_014",
-        "person_id": "person_04_014",
+        "tenure_id": "tenure_04_015",
+        "person_id": "person_04_015",
         "name_he": "רב עינא",
         "name_en": "Rav Eina",
         "period_he": "סבוראים",
-        "generation_order": 14,
+        "generation_order": 13,
         "role_he": "ראש ישיבה",
         "place_id": "place_sura-mata-mehasia",
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 540,
         "year_end_ce": 570,
         "year_mid_ce": 555.0,
@@ -3861,12 +5121,12 @@
         ]
       },
       "properties": {
-        "tenure_id": "tenure_04_015",
-        "person_id": "person_04_015",
+        "tenure_id": "tenure_04_016",
+        "person_id": "person_04_016",
         "name_he": "רב סימונא",
         "name_en": "Rav Simona",
         "period_he": "סבוראים",
-        "generation_order": 15,
+        "generation_order": 14,
         "role_he": "ראש ישיבה",
         "place_id": "place_pumbedita",
         "place_he": "פומבדיתא",
@@ -3881,7 +5141,7 @@
         "date_confidence": "low",
         "years_source": "אומדן חיצוני; בפומבדיתא (פסקה 110)",
         "teacher_or_predecessor_name": "רב עינא",
-        "successor_name": "",
+        "successor_name": "רב רבאי מרוב",
         "notes": "",
         "source_paragraph": 110
       }
@@ -3891,8 +5151,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.58,
-          33.09
+          43.65,
+          33.45
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_04_005",
+        "person_id": "person_04_005",
+        "name_he": "רב רבאי מרוב",
+        "name_en": "Rav Rabai of Rov",
+        "period_he": "סבוראים",
+        "generation_order": 15,
+        "role_he": "חכם",
+        "place_id": "place_rov",
+        "place_he": "רוב",
+        "place_en": "Rov",
+        "region_he": "בבל",
+        "lat": 33.45,
+        "lon": 43.65,
+        "location_confidence": "low",
+        "year_start_ce": 540,
+        "year_end_ce": 550,
+        "year_mid_ce": 545.0,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני; נפטר ~550, אחרי רב סימונא לפי סדר פסקה 110; האגרת: גאון היה והאריך שנים הרבה",
+        "teacher_or_predecessor_name": "רב סימונא",
+        "successor_name": "",
+        "notes": "רוב בסביב ישיבות נהרדעא לפי האגרת; מוקם אחרי רב סימונא לפי פסקה 110 (לא בראש רשימת פסקה 80); רוב בסביב ישיבות נהרדעא לפי האגרת",
+        "source_paragraph": 80
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.554,
+          33.098
         ]
       },
       "properties": {
@@ -3907,8 +5202,8 @@
         "place_he": "מחוזא",
         "place_en": "Mahoza",
         "region_he": "בבל",
-        "lat": 33.09,
-        "lon": 44.58,
+        "lat": 33.098,
+        "lon": 44.554,
         "location_confidence": "medium",
         "year_start_ce": 180,
         "year_end_ce": 219,
@@ -3917,7 +5212,7 @@
         "years_source": "אומדן חיצוני; בימי רבי, נפטר בימיו (פסקאות 86-87)",
         "teacher_or_predecessor_name": "",
         "successor_name": "מר עוקבא",
-        "notes": "מיקום מושבו מקובל כמחוזא/בבל, לא מפורש באגרת",
+        "notes": "מיקום מושבו מקובל כמחוזא/בבל, לא מפורש באגרת; רשימת ראשי הגולה במאגר חלקית (רק מי שהאגרת מזכירה), עם פערים גדולים: 508–730 ו־834–917",
         "source_paragraph": 86
       }
     },
@@ -3926,8 +5221,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.58,
-          33.09
+          44.554,
+          33.098
         ]
       },
       "properties": {
@@ -3942,8 +5237,8 @@
         "place_he": "מחוזא",
         "place_en": "Mahoza",
         "region_he": "בבל",
-        "lat": 33.09,
-        "lon": 44.58,
+        "lat": 33.098,
+        "lon": 44.554,
         "location_confidence": "medium",
         "year_start_ce": 220,
         "year_end_ce": 250,
@@ -3961,8 +5256,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -3977,9 +5272,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 400,
         "year_end_ce": 430,
         "year_mid_ce": 415.0,
@@ -3987,7 +5282,7 @@
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "מר עוקבא",
         "successor_name": "מרימר",
-        "notes": "כפוף לרב אשי; רגלו במתא מחסיא",
+        "notes": "כפוף לרב אשי; רגלו במתא מחסיא; חפיפת טווחים בין ראשי גולה: יריבות/אי־ודאות תארוך, לא כהונה משותפת ודאית",
         "source_paragraph": 103
       }
     },
@@ -3996,8 +5291,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4012,9 +5307,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 420,
         "year_end_ce": 450,
         "year_mid_ce": 435.0,
@@ -4022,7 +5317,7 @@
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "הונא בר נתן",
         "successor_name": "מר זוטרא (ראש גולה)",
-        "notes": "אחרי הונא בר נתן לפי האגרת",
+        "notes": "אחרי הונא בר נתן לפי האגרת; חפיפת טווחים בין ראשי גולה: יריבות/אי־ודאות תארוך, לא כהונה משותפת ודאית",
         "source_paragraph": 103
       }
     },
@@ -4031,8 +5326,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.58,
-          33.09
+          44.554,
+          33.098
         ]
       },
       "properties": {
@@ -4047,8 +5342,8 @@
         "place_he": "מחוזא",
         "place_en": "Mahoza",
         "region_he": "בבל",
-        "lat": 33.09,
-        "lon": 44.58,
+        "lat": 33.098,
+        "lon": 44.554,
         "location_confidence": "medium",
         "year_start_ce": 440,
         "year_end_ce": 470,
@@ -4057,7 +5352,7 @@
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "מרימר",
         "successor_name": "הונא בר מר זוטרא",
-        "notes": "",
+        "notes": "חפיפת טווחים בין ראשי גולה: יריבות/אי־ודאות תארוך, לא כהונה משותפת ודאית",
         "source_paragraph": 103
       }
     },
@@ -4066,8 +5361,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.58,
-          33.09
+          44.554,
+          33.098
         ]
       },
       "properties": {
@@ -4082,8 +5377,8 @@
         "place_he": "מחוזא",
         "place_en": "Mahoza",
         "region_he": "בבל",
-        "lat": 33.09,
-        "lon": 44.58,
+        "lat": 33.098,
+        "lon": 44.554,
         "location_confidence": "medium",
         "year_start_ce": 460,
         "year_end_ce": 470,
@@ -4092,7 +5387,7 @@
         "years_source": "נהרג 470 (תשפ\"א לשטרות) לפי האגרת",
         "teacher_or_predecessor_name": "מר זוטרא (ראש גולה)",
         "successor_name": "רב הונא (ראש גולה, סבוראי)",
-        "notes": "",
+        "notes": "חפיפת טווחים בין ראשי גולה: יריבות/אי־ודאות תארוך, לא כהונה משותפת ודאית",
         "source_paragraph": 109
       }
     },
@@ -4101,8 +5396,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.58,
-          33.09
+          44.554,
+          33.098
         ]
       },
       "properties": {
@@ -4117,8 +5412,8 @@
         "place_he": "מחוזא",
         "place_en": "Mahoza",
         "region_he": "בבל",
-        "lat": 33.09,
-        "lon": 44.58,
+        "lat": 33.098,
+        "lon": 44.554,
         "location_confidence": "medium",
         "year_start_ce": 500,
         "year_end_ce": 508,
@@ -4127,7 +5422,7 @@
         "years_source": "פטירה 508 (תתי\"ט לשטרות) לפי האגרת",
         "teacher_or_predecessor_name": "הונא בר מר זוטרא",
         "successor_name": "שלמה בר חסדאי",
-        "notes": "",
+        "notes": "אחריו פער ברשימה החלקית של ראשי הגולה: 508–730 (אין חוליות במאגר, לא היעדר ראשי גולה בפועל)",
         "source_paragraph": 110
       }
     },
@@ -4162,7 +5457,7 @@
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "רב הונא (ראש גולה, סבוראי)",
         "successor_name": "זכאי בר מר רב אחונאי",
-        "notes": "מינה גאונים בסורא (פסקה 118); מושבו בבגדאד מקובל",
+        "notes": "מינה גאונים בסורא (פסקה 118); מושבו בבגדאד מקובל; בגדאד נוסדה רק ב־762, אחרי סוף הטווח כאן (730–760); השיוך לבגדאד אזורי־מקורב/מאוחר ואינו מושב בעיר עצמה. לפניו פער ברשימה החלקית: 508–730",
         "source_paragraph": 118
       }
     },
@@ -4197,7 +5492,7 @@
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "שלמה בר חסדאי",
         "successor_name": "נטרונאי בר חביבאי",
-        "notes": "",
+        "notes": "חפיפת טווחים בין ראשי גולה: יריבות/אי־ודאות תארוך, לא כהונה משותפת ודאית",
         "source_paragraph": 115
       }
     },
@@ -4231,8 +5526,8 @@
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "זכאי בר מר רב אחונאי",
-        "successor_name": "דוד בן זכאי",
-        "notes": "הודח והלך למערב",
+        "successor_name": "דניאל (ראש גולה)",
+        "notes": "הודח והלך למערב; חפיפת טווחים בין ראשי גולה: יריבות/אי־ודאות תארוך, לא כהונה משותפת ודאית",
         "source_paragraph": 115
       }
     },
@@ -4248,8 +5543,8 @@
       "properties": {
         "tenure_id": "tenure_05_011",
         "person_id": "person_05_011",
-        "name_he": "דוד בן זכאי",
-        "name_en": "David ben Zakkai",
+        "name_he": "דניאל (ראש גולה)",
+        "name_en": "Daniel (Exilarch)",
         "period_he": "ראשי גולה",
         "generation_order": 11,
         "role_he": "ראש גולה",
@@ -4260,15 +5555,15 @@
         "lat": 33.315,
         "lon": 44.366,
         "location_confidence": "high",
-        "year_start_ce": 880,
-        "year_end_ce": 940,
-        "year_mid_ce": 910.0,
+        "year_start_ce": 820,
+        "year_end_ce": 825,
+        "year_mid_ce": 822.5,
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "נטרונאי בר חביבאי",
-        "successor_name": "דוד נשיא (בן יהודה)",
-        "notes": "בימיו נחלשה שלטון ראשי הגולה (פסקה 106); מחלוקתו עם רב סעדיה (פסקה 129)",
-        "source_paragraph": 106
+        "successor_name": "",
+        "notes": "טוען יריב לראשות הגולה מול דוד בן יהודה במחלוקת הנשיאים (פסקה 122); הכרעת הח'ליף אל־מאמון ב־825 לפי מקורות חיצוניים, ולא נודע סופו; חפיפת טווחים בין ראשי גולה: יריבות/אי־ודאות תארוך, לא כהונה משותפת ודאית; יריבו של דוד בן יהודה, לא קודמו/רבו — קשר predecessor_or_teacher ויורש ביניהם הוסרו",
+        "source_paragraph": 122
       }
     },
     {
@@ -4283,8 +5578,8 @@
       "properties": {
         "tenure_id": "tenure_05_012",
         "person_id": "person_05_012",
-        "name_he": "דוד נשיא (בן יהודה)",
-        "name_en": "David the Nasi (ben Yehuda)",
+        "name_he": "דוד בן יהודה",
+        "name_en": "David ben Yehuda",
         "period_he": "ראשי גולה",
         "generation_order": 12,
         "role_he": "ראש גולה",
@@ -4295,14 +5590,14 @@
         "lat": 33.315,
         "lon": 44.366,
         "location_confidence": "high",
-        "year_start_ce": 900,
-        "year_end_ce": 940,
-        "year_mid_ce": 920.0,
+        "year_start_ce": 820,
+        "year_end_ce": 834,
+        "year_mid_ce": 827.0,
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
-        "teacher_or_predecessor_name": "דוד בן זכאי",
-        "successor_name": "",
-        "notes": "מינה גאונים בפומבדיתא ובסורא; ייתכן זהות חלקית עם דוד בן זכאי במסורות שונות — כאן כפי שמופיע באגרת",
+        "teacher_or_predecessor_name": "",
+        "successor_name": "דוד בן זכאי",
+        "notes": "ניצח במחלוקת מול דניאל (פסקה 122) וסמך את מר רב יצחק לגאונות פומבדיתא (פסקה 123); שנים מקובלות חיצוניות, האגרת אינה נותנת שנה; חפיפת טווחים בין ראשי גולה: יריבות/אי־ודאות תארוך, לא כהונה משותפת ודאית; אחריו פער ברשימה החלקית של ראשי הגולה: 834–917; יריבו של דניאל, לא יורשו — קשר predecessor_or_teacher ביניהם הוסר. בינו (עד 834) לבין דוד בן זכאי (מ־917) פער של 83 שנה ברשימה החלקית; אין זו ירושה ישירה",
         "source_paragraph": 122
       }
     },
@@ -4311,8 +5606,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.366,
+          33.315
+        ]
+      },
+      "properties": {
+        "tenure_id": "tenure_05_013",
+        "person_id": "person_05_013",
+        "name_he": "דוד בן זכאי",
+        "name_en": "David ben Zakkai",
+        "period_he": "ראשי גולה",
+        "generation_order": 13,
+        "role_he": "ראש גולה",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
+        "region_he": "בבל",
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
+        "year_start_ce": 917,
+        "year_end_ce": 940,
+        "year_mid_ce": 928.5,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
+        "teacher_or_predecessor_name": "דוד בן יהודה",
+        "successor_name": "",
+        "notes": "בימיו נחלשה שלטון ראשי הגולה (פסקה 106); מחלוקתו עם רב סעדיה (פסקה 129); שנים מקובלות 917–940 — אין לבלבלו עם דוד בן יהודה של המאה ה־9; לפניו פער ברשימה החלקית של ראשי הגולה: 834–917; בינו לבין דוד בן יהודה (עד 834) פער של 83 שנה ברשימה החלקית; הקשר ביניהם הוא סדר רשימה בלבד, לא ירושה ישירה",
+        "source_paragraph": 106
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4327,9 +5657,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 609,
         "year_end_ce": 620,
         "year_mid_ce": 614.5,
@@ -4337,7 +5667,7 @@
         "years_source": "גאון בסורא בשנת 609 (תתק\"כ לשטרות) לפי האגרת",
         "teacher_or_predecessor_name": "",
         "successor_name": "רבי חנינא (סורא)",
-        "notes": "הועבר אחר כך למתא מחסיא בידי שלמה ראש הגולה (פסקה 118)",
+        "notes": "גאון בסורא ב־609; אין לייחס לו את ההעברה למתא מחסיא בידי שלמה ראש הגולה — שלמה הציב את מר רב שמואל (06-008) כ־120 שנה אחר כך (פסקה 118)",
         "source_paragraph": 111
       }
     },
@@ -4346,8 +5676,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4362,9 +5692,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 640,
         "year_end_ce": 660,
         "year_mid_ce": 650.0,
@@ -4381,8 +5711,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4397,9 +5727,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 660,
         "year_end_ce": 680,
         "year_mid_ce": 670.0,
@@ -4416,8 +5746,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4432,17 +5762,17 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 680,
-        "year_end_ce": 700,
-        "year_mid_ce": 690.0,
+        "year_end_ce": 689,
+        "year_mid_ce": 684.5,
         "date_confidence": "low",
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "מר רב הונא (סורא)",
         "successor_name": "מר רב חנינא מנהר פקוד",
-        "notes": "",
+        "notes": "סיום תוקן ל־~689; חפיפה קלה עם יורשו חנינא מנהר פקוד (688–693) היא אי־ודאות תארוך, לא כהונה משותפת ודאית",
         "source_paragraph": 112
       }
     },
@@ -4451,8 +5781,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4467,9 +5797,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 688,
         "year_end_ce": 693,
         "year_mid_ce": 690.5,
@@ -4477,7 +5807,7 @@
         "years_source": "משך כהונה 5 שנים לפי האגרת (פסקה 118); שנים מחושבות ברצף מתחילת המאה (אלף לשטרות) בקירוב",
         "teacher_or_predecessor_name": "מר רב ששנא",
         "successor_name": "מר רב נהילאי הלוי",
-        "notes": "מנהר פקוד",
+        "notes": "מנהר פקוד; חפיפה קלה עם קודמו ששנא (עד ~689) היא אי־ודאות תארוך",
         "source_paragraph": 118
       }
     },
@@ -4486,8 +5816,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4502,9 +5832,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 693,
         "year_end_ce": 711,
         "year_mid_ce": 702.0,
@@ -4521,8 +5851,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4537,9 +5867,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 711,
         "year_end_ce": 729,
         "year_mid_ce": 720.0,
@@ -4556,8 +5886,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4572,9 +5902,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 729,
         "year_end_ce": 747,
         "year_mid_ce": 738.0,
@@ -4591,8 +5921,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4607,9 +5937,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 747,
         "year_end_ce": 752,
         "year_mid_ce": 749.5,
@@ -4626,8 +5956,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4642,9 +5972,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 752,
         "year_end_ce": 752,
         "year_mid_ce": 752.0,
@@ -4661,8 +5991,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4677,9 +6007,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 752,
         "year_end_ce": 756,
         "year_mid_ce": 754.0,
@@ -4696,8 +6026,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4712,9 +6042,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 756,
         "year_end_ce": 761,
         "year_mid_ce": 758.5,
@@ -4731,8 +6061,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4747,18 +6077,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 761,
         "year_end_ce": 769,
         "year_mid_ce": 765.0,
         "date_confidence": "medium",
-        "years_source": "משך כהונה 8 שנים לפי האגרת (פסקה 118); שנים מחושבות ברצף מתחילת המאה (אלף לשטרות) בקירוב",
+        "years_source": "משך כהונה 8 שנים לפי האגרת (פסקה 119); שנים מחושבות ברצף מתחילת המאה (אלף לשטרות) בקירוב",
         "teacher_or_predecessor_name": "מר רב אחונאי כהנא בר מר פפא",
         "successor_name": "מר רב מרי הלוי בר רב משרשיא",
         "notes": "",
-        "source_paragraph": 118
+        "source_paragraph": 119
       }
     },
     {
@@ -4766,8 +6096,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4782,18 +6112,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 769,
         "year_end_ce": 772,
         "year_mid_ce": 770.5,
         "date_confidence": "medium",
-        "years_source": "משך כהונה 3.5 שנים לפי האגרת (פסקה 118); שנים מחושבות ברצף מתחילת המאה (אלף לשטרות) בקירוב",
+        "years_source": "משך כהונה 3.5 שנים לפי האגרת (פסקה 119); שנים מחושבות ברצף מתחילת המאה (אלף לשטרות) בקירוב",
         "teacher_or_predecessor_name": "מר רב חנינא כהנא בר מר רב הונא",
         "successor_name": "מר רב ביבוי הלוי בר מר רב אבא",
         "notes": "",
-        "source_paragraph": 118
+        "source_paragraph": 119
       }
     },
     {
@@ -4801,8 +6131,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4817,18 +6147,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 772,
         "year_end_ce": 783,
         "year_mid_ce": 777.5,
         "date_confidence": "medium",
-        "years_source": "משך כהונה 10.5 שנים לפי האגרת (פסקה 118); שנים מחושבות ברצף מתחילת המאה (אלף לשטרות) בקירוב",
+        "years_source": "משך כהונה 10.5 שנים לפי האגרת (פסקה 119); שנים מחושבות ברצף מתחילת המאה (אלף לשטרות) בקירוב",
         "teacher_or_predecessor_name": "מר רב מרי הלוי בר רב משרשיא",
         "successor_name": "מר רב הילאי בר מר רב מרי",
         "notes": "מנהר פקוד",
-        "source_paragraph": 118
+        "source_paragraph": 119
       }
     },
     {
@@ -4836,8 +6166,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4852,14 +6182,14 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 789,
         "year_end_ce": 798,
         "year_mid_ce": 793.5,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 9 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 9 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב ביבוי הלוי בר מר רב אבא",
         "successor_name": "מר רב יעקב הכהן בר מר רב מרדכי",
         "notes": "",
@@ -4871,8 +6201,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4887,14 +6217,14 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 798,
         "year_end_ce": 812,
         "year_mid_ce": 805.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 14 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 14 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב הילאי בר מר רב מרי",
         "successor_name": "מר רב אבימי",
         "notes": "",
@@ -4906,8 +6236,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4922,14 +6252,14 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 812,
         "year_end_ce": 820,
         "year_mid_ce": 816.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 8 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 8 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב יעקב הכהן בר מר רב מרדכי",
         "successor_name": "מר רב צדוק בר מר רב אשי",
         "notes": "אחי מר רב מרדכי",
@@ -4941,8 +6271,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4957,14 +6287,14 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 820,
         "year_end_ce": 822,
         "year_mid_ce": 821.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 2 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 2 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב אבימי",
         "successor_name": "מר רב הילאי בר מר רב חנניה",
         "notes": "",
@@ -4976,8 +6306,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -4992,14 +6322,14 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 822,
         "year_end_ce": 826,
         "year_mid_ce": 824.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 3.5 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 3.5 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב צדוק בר מר רב אשי",
         "successor_name": "רב קימוי בר מר רב אשי",
         "notes": "",
@@ -5011,8 +6341,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5027,14 +6357,14 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 826,
         "year_end_ce": 829,
         "year_mid_ce": 827.5,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 3.5 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 3.5 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב הילאי בר מר רב חנניה",
         "successor_name": "מר רב משה כהנא בר מר יעקב",
         "notes": "היו מחלוקות שאין לסמוך עליהן",
@@ -5046,8 +6376,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5062,14 +6392,14 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 829,
         "year_end_ce": 840,
         "year_mid_ce": 834.5,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 10.5 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 10.5 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "רב קימוי בר מר רב אשי",
         "successor_name": "מר רב כהן צדק בר מר רב איבומי",
         "notes": "אחריו שנתיים בלא גאון",
@@ -5081,8 +6411,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5097,18 +6427,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 842,
         "year_end_ce": 852,
         "year_mid_ce": 847.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 10.5 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 10.5 שנים לפי האגרת (פסקה 127); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב משה כהנא בר מר יעקב",
         "successor_name": "מר רב שלום בר מר רב בועז",
         "notes": "",
-        "source_paragraph": 126
+        "source_paragraph": 127
       }
     },
     {
@@ -5116,8 +6446,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5132,18 +6462,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 852,
         "year_end_ce": 862,
         "year_mid_ce": 857.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 10 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 10 שנים לפי האגרת (פסקה 127); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב כהן צדק בר מר רב איבומי",
         "successor_name": "מר רב נטרונאי בר מר רב הילאי",
         "notes": "",
-        "source_paragraph": 126
+        "source_paragraph": 127
       }
     },
     {
@@ -5151,8 +6481,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5167,18 +6497,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 862,
         "year_end_ce": 870,
         "year_mid_ce": 866.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 8 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 8 שנים לפי האגרת (פסקה 127); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב שלום בר מר רב בועז",
         "successor_name": "מר רב עמרם בר מר רב ששנא",
         "notes": "",
-        "source_paragraph": 126
+        "source_paragraph": 127
       }
     },
     {
@@ -5186,8 +6516,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5202,18 +6532,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 870,
         "year_end_ce": 888,
         "year_mid_ce": 879.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 18 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 18 שנים לפי האגרת (פסקה 127); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב נטרונאי בר מר רב הילאי",
         "successor_name": "מר רב נחשון בר מר רב צדוק",
         "notes": "בעל סדר רב עמרם; קודם לכן חלק ונקרא גאון וירד",
-        "source_paragraph": 126
+        "source_paragraph": 127
       }
     },
     {
@@ -5221,8 +6551,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5237,18 +6567,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 888,
         "year_end_ce": 896,
         "year_mid_ce": 892.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 8 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 8 שנים לפי האגרת (פסקה 127); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב עמרם בר מר רב ששנא",
         "successor_name": "מר רב צמח בר מר רב חיים",
         "notes": "",
-        "source_paragraph": 126
+        "source_paragraph": 127
       }
     },
     {
@@ -5256,8 +6586,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5272,18 +6602,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 896,
         "year_end_ce": 903,
         "year_mid_ce": 899.5,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 7 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 7 שנים לפי האגרת (פסקה 127); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב נחשון בר מר רב צדוק",
         "successor_name": "מר רב מלכה (סורא)",
         "notes": "אחי מר רב נחשון",
-        "source_paragraph": 126
+        "source_paragraph": 127
       }
     },
     {
@@ -5291,8 +6621,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5307,18 +6637,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 903,
         "year_end_ce": 903,
         "year_mid_ce": 903.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 0.1 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 0.1 שנים לפי האגרת (פסקה 127); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב צמח בר מר רב חיים",
         "successor_name": "מר רב האיי בריה דמר רב נחשון",
         "notes": "מלך חודש אחד",
-        "source_paragraph": 126
+        "source_paragraph": 127
       }
     },
     {
@@ -5326,8 +6656,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5342,18 +6672,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 903,
         "year_end_ce": 910,
         "year_mid_ce": 906.5,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 7 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 7 שנים לפי האגרת (פסקה 127); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב מלכה (סורא)",
         "successor_name": "מר רב הילאי בר רב נטרונאי",
         "notes": "",
-        "source_paragraph": 126
+        "source_paragraph": 127
       }
     },
     {
@@ -5361,8 +6691,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5377,18 +6707,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 910,
         "year_end_ce": 918,
         "year_mid_ce": 914.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 8 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 8 שנים לפי האגרת (פסקה 127); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב האיי בריה דמר רב נחשון",
         "successor_name": "מר רב שלום בר מר רב מישאל",
         "notes": "",
-        "source_paragraph": 126
+        "source_paragraph": 127
       }
     },
     {
@@ -5396,8 +6726,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5412,18 +6742,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 918,
         "year_end_ce": 925,
         "year_mid_ce": 921.5,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 7 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "date_confidence": "low",
+        "years_source": "משך כהונה 7 שנים לפי האגרת (פסקה 128); שנים מחושבות ברצף בקירוב; אזהרת כרונולוגיה: סכום משכי הכהונה באגרת גדול מהמרווח עד עוגן רב סעדיה (928) בכ־17 שנה; הטווח גולמי/משוער בלבד",
         "teacher_or_predecessor_name": "מר רב הילאי בר רב נטרונאי",
         "successor_name": "מר רב יעקב בר מר רב נטרונאי",
         "notes": "אחריו נידלדלה מתא מחסיא",
-        "source_paragraph": 126
+        "source_paragraph": 128
       }
     },
     {
@@ -5431,8 +6761,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5447,18 +6777,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
-        "year_start_ce": 925,
-        "year_end_ce": 938,
-        "year_mid_ce": 931.5,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 13 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
+        "year_start_ce": 911,
+        "year_end_ce": 924,
+        "year_mid_ce": 917.5,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני לפי כרונולוגיה מקובלת (משה גיל): ~911–924; משך 13 שנים באגרת (פסקה 128) אינו מתכנס עם סכום המשכים עד עוגן סעדיה (928)",
         "teacher_or_predecessor_name": "מר רב שלום בר מר רב מישאל",
         "successor_name": "מר רב יום טוב כהנא בר מר רב יעקב",
-        "notes": "",
-        "source_paragraph": 126
+        "notes": "קדם לנתן אלוף ולרב סעדיה (פסקאות 126–129) ואינו חופף את סעדיה (928–942); אי־התכנסות: סכום משכי הכהונה באגרת בסורא גדול מהמרווח עד 928 בכ־17 שנה, ולכן הטווחים הקודמים ברשימה גולמיים/משוערים וחפיפה נראית עמם היא תוצר של החישוב, לא כהונה משותפת. ודאות נמוכה",
+        "source_paragraph": 128
       }
     },
     {
@@ -5466,8 +6796,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5482,18 +6812,18 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
-        "year_start_ce": 938,
-        "year_end_ce": 948,
-        "year_mid_ce": 943.0,
-        "date_confidence": "medium",
-        "years_source": "משך כהונה 10 שנים לפי האגרת (פסקאות 126-128); שנים מחושבות ברצף בקירוב",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
+        "year_start_ce": 924,
+        "year_end_ce": 925,
+        "year_mid_ce": 924.5,
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני לפי כרונולוגיה מקובלת (משה גיל): ~924, לפני נתן אלוף וסעדיה; משך 10 שנים באגרת (פסקה 128) אינו מתכנס עם סכום המשכים עד עוגן סעדיה (928)",
         "teacher_or_predecessor_name": "מר רב יעקב בר מר רב נטרונאי",
         "successor_name": "מר רב נתן אלוף",
-        "notes": "אורג היה; מונה כי לא נמצאו חכמים",
-        "source_paragraph": 126
+        "notes": "אורג היה; מונה כי לא נמצאו חכמים; קדם לנתן אלוף ולרב סעדיה (פסקאות 126–129) ואינו חופף את סעדיה (928–942); סכום משכי הכהונה באגרת אינו מתכנס למרווח עד 928 (עודף ~17 שנה) — ודאות נמוכה",
+        "source_paragraph": 128
       }
     },
     {
@@ -5501,8 +6831,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5517,9 +6847,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 925,
         "year_end_ce": 928,
         "year_mid_ce": 926.5,
@@ -5536,8 +6866,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5552,9 +6882,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 928,
         "year_end_ce": 942,
         "year_mid_ce": 935.0,
@@ -5571,8 +6901,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          44.43,
-          32.48
+          44.45,
+          31.88
         ]
       },
       "properties": {
@@ -5587,9 +6917,9 @@
         "place_he": "סורא / מתא מחסיא",
         "place_en": "Sura / Mata Mehasia",
         "region_he": "בבל",
-        "lat": 32.48,
-        "lon": 44.43,
-        "location_confidence": "medium",
+        "lat": 31.88,
+        "lon": 44.45,
+        "location_confidence": "low",
         "year_start_ce": 928,
         "year_end_ce": 945,
         "year_mid_ce": 936.5,
@@ -5606,8 +6936,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.32,
-          33.43
+          43.717,
+          33.375
         ]
       },
       "properties": {
@@ -5622,9 +6952,9 @@
         "place_he": "פירוז שאבור",
         "place_en": "Piruz Shapur",
         "region_he": "בבל",
-        "lat": 33.43,
-        "lon": 43.32,
-        "location_confidence": "medium",
+        "lat": 33.375,
+        "lon": 43.717,
+        "location_confidence": "high",
         "year_start_ce": 589,
         "year_end_ce": 600,
         "year_mid_ce": 594.5,
@@ -5641,8 +6971,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.32,
-          33.43
+          43.717,
+          33.375
         ]
       },
       "properties": {
@@ -5657,9 +6987,9 @@
         "place_he": "פירוז שאבור",
         "place_en": "Piruz Shapur",
         "region_he": "בבל",
-        "lat": 33.43,
-        "lon": 43.32,
-        "location_confidence": "medium",
+        "lat": 33.375,
+        "lon": 43.717,
+        "location_confidence": "high",
         "year_start_ce": 600,
         "year_end_ce": 630,
         "year_mid_ce": 615.0,
@@ -5694,7 +7024,7 @@
         "region_he": "בבל",
         "lat": 33.42,
         "lon": 43.7,
-        "location_confidence": "medium",
+        "location_confidence": "low",
         "year_start_ce": 630,
         "year_end_ce": 650,
         "year_mid_ce": 640.0,
@@ -5746,8 +7076,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.32,
-          33.43
+          43.717,
+          33.375
         ]
       },
       "properties": {
@@ -5762,9 +7092,9 @@
         "place_he": "פירוז שאבור",
         "place_en": "Piruz Shapur",
         "region_he": "בבל",
-        "lat": 33.43,
-        "lon": 43.32,
-        "location_confidence": "medium",
+        "lat": 33.375,
+        "lon": 43.717,
+        "location_confidence": "high",
         "year_start_ce": 650,
         "year_end_ce": 670,
         "year_mid_ce": 660.0,
@@ -5807,7 +7137,7 @@
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "מר רב יצחק (פירוז שבור)",
         "successor_name": "מר רב בוסאי",
-        "notes": "בימיו תקנו לתת גט לאלתר למורדת",
+        "notes": "בימיו תקנו לתת גט לאלתר למורדת; חפיפה עם בוסאי (675–689) בשנים 675–680: אי־ודאות תארוך/מעבר, לא בהכרח כהונה משותפת",
         "source_paragraph": 112
       }
     },
@@ -5842,7 +7172,7 @@
         "years_source": "אומדן חיצוני (טווח פעילות מקובל; האגרת אינה נותנת שנה)",
         "teacher_or_predecessor_name": "מר רב רבה",
         "successor_name": "מר רב הונא מרי בר מר רבי יוסף",
-        "notes": "",
+        "notes": "חפיפה עם קודמו רבה (660–680) בשנים 675–680: אי־ודאות תארוך/מעבר, לא בהכרח כהונה משותפת",
         "source_paragraph": 112
       }
     },
@@ -6682,7 +8012,7 @@
         "years_source": "משנת 828 (קל\"ט לאלף); מלך 7 שנים",
         "teacher_or_predecessor_name": "מר רב אברהם בן מר רב שרירא",
         "successor_name": "מר רב יצחק בר מר חנניה",
-        "notes": "היה אב בית דין ונקרא גאון במחלוקת הנשיאים",
+        "notes": "היה אב בית דין ונקרא גאון במחלוקת הנשיאים; סתירה פנימית באגרת: התחלה 828 ומשך 7 שנים מסתיימים ב־835, אך יורשו יצחק מתחיל ב־833 לפי האגרת עצמה",
         "source_paragraph": 123
       }
     },
@@ -6717,7 +8047,7 @@
         "years_source": "משנת 833 (קמ\"ד לאלף); מלך 7 שנים",
         "teacher_or_predecessor_name": "מר רב יוסף בר מר רב חייא",
         "successor_name": "מר רב יוסף בר מר רבי",
-        "notes": "",
+        "notes": "התחלתו ב־833 חופפת את סוף כהונת קודמו לפי חישוב המשך (828+7=835) — סתירה פנימית באגרת",
         "source_paragraph": 123
       }
     },
@@ -6971,8 +8301,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.784,
-          33.359
+          44.366,
+          33.315
         ]
       },
       "properties": {
@@ -6983,21 +8313,21 @@
         "period_he": "גאוני פומבדיתא",
         "generation_order": 40,
         "role_he": "ראש ישיבה",
-        "place_id": "place_pumbedita",
-        "place_he": "פומבדיתא",
-        "place_en": "Pumbedita",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
         "region_he": "בבל",
-        "lat": 33.359,
-        "lon": 43.784,
-        "location_confidence": "medium",
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
         "year_start_ce": 890,
-        "year_end_ce": 897,
-        "year_mid_ce": 893.5,
-        "date_confidence": "high",
-        "years_source": "משנת 890 (מאתים ואחד לאלף); מלך 7 שנים וחצי",
+        "year_end_ce": 898,
+        "year_mid_ce": 894.0,
+        "date_confidence": "medium",
+        "years_source": "משנת ~890 (מאתים ואחד לאלף) בקירוב; מלך 7 שנים וחצי לפי האגרת, סיום ~897/898",
         "teacher_or_predecessor_name": "מר רב צמח בר מר פלטוי",
         "successor_name": "מר רב קימוי בר מר רב אחאי",
-        "notes": "",
+        "notes": "מקום פיזי בגדאד; השיוך לפומבדיתא מוסדי (ישיבת פומבדיתא פעלה בבגדאד ושמרה על שמה); נקודת המעבר: בימיו הועברה ישיבת פומבדיתא לבגדאד (שערי שמחה לר\"י אבן גיאת; Encyclopaedia Judaica) — מכאן ואילך גאוני פומבדיתא במאגר משויכים פיזית לבגדאד. סתירה פנימית באגרת: גם הוא וגם קימוי בר אחאי מתוארכים ל\"שנת ר\"א\" (לאלף), ואי אפשר ששניהם התחילו באותה שנה ברצף",
         "source_paragraph": 125
       }
     },
@@ -7006,8 +8336,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.784,
-          33.359
+          44.366,
+          33.315
         ]
       },
       "properties": {
@@ -7018,21 +8348,21 @@
         "period_he": "גאוני פומבדיתא",
         "generation_order": 41,
         "role_he": "ראש ישיבה",
-        "place_id": "place_pumbedita",
-        "place_he": "פומבדיתא",
-        "place_en": "Pumbedita",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
         "region_he": "בבל",
-        "lat": 33.359,
-        "lon": 43.784,
-        "location_confidence": "medium",
-        "year_start_ce": 890,
-        "year_end_ce": 899,
-        "year_mid_ce": 894.5,
-        "date_confidence": "high",
-        "years_source": "משנת 890 (ר\"א לאלף); מלך 8 שנים וחצי — חופף חלקית לקודמו, כנראה מחלוקת/סדר לא ברור",
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
+        "year_start_ce": 898,
+        "year_end_ce": 906,
+        "year_mid_ce": 902.0,
+        "date_confidence": "medium",
+        "years_source": "בקירוב: אחרי האיי בר דוד (~898), מלך 8 שנים וחצי לפי האגרת (פסקה 131)",
         "teacher_or_predecessor_name": "מר רב האיי בר מר רב דוד",
-        "successor_name": "מר רב יהודה בר מר רב שמואל",
-        "notes": "",
+        "successor_name": "מר רב יהודאי בר מר רב שמואל",
+        "notes": "סתירה פנימית באגרת: קימוי מתוארך אף הוא ל\"שנת ר\"א\" (לאלף, ~890) כמו האיי בר דוד קודמו; הטווח כאן מסודר ברצף אחריו (~898–906) וודאותו בינונית לכל היותר. מקום פיזי בגדאד; השיוך לפומבדיתא מוסדי (ישיבת פומבדיתא פעלה בבגדאד ושמרה על שמה)",
         "source_paragraph": 131
       }
     },
@@ -7041,25 +8371,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.784,
-          33.359
+          44.366,
+          33.315
         ]
       },
       "properties": {
         "tenure_id": "tenure_07_042",
         "person_id": "person_07_042",
-        "name_he": "מר רב יהודה בר מר רב שמואל",
-        "name_en": "Mar Rav Yehuda bar Shmuel",
+        "name_he": "מר רב יהודאי בר מר רב שמואל",
+        "name_en": "Mar Rav Yehudai bar Shmuel",
         "period_he": "גאוני פומבדיתא",
         "generation_order": 42,
         "role_he": "ראש ישיבה",
-        "place_id": "place_pumbedita",
-        "place_he": "פומבדיתא",
-        "place_en": "Pumbedita",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
         "region_he": "בבל",
-        "lat": 33.359,
-        "lon": 43.784,
-        "location_confidence": "medium",
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
         "year_start_ce": 906,
         "year_end_ce": 917,
         "year_mid_ce": 911.5,
@@ -7067,7 +8397,7 @@
         "years_source": "מראש שנת 906 (רי\"ז לאלף); מלך 11 שנה וחצי, נפטר אדר 917",
         "teacher_or_predecessor_name": "מר רב קימוי בר מר רב אחאי",
         "successor_name": "מר רב מבשר כהנא בר מר רב קמוי",
-        "notes": "סבו של רב שרירא",
+        "notes": "סבו של רב שרירא; מקום פיזי בגדאד; השיוך לפומבדיתא מוסדי (ישיבת פומבדיתא פעלה בבגדאד ושמרה על שמה)",
         "source_paragraph": 131
       }
     },
@@ -7076,8 +8406,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.784,
-          33.359
+          44.366,
+          33.315
         ]
       },
       "properties": {
@@ -7088,21 +8418,21 @@
         "period_he": "גאוני פומבדיתא",
         "generation_order": 43,
         "role_he": "ראש ישיבה",
-        "place_id": "place_pumbedita",
-        "place_he": "פומבדיתא",
-        "place_en": "Pumbedita",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
         "region_he": "בבל",
-        "lat": 33.359,
-        "lon": 43.784,
-        "location_confidence": "medium",
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
         "year_start_ce": 917,
         "year_end_ce": 926,
         "year_mid_ce": 921.5,
         "date_confidence": "high",
         "years_source": "מחלוקת עד אלול 922; פטירה כסלו 926 (רל\"ז לאלף)",
-        "teacher_or_predecessor_name": "מר רב יהודה בר מר רב שמואל",
+        "teacher_or_predecessor_name": "מר רב יהודאי בר מר רב שמואל",
         "successor_name": "מר רב כהן צדק כהנא בר מר רב יוסף",
-        "notes": "",
+        "notes": "מקום פיזי בגדאד; השיוך לפומבדיתא מוסדי (ישיבת פומבדיתא פעלה בבגדאד ושמרה על שמה)",
         "source_paragraph": 131
       }
     },
@@ -7111,8 +8441,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.784,
-          33.359
+          44.366,
+          33.315
         ]
       },
       "properties": {
@@ -7123,13 +8453,13 @@
         "period_he": "גאוני פומבדיתא",
         "generation_order": 44,
         "role_he": "ראש ישיבה",
-        "place_id": "place_pumbedita",
-        "place_he": "פומבדיתא",
-        "place_en": "Pumbedita",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
         "region_he": "בבל",
-        "lat": 33.359,
-        "lon": 43.784,
-        "location_confidence": "medium",
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
         "year_start_ce": 917,
         "year_end_ce": 936,
         "year_mid_ce": 926.5,
@@ -7137,7 +8467,7 @@
         "years_source": "גאון מתחרה במחלוקת; פטירה 936 (רמ\"ז לאלף)",
         "teacher_or_predecessor_name": "מר רב מבשר כהנא בר מר רב קמוי",
         "successor_name": "מר רב צמח בר מר רב כפנאי",
-        "notes": "",
+        "notes": "מקום פיזי בגדאד; השיוך לפומבדיתא מוסדי (ישיבת פומבדיתא פעלה בבגדאד ושמרה על שמה)",
         "source_paragraph": 131
       }
     },
@@ -7146,8 +8476,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.784,
-          33.359
+          44.366,
+          33.315
         ]
       },
       "properties": {
@@ -7158,13 +8488,13 @@
         "period_he": "גאוני פומבדיתא",
         "generation_order": 45,
         "role_he": "ראש ישיבה",
-        "place_id": "place_pumbedita",
-        "place_he": "פומבדיתא",
-        "place_en": "Pumbedita",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
         "region_he": "בבל",
-        "lat": 33.359,
-        "lon": 43.784,
-        "location_confidence": "medium",
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
         "year_start_ce": 936,
         "year_end_ce": 938,
         "year_mid_ce": 937.0,
@@ -7172,7 +8502,7 @@
         "years_source": "מלך שנתיים וחצי; פטירה בראש שנת 938 (רמ\"ט לאלף)",
         "teacher_or_predecessor_name": "מר רב כהן צדק כהנא בר מר רב יוסף",
         "successor_name": "מר רב חנניה בר מר רב יהודה",
-        "notes": "",
+        "notes": "מקום פיזי בגדאד; השיוך לפומבדיתא מוסדי (ישיבת פומבדיתא פעלה בבגדאד ושמרה על שמה)",
         "source_paragraph": 131
       }
     },
@@ -7181,8 +8511,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.784,
-          33.359
+          44.366,
+          33.315
         ]
       },
       "properties": {
@@ -7193,13 +8523,13 @@
         "period_he": "גאוני פומבדיתא",
         "generation_order": 46,
         "role_he": "ראש ישיבה",
-        "place_id": "place_pumbedita",
-        "place_he": "פומבדיתא",
-        "place_en": "Pumbedita",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
         "region_he": "בבל",
-        "lat": 33.359,
-        "lon": 43.784,
-        "location_confidence": "medium",
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
         "year_start_ce": 938,
         "year_end_ce": 943,
         "year_mid_ce": 940.5,
@@ -7207,7 +8537,7 @@
         "years_source": "מטבת 938 (רמ\"ט לאלף); מלך 5 שנים וחצי, פטירה 943",
         "teacher_or_predecessor_name": "מר רב צמח בר מר רב כפנאי",
         "successor_name": "מר רב אהרן בר מר רב יוסף הכהן",
-        "notes": "אביו של רב שרירא",
+        "notes": "אביו של רב שרירא; מקום פיזי בגדאד; השיוך לפומבדיתא מוסדי (ישיבת פומבדיתא פעלה בבגדאד ושמרה על שמה)",
         "source_paragraph": 131
       }
     },
@@ -7216,8 +8546,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.784,
-          33.359
+          44.366,
+          33.315
         ]
       },
       "properties": {
@@ -7228,13 +8558,13 @@
         "period_he": "גאוני פומבדיתא",
         "generation_order": 47,
         "role_he": "ראש ישיבה",
-        "place_id": "place_pumbedita",
-        "place_he": "פומבדיתא",
-        "place_en": "Pumbedita",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
         "region_he": "בבל",
-        "lat": 33.359,
-        "lon": 43.784,
-        "location_confidence": "medium",
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
         "year_start_ce": 943,
         "year_end_ce": 960,
         "year_mid_ce": 951.5,
@@ -7242,7 +8572,7 @@
         "years_source": "פטירה בסוף שנת 960 (רע\"א לאלף) לפי האגרת",
         "teacher_or_predecessor_name": "מר רב חנניה בר מר רב יהודה",
         "successor_name": "מר רב נחמיה בר מר רב כהן צדק",
-        "notes": "לא מבני חכמי הישיבה אלא מן הסוחרים",
+        "notes": "לא מבני חכמי הישיבה אלא מן הסוחרים; מקום פיזי בגדאד; השיוך לפומבדיתא מוסדי (ישיבת פומבדיתא פעלה בבגדאד ושמרה על שמה)",
         "source_paragraph": 132
       }
     },
@@ -7251,8 +8581,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.784,
-          33.359
+          44.366,
+          33.315
         ]
       },
       "properties": {
@@ -7263,21 +8593,21 @@
         "period_he": "גאוני פומבדיתא",
         "generation_order": 48,
         "role_he": "ראש ישיבה",
-        "place_id": "place_pumbedita",
-        "place_he": "פומבדיתא",
-        "place_en": "Pumbedita",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
         "region_he": "בבל",
-        "lat": 33.359,
-        "lon": 43.784,
-        "location_confidence": "medium",
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
         "year_start_ce": 960,
         "year_end_ce": 968,
         "year_mid_ce": 964.0,
-        "date_confidence": "high",
-        "years_source": "אומדן לפי סדר האגרת; רב שרירא לא קיבל גאונות עד פטירתו",
+        "date_confidence": "low",
+        "years_source": "אומדן חיצוני לפי סדר האגרת; רב שרירא לא קיבל גאונות עד פטירתו",
         "teacher_or_predecessor_name": "מר רב אהרן בר מר רב יוסף הכהן",
         "successor_name": "רב שרירא גאון",
-        "notes": "",
+        "notes": "מקום פיזי בגדאד; השיוך לפומבדיתא מוסדי (ישיבת פומבדיתא פעלה בבגדאד ושמרה על שמה)",
         "source_paragraph": 132
       }
     },
@@ -7286,8 +8616,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.784,
-          33.359
+          44.366,
+          33.315
         ]
       },
       "properties": {
@@ -7298,21 +8628,21 @@
         "period_he": "גאוני פומבדיתא",
         "generation_order": 49,
         "role_he": "ראש ישיבה",
-        "place_id": "place_pumbedita",
-        "place_he": "פומבדיתא",
-        "place_en": "Pumbedita",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
         "region_he": "בבל",
-        "lat": 33.359,
-        "lon": 43.784,
-        "location_confidence": "medium",
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
         "year_start_ce": 968,
-        "year_end_ce": 1006,
-        "year_mid_ce": 987.0,
-        "date_confidence": "low",
-        "years_source": "נסמך לגאונות 968 (רע\"ט לאלף) לפי האגרת; סוף כהונה אומדן חיצוני",
+        "year_end_ce": 998,
+        "year_mid_ce": 983.0,
+        "date_confidence": "medium",
+        "years_source": "נסמך לגאונות 968 (רע\"ט לאלף) לפי האגרת; סיום כהונה 998 בקירוב, כשהוסמך בנו האיי לגאון",
         "teacher_or_predecessor_name": "מר רב חנניה בר מר רב יהודה",
         "successor_name": "רב האיי גאון",
-        "notes": "מחבר האגרת (987); סמך את בנו רב האיי לאב בית דין",
+        "notes": "מחבר האגרת (987); סמך את בנו רב האיי לאב בית דין. כהונתו כגאון 968–998; נפטר ב־1006, שמונה שנים אחרי סיום הכהונה — אין לקרוא את 1006 כסוף כהונה. מקום פיזי בגדאד; השיוך לפומבדיתא מוסדי (ישיבת פומבדיתא פעלה בבגדאד ושמרה על שמה)",
         "source_paragraph": 133
       }
     },
@@ -7321,8 +8651,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          43.784,
-          33.359
+          44.366,
+          33.315
         ]
       },
       "properties": {
@@ -7332,22 +8662,22 @@
         "name_en": "Rav Hai Gaon",
         "period_he": "גאוני פומבדיתא",
         "generation_order": 50,
-        "role_he": "אב בית דין",
-        "place_id": "place_pumbedita",
-        "place_he": "פומבדיתא",
-        "place_en": "Pumbedita",
+        "role_he": "גאון (אב בית דין מ־~986)",
+        "place_id": "place_baghdad",
+        "place_he": "בגדאד",
+        "place_en": "Baghdad",
         "region_he": "בבל",
-        "lat": 33.359,
-        "lon": 43.784,
-        "location_confidence": "medium",
-        "year_start_ce": 970,
+        "lat": 33.315,
+        "lon": 44.366,
+        "location_confidence": "high",
+        "year_start_ce": 998,
         "year_end_ce": 1038,
-        "year_mid_ce": 1004.0,
-        "date_confidence": "low",
-        "years_source": "אב בית דין כשנתיים אחרי סמיכת אביו (פסקה 133); גאונות ופטירה אומדן חיצוני",
+        "year_mid_ce": 1018.0,
+        "date_confidence": "medium",
+        "years_source": "גאון מ־998 בקירוב ופטירה 1038 (מקובל במחקר); אב בית דין עוד קודם לכן (ראה הערה)",
         "teacher_or_predecessor_name": "רב שרירא גאון",
         "successor_name": "",
-        "notes": "בנו של רב שרירא; לימים גאון פומבדיתא",
+        "notes": "בנו של רב שרירא. אב בית דין מ־~986: האגרת (פסקה 133) אומרת בעת הכתיבה (987) שהוא אב בית דין \"מן שיעור תרתין שנין\" — כשנתיים, כלומר מ־~985/986; גאון רק מ־998, עד פטירתו ב־1038. מקום פיזי בגדאד; השיוך לפומבדיתא מוסדי (ישיבת פומבדיתא פעלה בבגדאד ושמרה על שמה)",
         "source_paragraph": 133
       }
     }

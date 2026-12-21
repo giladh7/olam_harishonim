@@ -1,8 +1,8 @@
 ﻿period_id,name_he,name_en,sort_order,year_start_ce,year_end_ce,color_hex,tenure_count
-period_01,תנאים,Tannaim,1,-60,240,#b7791f,39
+period_01,תנאים,Tannaim,1,-60,240,#b7791f,72
 period_02,אמוראי ארץ ישראל,Amoraim of the Land of Israel,2,220,380,#2e7d6b,19
-period_03,אמוראי בבל,Amoraim of Babylonia,3,200,500,#315f9e,38
+period_03,אמוראי בבל,Amoraim of Babylonia,3,180,500,#315f9e,42
 period_04,סבוראים,Savoraim,4,500,570,#7a5aa6,15
-period_05,ראשי גולה,Exilarchs,5,180,940,#8a4b2a,12
-period_06,גאוני סורא,Geonim of Sura,6,609,948,#1f7a8c,37
+period_05,ראשי גולה,Exilarchs,5,180,940,#8a4b2a,13
+period_06,גאוני סורא,Geonim of Sura,6,609,945,#1f7a8c,37
 period_07,גאוני פומבדיתא,Geonim of Pumbedita,7,589,1038,#a03d63,50

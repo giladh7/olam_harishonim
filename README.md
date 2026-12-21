@@ -1,6 +1,6 @@
 # שלד MapLibre — מפת הדורות לפי אגרת רב שרירא גאון
 
-פרויקט סטטי בלי שלב בנייה: HTML + CSS + JS, ספריית MapLibre GL מה־CDN, ונתוני GeoJSON מקומיים.
+פרויקט סטטי בלי שלב בנייה: HTML + CSS + JS, ספריית MapLibre GL 4.7.1 ותוסף ה־RTL לעברית נמצאים בתוך הפרויקט (`vendor/`, עם קבצי הרישיון) — אין תלות ב־CDN. הדבר היחיד שנטען מבחוץ הוא אריחי מפת הרקע (OpenFreeMap).
 
 ## הרצה
 
@@ -22,6 +22,7 @@ src/config.js     הגדרות: מפת רקע, מרכז/זום, תקופות ו�
 src/main.js       המפה, השכבות, הסינון, ציר הזמן והחלוניות
 src/style.css     עיצוב הפאנל (RTL, מותאם מובייל)
 data/             places / tenures / transitions כ־GeoJSON + periods.csv
+vendor/           MapLibre GL + תוסף RTL לעברית (מקומי, בלי CDN)
 ```
 
 ## מה כבר עובד

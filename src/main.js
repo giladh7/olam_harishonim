@@ -1,7 +1,7 @@
 /* שלד MapLibre למפת הדורות.
    שלוש שכבות נתונים: places (נקודות), tenures (חכמים פעילים), transitions (קשתות מעבר).
    הסינון לפי שנה ותקופה נעשה בביטויי filter של MapLibre — בלי לטעון נתונים מחדש. */
-(function () {
+(async function () {
   const cfg = window.CONFIG;
   const state = {
     year: 200,
@@ -14,13 +14,11 @@
   // תוויות בעברית/ערבית דורשות תוסף RTL (בגרסאות MapLibre שלפני 6.9)
   try {
     if (maplibregl.getRTLTextPluginStatus?.() === "unavailable") {
-      maplibregl.setRTLTextPlugin(
-        "https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-rtl-text@0.2.3/dist/mapbox-gl-rtl-text.js",
-        null,
-        false // טעינה מיידית: בטעינה עצלה התוויות נוצרות לפני שהתוסף מגיע והאותיות מתהפכות
-      );
+      // ממתינים שהתוסף ייטען לפני יצירת המפה, אחרת התוויות נוצרות הפוכות
+      // התוסף נמצא בתוך הפרויקט (vendor/) — העברית לא תלויה בשרת חיצוני (CDN)
+      await maplibregl.setRTLTextPlugin("vendor/mapbox-gl-rtl-text.js", false);
     }
-  } catch (e) { /* בלי התוסף המפה עדיין עובדת, רק סדר האותיות בתוויות עלול להתהפך */ }
+  } catch (e) { console.warn("RTL text plugin failed to load", e); }
 
   const map = new maplibregl.Map({
     container: "map",

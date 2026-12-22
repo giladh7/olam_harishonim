@@ -1,0 +1,130 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: "Segoe UI", Arial, sans-serif; }
+body { display: flex; flex-direction: column; background: #faf7f0; color: #26221a; }
+
+/* --- סרגל עליון מינימלי --- */
+#topbar {
+  background: #fffdf7; border-bottom: 1px solid #e3dac6;
+  padding: 10px 16px 8px; flex: 0 0 auto; z-index: 3;
+}
+.title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+#topbar h1 { font-size: 20px; margin: 0; white-space: nowrap; }
+.sub { color: #6b6250; font-size: 13px; }
+.sub a { color: #315f9e; }
+.spacer { flex: 1; }
+#search {
+  width: 220px; padding: 8px 12px; font-size: 15px;
+  border: 1px solid #c9bda0; border-radius: 999px; background: #fff;
+}
+#advanced-toggle {
+  padding: 8px 14px; font-size: 14px; cursor: pointer;
+  border: 1px solid #c9bda0; border-radius: 999px; background: #fff; color: #453e30;
+}
+#advanced-toggle:hover { background: #f3ecdc; }
+#period-chips {
+  display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px;
+  scrollbar-width: none;
+}
+#period-chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; padding: 7px 16px; font-size: 15px; cursor: pointer;
+  border: 1.5px solid #c9bda0; border-radius: 999px; background: #fff; color: #453e30;
+}
+.chip .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; }
+.chip.active { background: #453e30; border-color: #453e30; color: #fffdf7; font-weight: 600; }
+
+/* --- אפשרויות נוספות (מוסתר כברירת מחדל) --- */
+#advanced {
+  position: absolute; top: 118px; inset-inline-end: 16px; width: 300px; max-height: 76%;
+  overflow-y: auto; padding: 14px 16px; z-index: 4;
+  background: #fffdf7; border: 1px solid #ddd2bd; border-radius: 14px;
+  box-shadow: 0 10px 32px rgba(60, 50, 30, 0.18);
+}
+#advanced h2 { font-size: 15px; margin: 14px 0 6px; }
+#advanced h2:first-child { margin-top: 0; }
+#advanced label { display: block; font-size: 14px; margin: 5px 0; cursor: pointer; }
+.swatch { display: inline-block; width: 22px; border-top: 3px solid #444; vertical-align: middle; margin-inline-end: 4px; }
+.swatch.successor { border-top: 3px dotted #b0a58e; }
+.swatch.explicit { border-top: 3px solid #8d8271; }
+.swatch.derived { border-top: 3px dashed #8d8271; }
+.swatch.undecided { border-top: 3px dashed #c4b393; }
+.swatch.rival { border-top: 3px dashed #b3402a; }
+.swatch.colleague { border-top: 3px solid #7a5aa6; }
+#year { width: 100%; }
+#year-label { font-weight: 700; font-size: 18px; }
+.ticks { display: flex; justify-content: space-between; font-size: 11px; color: #8a7f68; }
+.period-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 5px; }
+.note { font-size: 12.5px; line-height: 1.55; color: #5d5545; background: #f3ecdc; border-radius: 8px; padding: 9px 11px; }
+
+/* --- במה וכרטיס --- */
+#stage { flex: 1; min-height: 0; position: relative; }
+#graph { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#graph:active { cursor: grabbing; }
+#zoom-controls {
+  position: absolute; bottom: 16px; inset-inline-end: 16px; z-index: 2;
+  display: flex; flex-direction: column; gap: 6px;
+}
+#zoom-controls button {
+  width: 44px; height: 44px; padding: 0; cursor: pointer;
+  font-size: 24px; line-height: 1; color: #453e30;
+  background: #fffdf7; border: 1px solid #c9bda0; border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(60, 50, 30, 0.14);
+}
+#zoom-controls button:hover { background: #f3ecdc; }
+#zoom-controls button:focus-visible { outline: 2px solid #315f9e; outline-offset: 2px; }
+#zoom-controls #zoom-fit { font-size: 13px; font-weight: 600; }
+#card {
+  position: absolute; bottom: 16px; inset-inline-start: 16px; width: 320px; max-width: calc(100% - 32px);
+  background: #fff; border: 1px solid #ddd2bd; border-radius: 14px; padding: 14px 16px;
+  box-shadow: 0 10px 32px rgba(60, 50, 30, 0.18); z-index: 2;
+}
+#card h3 { margin: 0 0 4px; font-size: 19px; }
+#card .meta { font-size: 14px; line-height: 1.65; color: #453e30; }
+#card .rel { font-size: 14px; line-height: 1.8; margin-top: 8px; }
+#card .notes { font-size: 13px; line-height: 1.6; color: #453e30; margin-top: 8px; max-height: 180px; overflow-y: auto; }
+#card button.link { background: none; border: none; color: #315f9e; cursor: pointer; font-size: 14px; padding: 0; }
+#card .close { float: inline-end; background: none; border: none; font-size: 20px; cursor: pointer; color: #8a7f68; }
+
+/* --- צמתים וקשתות: DAG --- */
+.pill { cursor: pointer; stroke-width: 1.6; }
+.pill.selected { stroke: #26221a; stroke-width: 3; }
+.pill.dim, .pill-label.dim, .edge.dim { opacity: 0.08; }
+.pill-label {
+  font-size: 17px; font-weight: 600; fill: #2c2618; pointer-events: none;
+  text-anchor: middle; dominant-baseline: central;
+}
+.band-label { font-size: 26px; font-weight: 700; fill: #453e30; }
+.band-years { font-size: 16px; fill: #8a7f68; }
+
+/* --- פריסות ישנות --- */
+.lane-label { font-size: 15px; font-weight: 700; fill: #6b6250; }
+.lane-label.big { font-size: 24px; fill: #453e30; }
+.place-label { font-size: 11px; fill: #8a7f68; pointer-events: none;
+  paint-order: stroke; stroke: #faf7f0; stroke-width: 3px; }
+.place-label.dim { opacity: 0.07; }
+.axis-label { font-size: 12px; fill: #8a7f68; }
+.node { cursor: pointer; stroke: #fffdf7; stroke-width: 1.4; }
+.node.dim, .node-label.dim { opacity: 0.07; }
+.node.selected { stroke: #26221a; stroke-width: 2.6; }
+.node-label { font-size: 12.5px; fill: #26221a; pointer-events: none;
+  paint-order: stroke; stroke: #faf7f0; stroke-width: 3px; }
+.node-label.big { font-size: 15px; font-weight: 600; }
+.edge { fill: none; }
+.edge.teacher { stroke: #8d8271; stroke-width: 1.7; opacity: 0.65; }
+.edge.teacher.explicit { stroke-dasharray: none; }
+.edge.teacher.derived { stroke-dasharray: 7 5; opacity: 0.55; }
+.edge.teacher.undecided { stroke-dasharray: 9 3 2 3; opacity: 0.5; }
+.edge.successor { stroke: #b0a58e; stroke-width: 1.2; stroke-dasharray: 1.5 5; stroke-linecap: round; opacity: 0.6; }
+.edge.colleague { stroke: #7a5aa6; stroke-width: 1.6; opacity: 0.85; }
+.edge.rival { stroke: #b3402a; stroke-width: 2.2; stroke-dasharray: 8 5; opacity: 0.9; }
+.col-label { font-size: 17px; font-weight: 700; fill: #453e30; }
+.col-sep { stroke: #e7ddc8; stroke-width: 1; }
+.band-sep { stroke: #efe6d2; stroke-width: 1; }
+.edge.hl { stroke: #b3402a; stroke-width: 2.8; opacity: 1; }
+
+@media (max-width: 760px) {
+  #topbar h1 { font-size: 17px; }
+  .sub { display: none; }
+  #search { width: 150px; }
+  #advanced { top: 108px; width: calc(100% - 24px); inset-inline-end: 12px; }
+}

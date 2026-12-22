@@ -21,7 +21,7 @@ window.CONFIG = {
     { name_he: "גאוני פומבדיתא", color: "#a03d63" },
   ],
   yearMin: -60,
-  yearMax: 1038,
+  yearMax: 1040,
   playStepYears: 4, // שנים לכל פעימת הפעלה
   playIntervalMs: 120,
 };

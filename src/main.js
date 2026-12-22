@@ -1,6 +1,24 @@
 /* שלד MapLibre למפת הדורות.
    שלוש שכבות נתונים: places (נקודות), tenures (חכמים פעילים), transitions (קשתות מעבר).
    הסינון לפי שנה ותקופה נעשה בביטויי filter של MapLibre — בלי לטעון נתונים מחדש. */
+
+// מספר פסקה בתצוגה עברית בגימטריה: 44 -> מ"ד, 15 -> ט"ו, 16 -> ט"ז
+function gematria(n) {
+  n = parseInt(n, 10);
+  if (!(n > 0)) return String(n);
+  const ones = "אבגדהוזחט", tens = "יכלמנסעפצ", hund = {100:"ק",200:"ר",300:"ש",400:"ת"};
+  let out = "";
+  while (n >= 400) { out += "ת"; n -= 400; }
+  if (n >= 100) { out += hund[Math.floor(n/100)*100]; n %= 100; }
+  if (n === 15) out += "טו";
+  else if (n === 16) out += "טז";
+  else {
+    if (n >= 10) { out += tens[Math.floor(n/10)-1]; n %= 10; }
+    if (n) out += ones[n-1];
+  }
+  return out.length === 1 ? out + "׳" : out.slice(0,-1) + '"' + out.slice(-1);
+}
+
 (async function () {
   const cfg = window.CONFIG;
   const state = {
@@ -181,7 +199,7 @@
         .setHTML(`<div dir="rtl"><b>${p.name_he}</b><br>
           ${p.period_he} · ${p.role_he}<br>${p.place_he}, ${p.year_start_ce}–${p.year_end_ce}<br>
           <small>${p.notes || ""}</small><br>
-          <small>מקור: אגרת רב שרירא, פסקה ${p.source_paragraph}</small></div>`)
+          <small>${+p.source_paragraph >= 0 ? `מקור: אגרת רב שרירא, פסקה ${p.source_paragraph_he || gematria(p.source_paragraph)}` : "מקור: לא מהאגרת (ראה הערה)"}</small></div>`)
         .addTo(map);
     });
     const onPlaceClick = (e) => {

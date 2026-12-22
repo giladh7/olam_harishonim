@@ -256,7 +256,7 @@
       },
       "properties": {
         "transition_id": "trans_008",
-        "relationship_id": "rel_0035",
+        "relationship_id": "rel_0033",
         "from_person_id": "person_01_019",
         "to_person_id": "person_01_020",
         "from_name_he": "שמעון בן זומא",
@@ -290,7 +290,7 @@
       },
       "properties": {
         "transition_id": "trans_009",
-        "relationship_id": "rel_0037",
+        "relationship_id": "rel_0034",
         "from_person_id": "person_01_020",
         "to_person_id": "person_01_021",
         "from_name_he": "רבי עקיבא בן יוסף",
@@ -324,7 +324,7 @@
       },
       "properties": {
         "transition_id": "trans_010",
-        "relationship_id": "rel_0041",
+        "relationship_id": "rel_0038",
         "from_person_id": "person_01_022",
         "to_person_id": "person_01_023",
         "from_name_he": "רבי אלעזר המודעי",
@@ -358,7 +358,7 @@
       },
       "properties": {
         "transition_id": "trans_011",
-        "relationship_id": "rel_0043",
+        "relationship_id": "rel_0040",
         "from_person_id": "person_01_023",
         "to_person_id": "person_01_024",
         "from_name_he": "רבי יהודה בן בבא",
@@ -392,7 +392,7 @@
       },
       "properties": {
         "transition_id": "trans_012",
-        "relationship_id": "rel_0051",
+        "relationship_id": "rel_0048",
         "from_person_id": "person_01_027",
         "to_person_id": "person_01_028",
         "from_name_he": "רבי אלעזר חסמא",
@@ -426,7 +426,7 @@
       },
       "properties": {
         "transition_id": "trans_013",
-        "relationship_id": "rel_0053",
+        "relationship_id": "rel_0050",
         "from_person_id": "person_01_028",
         "to_person_id": "person_01_029",
         "from_name_he": "אבא חלפתא",
@@ -460,7 +460,7 @@
       },
       "properties": {
         "transition_id": "trans_014",
-        "relationship_id": "rel_0055",
+        "relationship_id": "rel_0052",
         "from_person_id": "person_01_029",
         "to_person_id": "person_01_030",
         "from_name_he": "רבי יהודה בן בתירא (נציבין)",
@@ -494,7 +494,7 @@
       },
       "properties": {
         "transition_id": "trans_015",
-        "relationship_id": "rel_0057",
+        "relationship_id": "rel_0054",
         "from_person_id": "person_01_030",
         "to_person_id": "person_01_031",
         "from_name_he": "רבי חנינא בן אחי רבי יהושע",
@@ -528,7 +528,7 @@
       },
       "properties": {
         "transition_id": "trans_016",
-        "relationship_id": "rel_0059",
+        "relationship_id": "rel_0056",
         "from_person_id": "person_01_031",
         "to_person_id": "person_01_032",
         "from_name_he": "רבי מאיר",
@@ -562,7 +562,7 @@
       },
       "properties": {
         "transition_id": "trans_017",
-        "relationship_id": "rel_0061",
+        "relationship_id": "rel_0058",
         "from_person_id": "person_01_032",
         "to_person_id": "person_01_033",
         "from_name_he": "רבי יהודה בר אילעאי",
@@ -596,7 +596,7 @@
       },
       "properties": {
         "transition_id": "trans_018",
-        "relationship_id": "rel_0063",
+        "relationship_id": "rel_0060",
         "from_person_id": "person_01_033",
         "to_person_id": "person_01_034",
         "from_name_he": "רבי יוסי בן חלפתא",
@@ -630,7 +630,7 @@
       },
       "properties": {
         "transition_id": "trans_019",
-        "relationship_id": "rel_0069",
+        "relationship_id": "rel_0066",
         "from_person_id": "person_01_036",
         "to_person_id": "person_01_037",
         "from_name_he": "רבי נחמיה",
@@ -664,7 +664,7 @@
       },
       "properties": {
         "transition_id": "trans_020",
-        "relationship_id": "rel_0073",
+        "relationship_id": "rel_0070",
         "from_person_id": "person_01_038",
         "to_person_id": "person_01_039",
         "from_name_he": "רבי נתן הבבלי",
@@ -698,7 +698,7 @@
       },
       "properties": {
         "transition_id": "trans_021",
-        "relationship_id": "rel_0127",
+        "relationship_id": "rel_0123",
         "from_person_id": "person_01_064",
         "to_person_id": "person_01_065",
         "from_name_he": "רבי ראובן האיצטרובולי",
@@ -732,7 +732,7 @@
       },
       "properties": {
         "transition_id": "trans_022",
-        "relationship_id": "rel_0131",
+        "relationship_id": "rel_0127",
         "from_person_id": "person_01_066",
         "to_person_id": "person_01_068",
         "from_name_he": "רבי חייא",
@@ -766,7 +766,7 @@
       },
       "properties": {
         "transition_id": "trans_023",
-        "relationship_id": "rel_0133",
+        "relationship_id": "rel_0129",
         "from_person_id": "person_01_068",
         "to_person_id": "person_01_067",
         "from_name_he": "בר קפרא",
@@ -800,7 +800,7 @@
       },
       "properties": {
         "transition_id": "trans_024",
-        "relationship_id": "rel_0135",
+        "relationship_id": "rel_0131",
         "from_person_id": "person_01_067",
         "to_person_id": "person_01_069",
         "from_name_he": "רבי אושעיא",
@@ -834,7 +834,7 @@
       },
       "properties": {
         "transition_id": "trans_025",
-        "relationship_id": "rel_0139",
+        "relationship_id": "rel_0135",
         "from_person_id": "person_01_070",
         "to_person_id": "person_01_071",
         "from_name_he": "רבי יוסי ברבי יהודה",
@@ -868,7 +868,7 @@
       },
       "properties": {
         "transition_id": "trans_026",
-        "relationship_id": "rel_0143",
+        "relationship_id": "rel_0139",
         "from_person_id": "person_02_003",
         "to_person_id": "person_02_001",
         "from_name_he": "רבי אפס",
@@ -902,7 +902,7 @@
       },
       "properties": {
         "transition_id": "trans_027",
-        "relationship_id": "rel_0145",
+        "relationship_id": "rel_0141",
         "from_person_id": "person_02_001",
         "to_person_id": "person_02_002",
         "from_name_he": "רבי חנינא בר חמא",
@@ -936,7 +936,7 @@
       },
       "properties": {
         "transition_id": "trans_028",
-        "relationship_id": "rel_0147",
+        "relationship_id": "rel_0143",
         "from_person_id": "person_02_002",
         "to_person_id": "person_02_004",
         "from_name_he": "רבי ינאי",
@@ -970,7 +970,7 @@
       },
       "properties": {
         "transition_id": "trans_029",
-        "relationship_id": "rel_0151",
+        "relationship_id": "rel_0147",
         "from_person_id": "person_02_005",
         "to_person_id": "person_02_006",
         "from_name_he": "ריש לקיש",
@@ -1004,7 +1004,7 @@
       },
       "properties": {
         "transition_id": "trans_030",
-        "relationship_id": "rel_0153",
+        "relationship_id": "rel_0149",
         "from_person_id": "person_02_006",
         "to_person_id": "person_02_007",
         "from_name_he": "רבי יהושע בן לוי",
@@ -1038,7 +1038,7 @@
       },
       "properties": {
         "transition_id": "trans_031",
-        "relationship_id": "rel_0159",
+        "relationship_id": "rel_0155",
         "from_person_id": "person_02_009",
         "to_person_id": "person_02_010",
         "from_name_he": "רבי אסי",
@@ -1072,7 +1072,7 @@
       },
       "properties": {
         "transition_id": "trans_032",
-        "relationship_id": "rel_0161",
+        "relationship_id": "rel_0157",
         "from_person_id": "person_02_010",
         "to_person_id": "person_02_011",
         "from_name_he": "רבי אבהו",
@@ -1106,7 +1106,7 @@
       },
       "properties": {
         "transition_id": "trans_033",
-        "relationship_id": "rel_0174",
+        "relationship_id": "rel_0170",
         "from_person_id": "person_02_016",
         "to_person_id": "person_02_017",
         "from_name_he": "רבי יצחק נפחא",
@@ -1140,7 +1140,7 @@
       },
       "properties": {
         "transition_id": "trans_034",
-        "relationship_id": "rel_0176",
+        "relationship_id": "rel_0172",
         "from_person_id": "person_02_017",
         "to_person_id": "person_02_019",
         "from_name_he": "רבי חנינא בר פפי",
@@ -1174,7 +1174,7 @@
       },
       "properties": {
         "transition_id": "trans_035",
-        "relationship_id": "rel_0182",
+        "relationship_id": "rel_0178",
         "from_person_id": "person_03_001",
         "to_person_id": "person_03_002",
         "from_name_he": "רב שילא (ריש סדרא)",
@@ -1208,7 +1208,7 @@
       },
       "properties": {
         "transition_id": "trans_036",
-        "relationship_id": "rel_0184",
+        "relationship_id": "rel_0180",
         "from_person_id": "person_03_002",
         "to_person_id": "person_03_003",
         "from_name_he": "רב (אבא אריכא)",
@@ -1242,7 +1242,7 @@
       },
       "properties": {
         "transition_id": "trans_037",
-        "relationship_id": "rel_0191",
+        "relationship_id": "rel_0187",
         "from_person_id": "person_03_005",
         "to_person_id": "person_03_045",
         "from_name_he": "רב אסי (תלמיד־חבר לרב)",
@@ -1276,7 +1276,7 @@
       },
       "properties": {
         "transition_id": "trans_038",
-        "relationship_id": "rel_0192",
+        "relationship_id": "rel_0188",
         "from_person_id": "person_03_045",
         "to_person_id": "person_03_006",
         "from_name_he": "איסי בן היני",
@@ -1290,7 +1290,7 @@
         "from_year_end_ce": 260,
         "to_year_start_ce": 250,
         "to_year_end_ce": 300,
-        "source_paragraph": 70
+        "source_paragraph": 90
       }
     },
     {
@@ -1310,7 +1310,7 @@
       },
       "properties": {
         "transition_id": "trans_039",
-        "relationship_id": "rel_0198",
+        "relationship_id": "rel_0194",
         "from_person_id": "person_03_008",
         "to_person_id": "person_03_009",
         "from_name_he": "רבה בר אבוה",
@@ -1344,7 +1344,7 @@
       },
       "properties": {
         "transition_id": "trans_040",
-        "relationship_id": "rel_0200",
+        "relationship_id": "rel_0196",
         "from_person_id": "person_03_009",
         "to_person_id": "person_03_010",
         "from_name_he": "רב נחמן בר יעקב",
@@ -1378,7 +1378,7 @@
       },
       "properties": {
         "transition_id": "trans_041",
-        "relationship_id": "rel_0202",
+        "relationship_id": "rel_0198",
         "from_person_id": "person_03_010",
         "to_person_id": "person_03_011",
         "from_name_he": "רב יהודה בר יחזקאל",
@@ -1412,7 +1412,7 @@
       },
       "properties": {
         "transition_id": "trans_042",
-        "relationship_id": "rel_0207",
+        "relationship_id": "rel_0203",
         "from_person_id": "person_03_014",
         "to_person_id": "person_03_047",
         "from_name_he": "רב חסדא",
@@ -1446,7 +1446,7 @@
       },
       "properties": {
         "transition_id": "trans_043",
-        "relationship_id": "rel_0209",
+        "relationship_id": "rel_0205",
         "from_person_id": "person_03_047",
         "to_person_id": "person_03_015",
         "from_name_he": "רב אידי בר אבין (הקדמון)",
@@ -1460,7 +1460,7 @@
         "from_year_end_ce": 340,
         "to_year_start_ce": 300,
         "to_year_end_ce": 310,
-        "source_paragraph": 97
+        "source_paragraph": -1
       }
     },
     {
@@ -1480,7 +1480,7 @@
       },
       "properties": {
         "transition_id": "trans_044",
-        "relationship_id": "rel_0217",
+        "relationship_id": "rel_0213",
         "from_person_id": "person_03_043",
         "to_person_id": "person_03_018",
         "from_name_he": "רב כהנא (האמצעי)",
@@ -1492,9 +1492,9 @@
         "to_place_he": "סורא / מתא מחסיא",
         "from_year_start_ce": 280,
         "from_year_end_ce": 320,
-        "to_year_start_ce": 310,
-        "to_year_end_ce": 330,
-        "source_paragraph": 99
+        "to_year_start_ce": 300,
+        "to_year_end_ce": 320,
+        "source_paragraph": -1
       }
     },
     {
@@ -1514,7 +1514,7 @@
       },
       "properties": {
         "transition_id": "trans_045",
-        "relationship_id": "rel_0219",
+        "relationship_id": "rel_0214",
         "from_person_id": "person_03_018",
         "to_person_id": "person_03_019",
         "from_name_he": "רבה בר חייא",
@@ -1524,8 +1524,8 @@
         "from_place_he": "סורא / מתא מחסיא",
         "to_place_id": "place_pumbedita",
         "to_place_he": "פומבדיתא",
-        "from_year_start_ce": 310,
-        "from_year_end_ce": 330,
+        "from_year_start_ce": 300,
+        "from_year_end_ce": 320,
         "to_year_start_ce": 325,
         "to_year_end_ce": 338,
         "source_paragraph": 99
@@ -1548,7 +1548,7 @@
       },
       "properties": {
         "transition_id": "trans_046",
-        "relationship_id": "rel_0225",
+        "relationship_id": "rel_0220",
         "from_person_id": "person_03_044",
         "to_person_id": "person_03_020",
         "from_name_he": "רבא בר בר חנא (בזמן אביי)",
@@ -1582,7 +1582,7 @@
       },
       "properties": {
         "transition_id": "trans_047",
-        "relationship_id": "rel_0227",
+        "relationship_id": "rel_0222",
         "from_person_id": "person_03_020",
         "to_person_id": "person_03_021",
         "from_name_he": "רבא בר יוסף בר חמא",
@@ -1616,7 +1616,7 @@
       },
       "properties": {
         "transition_id": "trans_048",
-        "relationship_id": "rel_0229",
+        "relationship_id": "rel_0224",
         "from_person_id": "person_03_021",
         "to_person_id": "person_03_022",
         "from_name_he": "רב נחמן בר יצחק",
@@ -1650,7 +1650,7 @@
       },
       "properties": {
         "transition_id": "trans_049",
-        "relationship_id": "rel_0231",
+        "relationship_id": "rel_0226",
         "from_person_id": "person_03_022",
         "to_person_id": "person_03_023",
         "from_name_he": "רב פפא",
@@ -1684,7 +1684,7 @@
       },
       "properties": {
         "transition_id": "trans_050",
-        "relationship_id": "rel_0242",
+        "relationship_id": "rel_0237",
         "from_person_id": "person_03_028",
         "to_person_id": "person_03_029",
         "from_name_he": "רב אחא בריה דרבא",
@@ -1718,7 +1718,7 @@
       },
       "properties": {
         "transition_id": "trans_051",
-        "relationship_id": "rel_0257",
+        "relationship_id": "rel_0252",
         "from_person_id": "person_03_034",
         "to_person_id": "person_03_035",
         "from_name_he": "רבה תוספאה",
@@ -1728,7 +1728,7 @@
         "from_place_he": "סורא / מתא מחסיא",
         "to_place_id": "place_pumbedita",
         "to_place_he": "פומבדיתא",
-        "from_year_start_ce": 468,
+        "from_year_start_ce": 467,
         "from_year_end_ce": 470,
         "to_year_start_ce": 419,
         "to_year_end_ce": 433,
@@ -1752,7 +1752,7 @@
       },
       "properties": {
         "transition_id": "trans_052",
-        "relationship_id": "rel_0271",
+        "relationship_id": "rel_0265",
         "from_person_id": "person_04_003",
         "to_person_id": "person_04_004",
         "from_name_he": "רב יוסף (סבוראי)",
@@ -1786,7 +1786,7 @@
       },
       "properties": {
         "transition_id": "trans_053",
-        "relationship_id": "rel_0273",
+        "relationship_id": "rel_0267",
         "from_person_id": "person_04_004",
         "to_person_id": "person_04_006",
         "from_name_he": "רב אחא מבי חתים",
@@ -1820,7 +1820,7 @@
       },
       "properties": {
         "transition_id": "trans_054",
-        "relationship_id": "rel_0279",
+        "relationship_id": "rel_0273",
         "from_person_id": "person_04_009",
         "to_person_id": "person_04_010",
         "from_name_he": "רב שמואל בר יהודה",
@@ -1831,7 +1831,7 @@
         "to_place_id": "place_amotzia",
         "to_place_he": "אמוציא",
         "from_year_start_ce": 500,
-        "from_year_end_ce": 506,
+        "from_year_end_ce": 505,
         "to_year_start_ce": 500,
         "to_year_end_ce": 506,
         "source_paragraph": 110
@@ -1854,7 +1854,7 @@
       },
       "properties": {
         "transition_id": "trans_055",
-        "relationship_id": "rel_0281",
+        "relationship_id": "rel_0275",
         "from_person_id": "person_04_010",
         "to_person_id": "person_04_011",
         "from_name_he": "רבינא מאמוציא",
@@ -1867,7 +1867,7 @@
         "from_year_start_ce": 500,
         "from_year_end_ce": 506,
         "to_year_start_ce": 500,
-        "to_year_end_ce": 511,
+        "to_year_end_ce": 510,
         "source_paragraph": 110
       }
     },
@@ -1888,7 +1888,7 @@
       },
       "properties": {
         "transition_id": "trans_056",
-        "relationship_id": "rel_0289",
+        "relationship_id": "rel_0283",
         "from_person_id": "person_04_014",
         "to_person_id": "person_04_015",
         "from_name_he": "רבה יוסף",
@@ -1922,7 +1922,7 @@
       },
       "properties": {
         "transition_id": "trans_057",
-        "relationship_id": "rel_0291",
+        "relationship_id": "rel_0285",
         "from_person_id": "person_04_015",
         "to_person_id": "person_04_016",
         "from_name_he": "רב עינא",
@@ -1956,7 +1956,7 @@
       },
       "properties": {
         "transition_id": "trans_058",
-        "relationship_id": "rel_0293",
+        "relationship_id": "rel_0287",
         "from_person_id": "person_04_016",
         "to_person_id": "person_04_005",
         "from_name_he": "רב סימונא",
@@ -1990,7 +1990,7 @@
       },
       "properties": {
         "transition_id": "trans_059",
-        "relationship_id": "rel_0297",
+        "relationship_id": "rel_0291",
         "from_person_id": "person_05_002",
         "to_person_id": "person_05_003",
         "from_name_he": "מר עוקבא",
@@ -2024,7 +2024,7 @@
       },
       "properties": {
         "transition_id": "trans_060",
-        "relationship_id": "rel_0301",
+        "relationship_id": "rel_0295",
         "from_person_id": "person_05_004",
         "to_person_id": "person_05_005",
         "from_name_he": "מרימר",
@@ -2058,7 +2058,7 @@
       },
       "properties": {
         "transition_id": "trans_061",
-        "relationship_id": "rel_0307",
+        "relationship_id": "rel_0301",
         "from_person_id": "person_05_007",
         "to_person_id": "person_05_014",
         "from_name_he": "רב הונא (ראש גולה, סבוראי)",
@@ -2092,7 +2092,7 @@
       },
       "properties": {
         "transition_id": "trans_062",
-        "relationship_id": "rel_0309",
+        "relationship_id": "rel_0303",
         "from_person_id": "person_05_014",
         "to_person_id": "person_05_008",
         "from_name_he": "בוסתנאי ראש הגולה",
@@ -2126,7 +2126,7 @@
       },
       "properties": {
         "transition_id": "trans_063",
-        "relationship_id": "rel_0397",
+        "relationship_id": "rel_0391",
         "from_person_id": "person_07_002",
         "to_person_id": "person_07_003",
         "from_name_he": "מר רב מרי בר מר רב דימי",
@@ -2160,7 +2160,7 @@
       },
       "properties": {
         "transition_id": "trans_064",
-        "relationship_id": "rel_0399",
+        "relationship_id": "rel_0393",
         "from_person_id": "person_07_003",
         "to_person_id": "person_07_004",
         "from_name_he": "מר רב חנינא (מן בני גהרא)",
@@ -2194,7 +2194,7 @@
       },
       "properties": {
         "transition_id": "trans_065",
-        "relationship_id": "rel_0401",
+        "relationship_id": "rel_0395",
         "from_person_id": "person_07_004",
         "to_person_id": "person_07_005",
         "from_name_he": "מר רב חנא",
@@ -2228,7 +2228,7 @@
       },
       "properties": {
         "transition_id": "trans_066",
-        "relationship_id": "rel_0403",
+        "relationship_id": "rel_0397",
         "from_person_id": "person_07_005",
         "to_person_id": "person_07_006",
         "from_name_he": "מר רב יצחק (פירוז שבור)",
@@ -2262,7 +2262,7 @@
       },
       "properties": {
         "transition_id": "trans_067",
-        "relationship_id": "rel_0471",
+        "relationship_id": "rel_0465",
         "from_person_id": "person_07_039",
         "to_person_id": "person_07_040",
         "from_name_he": "מר רב צמח בר מר פלטוי",

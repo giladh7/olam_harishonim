@@ -56,6 +56,7 @@ fetch("data/graph.json").then(r => r.json()).then(data => {
   state.scope = periods[0].id; // פתיחה לא עמוסה: תקופה אחת (תנאים)
   buildControls(); layout(); draw(); fitView();
 }).catch(err => {
+  const confHe = { high: "גבוה", medium: "בינוני", low: "נמוך" }[n.yeshiva_confidence] || "";
   const card = document.getElementById("card");
   card.hidden = false;
   card.textContent = "שגיאה בטעינת data/graph.json — יש להריץ שרת מקומי (py -m http.server 8000).";
@@ -78,7 +79,7 @@ const pillW = n => Math.max(96, Math.min(248, 38 + n.name.length * 10.2));
 
 const YESHIVA_ORDER = ["ירושלים","יבנה","אושא","ציפורי","טבריה","לוד","בני ברק","קיסריה","נציבין",
   "גליל (אזור, בלי ישיבה מסוימת)","נהרדעא","שלחי","פומבדיתא","מחוזא","סורא / מתא מחסיא","נרש",
-  "בי חתים","אמוציא","רוב","פירוז שאבור","בגדאד","ראש גולה","ראש גולה / פומבדיתא"];
+  "בי חתים","אמוציא","רוב","פירוז שאבור","בגדאד","ראשי הגולה"];
 function layoutDag() {
   // שורות דור (generation_band) × עמודות ישיבה (yeshiva_he).
   // בתקופה אחת — רק חכמיה; ב"הכול" — כל החוליות באותן שורות דור,
@@ -240,8 +241,13 @@ function buildControls() {
   nodes.slice().sort((a, b) => a.name.localeCompare(b.name, "he")).forEach(n => {
     const o = document.createElement("option"); o.value = n.name; dl.appendChild(o);
   });
+  const normName = t => String(t || "").replace(/[״׳"'`]/g, "").replace(/\s+/g, " ").trim();
   document.getElementById("search").addEventListener("change", e => {
-    const n = nodes.find(x => x.name === e.target.value.trim());
+    const q = normName(e.target.value);
+    if (!q) return;
+    const n = nodes.find(x => normName(x.name) === q)
+      || nodes.find(x => normName(x.name).startsWith(q))
+      || nodes.find(x => normName(x.name).includes(q));
     if (n) select(n.id, true);
   });
   // כפתורי תקופה — הבחירה היחידה בממשק הראשי
@@ -465,16 +471,17 @@ function select(id, center = false) {
   const rivals = edges.filter(e => e.type === "rival" && (e.from === id || e.to === id))
     .map(e => byId.get(e.from === id ? e.to : e.from));
   const links = list => list.length
-    ? list.map(m => `<button class="link" data-id="${m.id}">${m.name}</button>`).join("، ")
+    ? list.map(m => `<button class="link" data-id="${esc(m.id)}">${esc(m.name)}</button>`).join("، ")
     : "—";
   const esc = t => String(t ?? "").replace(/[&<>"]/g, c =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const confHe = { high: "גבוה", medium: "בינוני", low: "נמוך" }[n.yeshiva_confidence] || "";
   const card = document.getElementById("card");
   card.hidden = false;
   card.innerHTML = `
     <button class="close" aria-label="סגירה">×</button>
     <h3>${esc(n.name)}</h3>
-    <div class="meta">${esc(n.period)} · ${esc(n.place)}${n.yeshiva ? "<br/>ישיבה: " + esc(n.yeshiva) + (n.yeshiva_confidence ? " (ביטחון שיוך: " + esc(n.yeshiva_confidence) + ")" : "") : ""}<br/>
+    <div class="meta">${esc(n.period)} · ${esc(n.place)}${n.yeshiva ? "<br/>ישיבה: " + esc(n.yeshiva) + (confHe ? " (ביטחון שיוך: " + confHe + ")" : "") : ""}<br/>
     ${n.role ? esc(n.role) + " · " : ""}${fmtYear(n.year_start)}–${fmtYear(n.year_end)}<br/>
     ${+n.source_paragraph >= 0 ? "פסקה באגרת: " + esc(n.source_paragraph_he || gematria(n.source_paragraph)) : "מקור: לא מהאגרת (ראה הערה)"}</div>
     <div class="rel">רב/קודם: ${links(teachers)}<br/>

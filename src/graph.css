@@ -47,7 +47,7 @@ body { display: flex; flex-direction: column; background: #faf7f0; color: #26221
 .swatch.successor { border-top: 3px dotted #b0a58e; }
 .swatch.explicit { border-top: 3px solid #8d8271; }
 .swatch.derived { border-top: 3px dashed #8d8271; }
-.swatch.undecided { border-top: 3px dashed #c4b393; }
+.swatch.undecided { border-top: none; height: 3px; background: repeating-linear-gradient(to left, #8d8271 0 9px, transparent 9px 12px, #8d8271 12px 14px, transparent 14px 17px); }
 .swatch.rival { border-top: 3px dashed #b3402a; }
 .swatch.colleague { border-top: 3px solid #7a5aa6; }
 #year { width: 100%; }

@@ -67,12 +67,16 @@ function gematria(n) {
     if (!map.getLayer("tenures")) return;
     map.setFilter("tenures", ["all", yearFilter(), periodFilter()]);
     // מעבר מוצג כשהשנה בתוך חלון המעבר (מהתחלת הקודם ועד סוף הממשיך)
-    map.setFilter("transitions", ["all",
+    if (map.getLayer("transitions")) map.setFilter("transitions", ["all",
       ["<=", ["get", "from_year_start_ce"], state.year],
       [">=", ["get", "to_year_end_ce"], state.year],
       periodFilter(),
     ]);
     renderActiveList();
+  }
+  function escHtml(t) {
+    return String(t ?? "").replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
   function fmtYear(y) {
@@ -93,10 +97,10 @@ function gematria(n) {
     document.getElementById("active-list").innerHTML = active.map((f) => {
       const p = f.properties;
       const color = cfg.periods.find((x) => x.name_he === p.period_he)?.color || "#666";
-      return `<li data-lon="${f.geometry.coordinates[0]}" data-lat="${f.geometry.coordinates[1]}" data-place="${p.place_id || ""}">
-        <span class="dot" style="background:${color}"></span>
-        <b>${p.name_he}</b> · ${p.role_he} · ${p.place_he}
-        <span class="years">${p.year_start_ce}–${p.year_end_ce}</span></li>`;
+      return `<li data-lon="${escHtml(f.geometry.coordinates[0])}" data-lat="${escHtml(f.geometry.coordinates[1])}" data-place="${escHtml(p.place_id || "")}">
+        <span class="dot" style="background:${escHtml(color)}"></span>
+        <b>${escHtml(p.name_he)}</b> · ${escHtml(p.role_he)} · ${escHtml(p.place_he)}
+        <span class="years">${escHtml(p.year_start_ce)}–${escHtml(p.year_end_ce)}</span></li>`;
     }).join("");
     document.querySelectorAll("#active-list li").forEach((li) => {
       li.addEventListener("click", () => {
@@ -196,10 +200,10 @@ function gematria(n) {
       const p = e.features[0].properties;
       new maplibregl.Popup({ offset: 10 })
         .setLngLat(e.lngLat)
-        .setHTML(`<div dir="rtl"><b>${p.name_he}</b><br>
-          ${p.period_he} · ${p.role_he}<br>${p.place_he}, ${p.year_start_ce}–${p.year_end_ce}<br>
-          <small>${p.notes || ""}</small><br>
-          <small>${+p.source_paragraph >= 0 ? `מקור: אגרת רב שרירא, פסקה ${p.source_paragraph_he || gematria(p.source_paragraph)}` : "מקור: לא מהאגרת (ראה הערה)"}</small></div>`)
+        .setHTML(`<div dir="rtl"><b>${escHtml(p.name_he)}</b><br>
+          ${escHtml(p.period_he)} · ${escHtml(p.role_he)}<br>${escHtml(p.place_he)}, ${escHtml(p.year_start_ce)}–${escHtml(p.year_end_ce)}<br>
+          <small>${escHtml(p.notes || "")}</small><br>
+          <small>${+p.source_paragraph >= 0 ? `מקור: אגרת רב שרירא, פסקה ${escHtml(p.source_paragraph_he || gematria(p.source_paragraph))}` : "מקור: לא מהאגרת (ראה הערה)"}</small></div>`)
         .addTo(map);
     });
     const onPlaceClick = (e) => {
@@ -207,8 +211,8 @@ function gematria(n) {
       if (state.cities[p.place_id]) { openCityCard(p.place_id); return; }
       new maplibregl.Popup({ offset: 10 })
         .setLngLat(e.lngLat)
-        .setHTML(`<div dir="rtl"><b>${p.name_he}</b> (${p.name_en})<br>
-          ${p.modern_name}<br><small>${p.identification_note}</small></div>`)
+        .setHTML(`<div dir="rtl"><b>${escHtml(p.name_he)}</b> (${escHtml(p.name_en)})<br>
+          ${escHtml(p.modern_name)}<br><small>${escHtml(p.identification_note)}</small></div>`)
         .addTo(map);
     };
     map.on("click", "places", onPlaceClick);
@@ -229,21 +233,22 @@ function gematria(n) {
 
   const periodsEl = document.getElementById("periods");
   periodsEl.innerHTML = cfg.periods.map((p) =>
-    `<label><input type="checkbox" value="${p.name_he}" checked />
-      <span class="dot" style="background:${p.color}"></span>${p.name_he}</label>`).join("");
+    `<label><input type="checkbox" value="${escHtml(p.name_he)}" checked />
+      <span class="dot" style="background:${escHtml(p.color)}"></span>${escHtml(p.name_he)}</label>`).join("");
   periodsEl.addEventListener("change", (e) => {
     e.target.checked ? state.periods.add(e.target.value)
                      : state.periods.delete(e.target.value);
     applyFilters();
   });
 
+  const setVis = (layer, on) => {
+    if (map.getLayer(layer)) map.setLayoutProperty(layer, "visibility", on ? "visible" : "none");
+  };
   document.getElementById("toggle-transitions").addEventListener("change", (e) =>
-    map.setLayoutProperty("transitions", "visibility",
-      e.target.checked ? "visible" : "none"));
+    setVis("transitions", e.target.checked));
   document.getElementById("toggle-places").addEventListener("change", (e) => {
-    const v = e.target.checked ? "visible" : "none";
-    map.setLayoutProperty("places", "visibility", v);
-    map.setLayoutProperty("place-labels", "visibility", v);
+    setVis("places", e.target.checked);
+    setVis("place-labels", e.target.checked);
   });
 
   const playBtn = document.getElementById("play");

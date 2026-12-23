@@ -12,7 +12,10 @@
 
   <aside id="panel">
     <h1>מפת הדורות</h1>
-    <p class="sub">השתלשלות התורה שבעל פה לפי אגרת רב שרירא גאון · <a href="graph.html">רשת רב–תלמיד</a></p>
+    <p class="sub">השתלשלות התורה שבעל פה לפי אגרת רב שרירא גאון · <a id="graph-link" href="graph.html">רשת רב–תלמיד</a></p>
+
+    <input id="search" type="search" list="search-names" placeholder="חיפוש חכם או עיר…" autocomplete="off" aria-label="חיפוש חכם או עיר" />
+    <datalist id="search-names"></datalist>
 
     <div class="year-row">
       <button id="play" type="button" aria-label="הפעל ציר זמן">▶</button>
@@ -41,7 +44,6 @@
 
   <script src="vendor/maplibre-gl.js"></script>
   <script src="src/config.js"></script>
-  <script src="data/city-images.js"></script>
   <script src="src/main.js"></script>
   <script data-goatcounter="https://olam-harishonim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

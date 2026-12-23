@@ -44,9 +44,11 @@ function tint(hex, f = 0.82) {
 
 let nodes = [], edges = [], byId = new Map(), periods = [];
 let selected = null;
+let placeFilter = null; // place_id מהקישור/מהמפה: מדגיש את חכמי העיר
+const urlParams = new URLSearchParams(location.search);
 const state = {
   layout: "dag", scope: null, // scope: period_id או "all" (ב־DAG)
-  successor: false, labels: true, year: 1040, periods: new Set(),
+  successor: false, labels: true, year: Math.max(-60, Math.min(1040, parseInt(urlParams.get("year"), 10) || 1040)), periods: new Set(),
 };
 
 fetch("data/graph.json").then(r => r.json()).then(data => {
@@ -55,6 +57,19 @@ fetch("data/graph.json").then(r => r.json()).then(data => {
   periods.forEach(p => state.periods.add(p.id));
   state.scope = periods[0].id; // פתיחה לא עמוסה: תקופה אחת (תנאים)
   buildControls(); layout(); draw(); fitView();
+  // קישור עמוק / מעבר מהמפה: ?sage=&place=&year= באותה צורה כמו במפה
+  const sageParam = urlParams.get("sage"), placeParam = urlParams.get("place");
+  if (placeParam && nodes.some(n => n.place_id === placeParam)) placeFilter = placeParam;
+  if (sageParam && byId.has(sageParam)) {
+    const n = byId.get(sageParam);
+    if (state.year < n.year_start) { state.year = n.year_start; syncYearInput(); }
+    select(sageParam, true);
+  } else if (placeFilter) {
+    state.scope = "all";
+    document.querySelectorAll("#period-chips .chip").forEach(c =>
+      c.classList.toggle("active", c.dataset.scope === "all"));
+    layout(); draw(); fitView(); syncUrl();
+  } else syncUrl();
 }).catch(err => {
   const confHe = { high: "גבוה", medium: "בינוני", low: "נמוך" }[n.yeshiva_confidence] || "";
   const card = document.getElementById("card");
@@ -235,6 +250,24 @@ function layoutLanes(spaced) {
   });
 }
 
+/* ================= קישור עמוק והקשר ================= */
+function syncUrl() {
+  const q = new URLSearchParams();
+  if (selected) q.set("sage", selected);
+  const place = selected ? byId.get(selected)?.place_id : placeFilter;
+  if (place) q.set("place", place);
+  q.set("year", state.year);
+  history.replaceState(null, "", "?" + q.toString());
+  const ml = document.getElementById("map-link");
+  if (ml) ml.href = "index.html?" + q.toString();
+}
+function syncYearInput() {
+  const year = document.getElementById("year");
+  if (year) year.value = state.year;
+  const label = document.getElementById("year-label");
+  if (label) label.textContent = state.year < 0 ? `${-state.year} לפנה״ס` : state.year;
+}
+
 /* ================= ממשק ================= */
 function buildControls() {
   const dl = document.getElementById("names");
@@ -264,7 +297,7 @@ function buildControls() {
         document.querySelector('input[name="layout"][value="dag"]').checked = true;
       }
       chips.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.scope === value));
-      layout(); draw(); fitView();
+      layout(); draw(); fitView(); syncUrl();
     });
     chips.appendChild(b);
   };
@@ -295,11 +328,12 @@ function buildControls() {
       state.layout = e.target.value; layout(); draw(); fitView();
     }));
   const year = document.getElementById("year");
+  syncYearInput();
   year.addEventListener("input", () => {
     state.year = +year.value;
     document.getElementById("year-label").textContent =
       state.year < 0 ? `${-state.year} לפנה״ס` : state.year;
-    draw();
+    draw(); syncUrl();
   });
 }
 
@@ -369,7 +403,7 @@ function drawDag() {
   });
   nodes.forEach(n => {
     if (!visibleNode(n)) return;
-    const dim = near && !near.has(n.id);
+    const dim = (near && !near.has(n.id)) || (!selected && placeFilter && n.place_id !== placeFilter);
     const rect = el("rect", {
       x: n.x - n.w / 2, y: n.y - PILL_H / 2, width: n.w, height: PILL_H, rx: PILL_H / 2,
       fill: tint(n.color), stroke: n.color,
@@ -429,7 +463,7 @@ function drawLanes() {
     if (!visibleNode(n)) return;
     const c = el("circle", {
       cx: n.x, cy: n.y, r: n.r, fill: n.color,
-      class: "node" + (n.id === selected ? " selected" : (near && !near.has(n.id) ? " dim" : "")),
+      class: "node" + (n.id === selected ? " selected" : ((near && !near.has(n.id)) || (!selected && placeFilter && n.place_id !== placeFilter) ? " dim" : "")),
     });
     const title = el("title"); title.textContent = n.name; c.appendChild(title);
     c.addEventListener("click", ev => { ev.stopPropagation(); select(n.id); });
@@ -487,10 +521,10 @@ function select(id, center = false) {
     <div class="rel">רב/קודם: ${links(teachers)}<br/>
     תלמידים/ממשיכים: ${links(students)}${colleagues.length ? `<br/>בן־זוג: ${links(colleagues)}` : ""}${rivals.length ? `<br/>יריב מקביל: ${links(rivals)}` : ""}</div>
     ${n.notes ? `<div class="notes">${esc(n.notes)}</div>` : ""}`;
-  card.querySelector(".close").addEventListener("click", () => { selected = null; card.hidden = true; draw(); });
+  card.querySelector(".close").addEventListener("click", () => { selected = null; card.hidden = true; draw(); syncUrl(); });
   card.querySelectorAll("button.link").forEach(b =>
     b.addEventListener("click", () => select(b.dataset.id, true)));
-  draw();
+  draw(); syncUrl();
 }
 
 /* ================= זום וגרירה (viewBox) ================= */
@@ -578,5 +612,5 @@ function zoomAt(factor, clientX, clientY) {
 svg.addEventListener("wheel", e => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
 svg.addEventListener("dblclick", e => zoomAt(e.shiftKey ? 1 / 1.5 : 1.5, e.clientX, e.clientY));
 svg.addEventListener("click", () => {
-  if (!moved && selected) { selected = null; document.getElementById("card").hidden = true; draw(); }
+  if (!moved && selected) { selected = null; document.getElementById("card").hidden = true; draw(); syncUrl(); }
 });

@@ -33,6 +33,7 @@ for t in tenures:
         "period_order": int(per["sort_order"]),
         "color": per["color_hex"],
         "place": t["place_he"],
+        "place_id": t.get("place_id", ""),
         "role": t["role_he"],
         "year_start": int(float(t["year_start_ce"])),
         "year_end": int(float(t["year_end_ce"])),

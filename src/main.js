@@ -21,14 +21,30 @@ function gematria(n) {
 
 (async function () {
   const cfg = window.CONFIG;
+  const params = new URLSearchParams(location.search);
   const state = {
-    year: 200,
+    year: Math.max(cfg.yearMin, Math.min(cfg.yearMax, parseInt(params.get("year"), 10) || 200)),
+    selectedSage: null,
+    selectedPlace: null,
+    popup: null,
     periods: new Set(cfg.periods.map((p) => p.name_he)),
     playing: false,
     timer: null,
     tenures: [],
     cities: {},
   };
+
+  // קישור עמוק: ?sage=person_id&place=place_id&year=YYYY — אותה צורה במפה ובתרשים
+  function syncUrl() {
+    const q = new URLSearchParams();
+    if (state.selectedSage) q.set("sage", state.selectedSage);
+    if (state.selectedPlace) q.set("place", state.selectedPlace);
+    q.set("year", state.year);
+    history.replaceState(null, "", "?" + q.toString());
+    const gl = document.getElementById("graph-link");
+    if (gl) gl.href = "graph.html?" + q.toString();
+  }
+  const normName = (s) => String(s || "").replace(/[״׳"'`]/g, "").replace(/\s+/g, " ").trim();
 
   // תוויות בעברית/ערבית דורשות תוסף RTL (בגרסאות MapLibre שלפני 6.9)
   try {
@@ -97,16 +113,13 @@ function gematria(n) {
     document.getElementById("active-list").innerHTML = active.map((f) => {
       const p = f.properties;
       const color = cfg.periods.find((x) => x.name_he === p.period_he)?.color || "#666";
-      return `<li data-lon="${escHtml(f.geometry.coordinates[0])}" data-lat="${escHtml(f.geometry.coordinates[1])}" data-place="${escHtml(p.place_id || "")}">
+      return `<li data-lon="${escHtml(f.geometry.coordinates[0])}" data-lat="${escHtml(f.geometry.coordinates[1])}" data-place="${escHtml(p.place_id || "")}" data-sage="${escHtml(p.person_id || "")}">
         <span class="dot" style="background:${escHtml(color)}"></span>
         <b>${escHtml(p.name_he)}</b> · ${escHtml(p.role_he)} · ${escHtml(p.place_he)}
         <span class="years">${escHtml(p.year_start_ce)}–${escHtml(p.year_end_ce)}</span></li>`;
     }).join("");
     document.querySelectorAll("#active-list li").forEach((li) => {
-      li.addEventListener("click", () => {
-        map.flyTo({ center: [+li.dataset.lon, +li.dataset.lat], zoom: 7 });
-        if (li.dataset.place) openCityCard(li.dataset.place);
-      });
+      li.addEventListener("click", () => selectSage(li.dataset.sage, true));
     });
   }
 
@@ -116,10 +129,40 @@ function gematria(n) {
     return String(t ?? "").replace(/[&<>"']/g, (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
+  const imageLoads = {};
+  function loadCityImage(key) {
+    // איור עיר נטען רק כשפותחים את כרטיס העיר, ורק האיור של אותה עיר
+    if ((window.CITY_IMAGES || {})[key]) return Promise.resolve(window.CITY_IMAGES[key]);
+    if (!imageLoads[key]) imageLoads[key] = new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = "data/city-images/" + key + ".js";
+      s.onload = () => resolve((window.CITY_IMAGES || {})[key] || "");
+      s.onerror = () => resolve("");
+      document.head.appendChild(s);
+    });
+    return imageLoads[key];
+  }
+  function citySagesHtml(placeId) {
+    const sages = state.tenures.map((f) => f.properties)
+      .filter((p) => p.place_id === placeId)
+      .sort((a, b) => a.year_start_ce - b.year_start_ce || a.generation_order - b.generation_order);
+    if (!sages.length) return "";
+    let html = "", last = null;
+    for (const p of sages) {
+      if (p.period_he !== last) { html += `<h3 class="city-sages-period">${esc(p.period_he)}</h3>`; last = p.period_he; }
+      const color = cfg.periods.find((x) => x.name_he === p.period_he)?.color || "#666";
+      html += `<button type="button" class="city-sage" data-sage="${esc(p.person_id)}">
+        <span class="dot" style="background:${esc(color)}"></span><b>${esc(p.name_he)}</b>
+        <span class="years">${esc(p.year_start_ce)}–${esc(p.year_end_ce)}</span><br>
+        <span class="city-sage-role">${esc(p.role_he || "")}</span></button>`;
+    }
+    return `<details class="city-sages"><summary>רבני העיר לדורותיהם (${sages.length})</summary>${html}</details>`;
+  }
   function openCityCard(placeId) {
     const c = state.cities[placeId];
     const el = document.getElementById("city-card");
     if (!c || !el) return;
+    state.selectedPlace = placeId;
     const imgs = c.illustration == null ? []
       : Array.isArray(c.illustration) ? c.illustration : [c.illustration];
     const caps = Array.isArray(c.illustration_caption_he)
@@ -129,7 +172,7 @@ function gematria(n) {
       <button id="city-close" type="button" aria-label="סגור כרטיס עיר">✕</button>
       <h2>${esc(c.name_he)}</h2>
       <div class="city-period">${esc(c.period_label || "")}</div>
-      ${imgs.map((src, i) => `<figure><img src="${esc((window.CITY_IMAGES || {})[src.split("/").pop().replace(/\.[^.]+$/, "")] || src)}" alt="אילוסטרציה של ${esc(c.name_he)}" loading="lazy" />
+      ${imgs.map((src, i) => `<figure><img data-city-img="${esc(src.split("/").pop().replace(/\.[^.]+$/, ""))}" alt="אילוסטרציה של ${esc(c.name_he)}" loading="lazy" hidden />
         <figcaption>${esc(caps[i] || "")}</figcaption></figure>`).join("")}
       ${imgs.length === 0 ? `<p class="city-noimg">אין אילוסטרציה — המקום לא מזוהה בוודאות.</p>` : ""}
       <dl>
@@ -140,10 +183,90 @@ function gematria(n) {
       <ul>${(c.key_facts || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
       <p class="city-uncertainty">${esc(confHe)}${c.uncertainty_note ? " · " + esc(c.uncertainty_note) : ""}</p>
       ${(c.sources || []).length ? `<p class="city-sources">מקורות: ${c.sources.map((u, i) =>
-        `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ")}</p>` : ""}`;
+        `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ")}</p>` : ""}
+      ${citySagesHtml(placeId)}`;
     el.hidden = false;
+    el.querySelectorAll("img[data-city-img]").forEach((img) => {
+      loadCityImage(img.dataset.cityImg).then((src) => {
+        if (src && state.selectedPlace === placeId) { img.src = src; img.hidden = false; }
+      });
+    });
+    el.querySelectorAll(".city-sage").forEach((b) =>
+      b.addEventListener("click", () => selectSage(b.dataset.sage, true)));
     el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    document.getElementById("city-close").addEventListener("click", () => { el.hidden = true; });
+    document.getElementById("city-close").addEventListener("click", () => {
+      el.hidden = true; state.selectedPlace = null; syncUrl();
+    });
+    syncUrl();
+  }
+
+  function sagePopup(p, lngLat) {
+    if (state.popup) state.popup.remove();
+    state.popup = new maplibregl.Popup({ offset: 10 })
+      .setLngLat(lngLat)
+      .setHTML(`<div dir="rtl"><b>${escHtml(p.name_he)}</b><br>
+        ${escHtml(p.period_he)} · ${escHtml(p.role_he)}<br>${escHtml(p.place_he)}, ${escHtml(p.year_start_ce)}–${escHtml(p.year_end_ce)}<br>
+        <small>${escHtml(p.notes || "")}</small><br>
+        <small>${+p.source_paragraph >= 0 ? `מקור: אגרת רב שרירא, פסקה ${escHtml(p.source_paragraph_he || gematria(p.source_paragraph))}` : "מקור: לא מהאגרת (ראה הערה)"}</small></div>`)
+      .addTo(map);
+    state.popup.on("close", () => {
+      if (state.selectedSage === p.person_id) { state.selectedSage = null; syncUrl(); }
+    });
+  }
+  function selectSage(personId, fly = false) {
+    const f = state.tenures.find((x) => x.properties.person_id === personId);
+    if (!f) return false;
+    const p = f.properties;
+    state.selectedSage = personId;
+    state.selectedPlace = p.place_id || null;
+    if (state.year < p.year_start_ce || state.year > p.year_end_ce) {
+      state.year = Math.max(cfg.yearMin, Math.min(cfg.yearMax, p.year_start_ce));
+      document.getElementById("year").value = state.year;
+    }
+    if (!state.periods.has(p.period_he)) {
+      state.periods.add(p.period_he);
+      document.querySelectorAll("#periods input").forEach((cb) => {
+        if (cb.value === p.period_he) cb.checked = true;
+      });
+    }
+    applyFilters();
+    if (fly) map.flyTo({ center: f.geometry.coordinates, zoom: Math.max(map.getZoom(), 7) });
+    sagePopup(p, f.geometry.coordinates);
+    syncUrl();
+    return true;
+  }
+  function goToPlace(placeId, fly = true) {
+    const f = state.tenures.find((x) => x.properties.place_id === placeId);
+    state.selectedSage = null;
+    if (fly && f) map.flyTo({ center: f.geometry.coordinates, zoom: Math.max(map.getZoom(), 7) });
+    openCityCard(placeId);
+  }
+  function buildSearch() {
+    const dl = document.getElementById("search-names");
+    const actions = new Map();
+    const add = (value, action) => {
+      if (actions.has(value)) return;
+      actions.set(value, action);
+      const o = document.createElement("option"); o.value = value; dl.appendChild(o);
+    };
+    state.tenures.map((f) => f.properties)
+      .sort((a, b) => a.name_he.localeCompare(b.name_he, "he"))
+      .forEach((p) => add(`${p.name_he} · ${p.place_he}, ${p.year_start_ce}–${p.year_end_ce}`,
+        () => selectSage(p.person_id, true)));
+    Object.entries(state.cities)
+      .sort((a, b) => a[1].name_he.localeCompare(b[1].name_he, "he"))
+      .forEach(([id, c]) => add(c.name_he, () => goToPlace(id)));
+    document.getElementById("search").addEventListener("change", (e) => {
+      const q = normName(e.target.value);
+      if (!q) return;
+      for (const [value, action] of actions) if (normName(value) === q) { action(); return; }
+      const f = state.tenures.find((x) => normName(x.properties.name_he) === q)
+        || state.tenures.find((x) => normName(x.properties.name_he).startsWith(q))
+        || state.tenures.find((x) => normName(x.properties.name_he).includes(q));
+      if (f) { selectSage(f.properties.person_id, true); return; }
+      const place = Object.entries(state.cities).find(([, c]) => normName(c.name_he).includes(q));
+      if (place) goToPlace(place[0]);
+    });
   }
 
   map.on("load", async () => {
@@ -196,19 +319,10 @@ function gematria(n) {
     });
 
     // חלוניות מידע
-    map.on("click", "tenures", (e) => {
-      const p = e.features[0].properties;
-      new maplibregl.Popup({ offset: 10 })
-        .setLngLat(e.lngLat)
-        .setHTML(`<div dir="rtl"><b>${escHtml(p.name_he)}</b><br>
-          ${escHtml(p.period_he)} · ${escHtml(p.role_he)}<br>${escHtml(p.place_he)}, ${escHtml(p.year_start_ce)}–${escHtml(p.year_end_ce)}<br>
-          <small>${escHtml(p.notes || "")}</small><br>
-          <small>${+p.source_paragraph >= 0 ? `מקור: אגרת רב שרירא, פסקה ${escHtml(p.source_paragraph_he || gematria(p.source_paragraph))}` : "מקור: לא מהאגרת (ראה הערה)"}</small></div>`)
-        .addTo(map);
-    });
+    map.on("click", "tenures", (e) => selectSage(e.features[0].properties.person_id));
     const onPlaceClick = (e) => {
       const p = e.features[0].properties;
-      if (state.cities[p.place_id]) { openCityCard(p.place_id); return; }
+      if (state.cities[p.place_id]) { state.selectedSage = null; openCityCard(p.place_id); return; }
       new maplibregl.Popup({ offset: 10 })
         .setLngLat(e.lngLat)
         .setHTML(`<div dir="rtl"><b>${escHtml(p.name_he)}</b> (${escHtml(p.name_en)})<br>
@@ -222,13 +336,23 @@ function gematria(n) {
       map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
     }
     applyFilters();
+    buildSearch();
+    // קישור עמוק: חכם קודם לעיר; שנה כבר נקראה מהכתובת
+    const sageParam = params.get("sage"), placeParam = params.get("place");
+    if (sageParam && selectSage(sageParam, true)) { /* נפתח החכם */ }
+    else if (placeParam && state.cities[placeParam]) goToPlace(placeParam);
+    else syncUrl();
   });
 
   // --- בקרות ---
   const yearInput = document.getElementById("year");
+  yearInput.value = state.year;
+  let yearSyncTimer = null;
   yearInput.addEventListener("input", () => {
     state.year = +yearInput.value;
     applyFilters();
+    clearTimeout(yearSyncTimer);
+    yearSyncTimer = setTimeout(syncUrl, 400);
   });
 
   const periodsEl = document.getElementById("periods");

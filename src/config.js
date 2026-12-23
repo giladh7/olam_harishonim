@@ -28,9 +28,14 @@ export const CONFIG = {
   },
   center: [40.5, 33.2], // between the Land of Israel and Babylonia
   zoom: 5.2,
-  // No region frame and no panning limits: the map opens between
-  // the Land of Israel and Babylonia, but sages from other parts of
-  // the world are planned, so the whole world stays reachable.
+  // The whole world stays reachable by pan and zoom, on phone and
+  // desktop: no region frame, no panning limits, zoom out to the
+  // full world and world copies while panning across the seam.
+  // The map only opens between the Land of Israel and Babylonia;
+  // sages from other parts of the world are planned.
+  minZoom: 0,
+  maxZoom: 22,
+  renderWorldCopies: true,
 
   // --- Period-group colors (the side legend and the map points) ---
   groupColors: {

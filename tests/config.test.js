@@ -46,6 +46,11 @@ test("every period group has a color and a valid default window", () => {
 test("geography layer is configured and the map is not region-locked", () => {
   assert.equal(CONFIG.maxBounds, undefined);
   assert.equal(CONFIG.regionBounds, undefined);
+  // The whole world is reachable: zoom out to the full world,
+  // world copies across the seam, no panning limits.
+  assert.equal(CONFIG.minZoom, 0);
+  assert.ok(CONFIG.maxZoom >= 18);
+  assert.equal(CONFIG.renderWorldCopies, true);
   assert.match(CONFIG.riverColor, /^#[0-9a-f]{6}$/i);
   assert.ok(Array.isArray(CONFIG.riverWidth));
   assert.ok(Array.isArray(CONFIG.regionLabelOpacity));

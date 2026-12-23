@@ -5,17 +5,17 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=21";
-import { loadDataset, loadCityImage } from "./data/load.js?v=21";
-import { illustrationStems } from "./data/parse.js?v=21";
-import { PERIOD_GROUPS } from "./data/groups.js?v=21";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=21";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=21";
-import { escapeHtml } from "./ui/html.js?v=21";
-import { activeListHtml } from "./ui/active-list.js?v=21";
-import { cityCardHtml } from "./ui/city-card.js?v=21";
-import { chooseMapHit } from "./ui/hit-test.js?v=21";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=21";
+import { CONFIG } from "./config.js?v=22";
+import { loadDataset, loadCityImage } from "./data/load.js?v=22";
+import { illustrationStems } from "./data/parse.js?v=22";
+import { PERIOD_GROUPS } from "./data/groups.js?v=22";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=22";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=22";
+import { escapeHtml } from "./ui/html.js?v=22";
+import { activeListHtml } from "./ui/active-list.js?v=22";
+import { cityCardHtml } from "./ui/city-card.js?v=22";
+import { chooseMapHit } from "./ui/hit-test.js?v=22";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=22";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -184,6 +184,10 @@ async function init() {
     style: CONFIG.style,
     center: CONFIG.center,
     zoom: CONFIG.zoom,
+    minZoom: CONFIG.minZoom,
+    maxZoom: CONFIG.maxZoom,
+    renderWorldCopies: CONFIG.renderWorldCopies,
+    // Explicitly no maxBounds: panning is never region-locked.
   });
   map.addControl(new maplibregl.NavigationControl(), "top-left");
   map.addControl(new maplibregl.ScaleControl(), "bottom-left");

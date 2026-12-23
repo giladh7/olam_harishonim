@@ -1,7 +1,7 @@
 // Data layer: loading. Fetches the raw files and hands them to the parsers.
 // The presentation layer asks for a parsed dataset and never sees raw files.
 
-import { parseDataset, parseGraph, parseCityImageScript } from "./parse.js?v=17";
+import { parseDataset, parseGraph, parseCityImageScript } from "./parse.js?v=18";
 
 export const DATA_URLS = {
   periods: "data/periods.csv",
@@ -10,12 +10,13 @@ export const DATA_URLS = {
   transitions: "data/transitions.geojson",
   cities: "data/cities.json",
   polities: "data/polities.json",
+  geography: "data/geography.json",
   graph: "data/graph.json",
   cityImage: (stem) => `data/city-images/${stem}.js`,
 };
 
 export async function loadDataset({ urls = DATA_URLS, fetchFn = fetch, cityImages = {} } = {}) {
-  const [periodsCsv, places, tenures, transitions, cities, polities] = await Promise.all([
+  const [periodsCsv, places, tenures, transitions, cities, polities, geography] = await Promise.all([
     fetchFn(urls.periods).then((res) => res.text()),
     fetchFn(urls.places).then((res) => res.json()),
     fetchFn(urls.tenures).then((res) => res.json()),
@@ -30,8 +31,13 @@ export async function loadDataset({ urls = DATA_URLS, fetchFn = fetch, cityImage
       console.warn("polities.json failed to load", error);
       return { eras: [] };
     }),
+    // Rivers and region names are an enhancement too.
+    fetchFn(urls.geography).then((res) => res.json()).catch((error) => {
+      console.warn("geography.json failed to load", error);
+      return { rivers: [] };
+    }),
   ]);
-  return parseDataset({ periodsCsv, places, tenures, transitions, cities, polities, cityImages });
+  return parseDataset({ periodsCsv, places, tenures, transitions, cities, polities, geography, cityImages });
 }
 
 // Lazy: one illustration file, fetched only when its city card opens.

@@ -42,3 +42,23 @@ test("every period group has a color and a valid default window", () => {
   assert.ok(CONFIG.defaultWindowStart >= CONFIG.yearMin);
   assert.ok(CONFIG.defaultWindowStart + CONFIG.windowSizeYears <= CONFIG.yearMax);
 });
+
+test("mesopotamia framing and geography layer are configured", () => {
+  const [[west, south], [east, north]] = CONFIG.regionBounds;
+  assert.ok(west < 35 && east > 48 && south < 31 && north > 38,
+    "region bounds span the Land of Israel to Babylonia");
+  const [[maxWest, maxSouth], [maxEast, maxNorth]] = CONFIG.maxBounds;
+  assert.ok(maxWest < west && maxEast > east
+    && maxSouth < south && maxNorth > north);
+  assert.ok(CONFIG.regionFitMaxZoom > CONFIG.zoom);
+  assert.match(CONFIG.riverColor, /^#[0-9a-f]{6}$/i);
+  assert.ok(Array.isArray(CONFIG.riverWidth));
+  assert.ok(Array.isArray(CONFIG.regionLabelOpacity));
+  // Crowded Babylonian labels fan out; offsets stay modest.
+  for (const placeId of ["place_pumbedita", "place_nehardea",
+      "place_piruz-shapur", "place_baghdad", "place_mahoza"]) {
+    const offset = CONFIG.placeLabelOffsets[placeId];
+    assert.ok(offset && Math.abs(offset[0]) <= 1.2
+      && Math.abs(offset[1]) <= 1.2, placeId);
+  }
+});

@@ -65,6 +65,7 @@ src/data/groups.js  the three display period groups and their membership
 src/data/load.js    loads the raw files and returns the parsed dataset
 data/               places / tenures / transitions as GeoJSON, periods.csv,
                     cities.json, polities.json (schematic ruling territories),
+                    geography.json (rivers and ancient region names),
                     graph.json (graph nodes and edges),
                     city-images/ (one embedded illustration file per city,
                     loaded only when that city card opens)
@@ -114,6 +115,17 @@ vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
   snapshot year; Cliopatria (CC BY 4.0) is a large worldwide file. The
   layer is on by default under every other layer and can be turned off
   in settings.
+- A Mesopotamia geography layer: the Euphrates and Tigris drawn over
+  the territories and under the cities, with their Hebrew names along
+  the course, and the ancient region names (Aram Naharaim, Assyria,
+  Babylonia) quiet between the rivers, fading at close zoom. The
+  river lines in `data/geography.json` are hand-drawn, light, and
+  follow the modern courses approximately; the ancient courses
+  shifted over time, especially in the Babylonian plain. The map
+  opens fitted to the region from the Land of Israel to Babylonia on
+  phone and desktop, panning stays in a generous box around it, and
+  crowded Babylonian place labels fan out to fixed sides at close
+  zoom instead of colliding.
 - Sage and city search in one box on the map (touch-friendly result list;
   selecting a sage flies to him, adjusts the year window, and opens his
   popup; selecting a city opens its card).

@@ -28,6 +28,14 @@ export const CONFIG = {
   },
   center: [40.5, 33.2], // between the Land of Israel and Babylonia
   zoom: 5.2,
+  // The map is fitted to the region that matters, from the Land of
+  // Israel to Babylonia, so Mesopotamia fills the frame on phone and
+  // desktop alike instead of shrinking inside a world view. Panning
+  // stays inside a generous box around that region.
+  regionBounds: [[33.2, 29.2], [49.2, 38.9]],
+  maxBounds: [[27, 23], [56, 43]],
+  regionFitMaxZoom: 6.4,
+  regionFitPadding: 24,
 
   // --- Period-group colors (the side legend and the map points) ---
   groupColors: {
@@ -67,6 +75,36 @@ export const CONFIG = {
   // labeled (collision thinning by active count); from this zoom all
   // place labels and the small inactive place dots appear.
   placeLabelAllZoom: 7,
+  // Babylonian places sit almost on top of each other (Pumbedita,
+  // Nehardea, Piruz Shapur and their neighbors within a few
+  // kilometers). At close zoom their labels fan out to fixed sides
+  // instead of colliding into one unreadable stack.
+  placeLabelOffsets: {
+    place_pumbedita: [0.9, -0.4],
+    place_nehardea: [-0.9, -0.6],
+    "place_piruz-shapur": [-1.0, 0.7],
+    place_rov: [0.2, -1.2],
+    "place_bei-chatim": [1.0, 0.6],
+    place_amotzia: [0.9, 0.9],
+    place_shilhi: [0.9, -0.9],
+    place_baghdad: [0.9, -0.5],
+    place_mahoza: [0.9, 0.7],
+    "place_sura-mata-mehasia": [0, 0.8],
+    place_neresh: [0.9, 0.5],
+  },
+  // --- Mesopotamia geography layer ---
+  // The Euphrates and Tigris drawn over the territories and under
+  // the cities, with their Hebrew names along the course, and the
+  // ancient region names quiet inside the land between the rivers.
+  // Region names fade at close zoom, like the polity names.
+  riverColor: "#5d8fb0",
+  riverWidth: ["interpolate", ["linear"], ["zoom"], 4.5, 1.1, 6, 1.8, 8, 3],
+  riverOpacity: 0.75,
+  riverLabelSize: ["interpolate", ["linear"], ["zoom"], 4.5, 11, 6.5, 14],
+  regionLabelSize: ["interpolate", ["linear"], ["zoom"], 4.5, 13, 6, 17],
+  regionLabelOpacity: ["interpolate", ["linear"], ["zoom"],
+    6.8, 0.55, 8.5, 0.18],
+  regionLabelColor: "#5a4632",
 
   // --- Schematic territory layer ---
   // Deep muted semi-transparent fills, like a printed historical

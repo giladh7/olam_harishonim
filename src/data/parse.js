@@ -8,7 +8,7 @@
 //
 // No DOM, no window, no MapLibre: pure functions, testable under Node.
 
-import { groupIdForPeriod } from "./groups.js?v=17";
+import { groupIdForPeriod } from "./groups.js?v=18";
 
 function requireFeatures(geojson, label) {
   if (!geojson || !Array.isArray(geojson.features)) {
@@ -189,6 +189,23 @@ export function parsePolities(raw) {
   };
 }
 
+// Mesopotamia geography: the Euphrates and Tigris courses and the
+// ancient region names between them. River lines follow the modern
+// courses approximately; the ancient courses shifted over time,
+// especially in the Babylonian plain, and the note says so.
+export function parseGeography(raw) {
+  if (!raw || !Array.isArray(raw.rivers)) return { noteHe: "", rivers: [], regions: [] };
+  return {
+    noteHe: raw.note_he || "",
+    rivers: raw.rivers.map((river) => ({
+      id: river.id, nameHe: river.name_he, line: river.line,
+    })),
+    regions: (raw.regions || []).map((region) => ({
+      id: region.id, nameHe: region.name_he, marker: region.marker,
+    })),
+  };
+}
+
 export function parseDataset(raw) {
   const periods = parsePeriodsCsv(raw.periodsCsv);
   return {
@@ -198,6 +215,7 @@ export function parseDataset(raw) {
     transitions: parseTransitions(raw.transitions, periods),
     cities: parseCities(raw.cities, raw.cityImages),
     polities: parsePolities(raw.polities),
+    geography: parseGeography(raw.geography),
   };
 }
 

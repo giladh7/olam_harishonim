@@ -5,17 +5,17 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=17";
-import { loadDataset, loadCityImage } from "./data/load.js?v=17";
-import { illustrationStems } from "./data/parse.js?v=17";
-import { PERIOD_GROUPS } from "./data/groups.js?v=17";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=17";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=17";
-import { escapeHtml } from "./ui/html.js?v=17";
-import { activeListHtml } from "./ui/active-list.js?v=17";
-import { cityCardHtml } from "./ui/city-card.js?v=17";
-import { chooseMapHit } from "./ui/hit-test.js?v=17";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=17";
+import { CONFIG } from "./config.js?v=18";
+import { loadDataset, loadCityImage } from "./data/load.js?v=18";
+import { illustrationStems } from "./data/parse.js?v=18";
+import { PERIOD_GROUPS } from "./data/groups.js?v=18";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=18";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=18";
+import { escapeHtml } from "./ui/html.js?v=18";
+import { activeListHtml } from "./ui/active-list.js?v=18";
+import { cityCardHtml } from "./ui/city-card.js?v=18";
+import { chooseMapHit } from "./ui/hit-test.js?v=18";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=18";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -71,6 +71,8 @@ function placesSource(places, activeCounts = new Map()) {
         activeCount: activeCounts.get(place.id) || 0,
         // Label collision priority: busier places keep their label.
         sortKey: -(activeCounts.get(place.id) || 0),
+        // Crowded Babylonian labels fan out to fixed sides.
+        labelOffset: CONFIG.placeLabelOffsets[place.id] || [0, 0.7],
       },
     })),
   };
@@ -122,6 +124,28 @@ function polityMarkersSource(era) {
   };
 }
 
+function riversSource(geography) {
+  return {
+    type: "FeatureCollection",
+    features: (geography?.rivers || []).map((river) => ({
+      type: "Feature",
+      geometry: { type: "LineString", coordinates: river.line },
+      properties: { riverId: river.id, nameHe: river.nameHe },
+    })),
+  };
+}
+
+function regionsSource(geography) {
+  return {
+    type: "FeatureCollection",
+    features: (geography?.regions || []).map((region) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: region.marker },
+      properties: { regionId: region.id, nameHe: region.nameHe },
+    })),
+  };
+}
+
 function transitionsSource(transitions) {
   return {
     type: "FeatureCollection",
@@ -154,7 +178,18 @@ async function init() {
     style: CONFIG.style,
     center: CONFIG.center,
     zoom: CONFIG.zoom,
+    maxBounds: CONFIG.maxBounds,
   });
+  // Fit the Land of Israel to Babylonia region into the frame, on
+  // phone and desktop alike, unless a deep link opens a specific
+  // sage or place (that selection flies there itself).
+  if (!urlParams.get("sage") && !urlParams.get("place")) {
+    map.fitBounds(CONFIG.regionBounds, {
+      padding: CONFIG.regionFitPadding,
+      maxZoom: CONFIG.regionFitMaxZoom,
+      animate: false,
+    });
+  }
   map.addControl(new maplibregl.NavigationControl(), "top-left");
   map.addControl(new maplibregl.ScaleControl(), "bottom-left");
 
@@ -449,6 +484,8 @@ async function init() {
       ? `${initialEra.startYear}-${initialEra.endYear}` : "none";
     map.addSource("polities", { type: "geojson", data: politiesSource(initialEra) });
     map.addSource("polity-markers", { type: "geojson", data: polityMarkersSource(initialEra) });
+    map.addSource("rivers", { type: "geojson", data: riversSource(dataset.geography) });
+    map.addSource("regions", { type: "geojson", data: regionsSource(dataset.geography) });
 
     // Schematic territories first, under every other layer: soft fill,
     // dashed outline to signal approximate borders.
@@ -469,6 +506,55 @@ async function init() {
         "line-color": ["get", "color"], "line-width": 1.4,
         "line-opacity": CONFIG.polityOutlineOpacity,
         "line-dasharray": [4, 2],
+      },
+    });
+
+    // Mesopotamia geography over the territories, under the cities:
+    // the Euphrates and Tigris with Hebrew names along their course,
+    // and the ancient region names quiet between the rivers. The
+    // academies sit on these rivers, so the rivers carry the eye.
+    map.addLayer({
+      id: "rivers", type: "line", source: "rivers",
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: {
+        "line-color": CONFIG.riverColor,
+        "line-width": CONFIG.riverWidth,
+        "line-opacity": CONFIG.riverOpacity,
+      },
+    });
+    map.addLayer({
+      id: "river-labels", type: "symbol", source: "rivers",
+      layout: {
+        "symbol-placement": "line",
+        "symbol-spacing": 320,
+        "text-field": ["get", "nameHe"],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": CONFIG.riverLabelSize,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+      },
+      paint: {
+        "text-color": "#33617f",
+        "text-halo-color": "rgba(247,239,220,0.85)",
+        "text-halo-width": 1.2,
+      },
+    });
+    map.addLayer({
+      id: "region-labels", type: "symbol", source: "regions",
+      layout: {
+        "text-field": ["get", "nameHe"],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": CONFIG.regionLabelSize,
+        "text-letter-spacing": 0.06,
+        "text-anchor": "center",
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+      },
+      paint: {
+        "text-color": CONFIG.regionLabelColor,
+        "text-opacity": CONFIG.regionLabelOpacity,
+        "text-halo-color": "rgba(247,239,220,0.5)",
+        "text-halo-width": 1.2,
       },
     });
 
@@ -556,7 +642,8 @@ async function init() {
     map.addLayer({
       id: "place-labels", type: "symbol", source: "places",
       minzoom: CONFIG.placeLabelAllZoom,
-      layout: { ...labelLayout, "text-size": 13, "text-offset": [0, 0.7] },
+      layout: { ...labelLayout, "text-size": 13,
+        "text-offset": ["get", "labelOffset"] },
       paint: {
         "text-color": "#3a3126",
         "text-halo-color": "rgba(247,239,220,0.9)", "text-halo-width": 1.2,

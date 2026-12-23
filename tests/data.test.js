@@ -22,6 +22,7 @@ const raw = {
   transitions: readJson("data/transitions.geojson"),
   cities: readJson("data/cities.json"),
   polities: readJson("data/polities.json"),
+  geography: readJson("data/geography.json"),
   cityImages: { place_jerusalem_50: "data:image/webp;base64,AAAA" },
 };
 const dataset = parseDataset(raw);
@@ -154,6 +155,7 @@ test("loadDataset fetches through the injected fetch and parses", async () => {
     [DATA_URLS.transitions]: raw.transitions,
     [DATA_URLS.cities]: raw.cities,
     [DATA_URLS.polities]: raw.polities,
+    [DATA_URLS.geography]: raw.geography,
   };
   const fetchFn = async (url) => ({
     text: async () => files[url],
@@ -173,6 +175,7 @@ test("loadDataset survives a cities.json failure", async () => {
       [DATA_URLS.tenures]: raw.tenures,
       [DATA_URLS.transitions]: raw.transitions,
       [DATA_URLS.polities]: raw.polities,
+      [DATA_URLS.geography]: raw.geography,
     };
     return { text: async () => files[url], json: async () => files[url] };
   };
@@ -315,4 +318,24 @@ test("politiesForYear picks the ruling powers of representative years", () => {
   assert.deepEqual(idsAt(1038), ["fatimid", "buyid", "mirdasid", "byzantine"]);
   assert.equal(politiesForYear(dataset.polities, -61), null);
   assert.equal(politiesForYear(dataset.polities, 1039), null);
+});
+
+test("mesopotamia geography: both rivers and ancient region names", () => {
+  const geography = dataset.geography;
+  assert.deepEqual(geography.rivers.map((river) => river.id),
+    ["euphrates", "tigris"]);
+  for (const river of geography.rivers) {
+    assert.ok(river.nameHe.length > 0);
+    assert.ok(river.line.length >= 15, `${river.id}: course points`);
+    for (const [lng, lat] of river.line) {
+      assert.ok(lng > 33 && lng < 50 && lat > 28 && lat < 40,
+        `${river.id}: point inside the region`);
+    }
+    // Both rivers run from the north-west down to the gulf.
+    assert.ok(river.line[0][1] > river.line.at(-1)[1]);
+    assert.ok(river.line.at(-1)[0] > 47);
+  }
+  assert.deepEqual(geography.regions.map((region) => region.id),
+    ["aram-naharaim", "assyria", "babylonia"]);
+  assert.ok(geography.noteHe.length > 20);
 });

@@ -28,7 +28,7 @@ const dataset = parseDataset(raw);
 test("parses the real dataset with expected counts", () => {
   assert.equal(dataset.periods.length, 7);
   assert.equal(dataset.places.length, 21);
-  assert.equal(dataset.tenures.length, 303);
+  assert.equal(dataset.tenures.length, 308);
   assert.equal(dataset.transitions.length, 67);
   assert.equal(Object.keys(dataset.cities).length, 21);
 });
@@ -94,7 +94,7 @@ test("three period groups cover every tenure exactly once", () => {
   for (const tenure of dataset.tenures) {
     counts[tenure.groupId] = (counts[tenure.groupId] || 0) + 1;
   }
-  assert.deepEqual(counts, { tannaim: 74, amoraim: 115, "savoraim-geonim": 114 });
+  assert.deepEqual(counts, { tannaim: 74, amoraim: 120, "savoraim-geonim": 114 });
 });
 
 test("exilarchs join the group of their own years", () => {
@@ -124,7 +124,7 @@ test("tenuresInWindow matches a direct scan of the raw data", () => {
       .map((t) => t.id);
     assert.deepEqual(actualIds, expectedIds, `window ${start}-${end}`);
   }
-  assert.equal(tenuresInWindow(dataset.tenures, 150, 250, allGroupIds).length, 75);
+  assert.equal(tenuresInWindow(dataset.tenures, 150, 250, allGroupIds).length, 76);
   assert.equal(tenuresInWindow(dataset.tenures, 150, 250, []).length, 0);
   const oneGroup = tenuresInWindow(dataset.tenures, 150, 250, ["tannaim"]);
   assert.ok(oneGroup.length > 0 && oneGroup.every((t) => t.groupId === "tannaim"));
@@ -157,7 +157,7 @@ test("loadDataset fetches through the injected fetch and parses", async () => {
     json: async () => files[url],
   });
   const loaded = await loadDataset({ fetchFn });
-  assert.equal(loaded.tenures.length, 303);
+  assert.equal(loaded.tenures.length, 308);
   assert.equal(Object.keys(loaded.cities).length, 21);
 });
 
@@ -173,7 +173,7 @@ test("loadDataset survives a cities.json failure", async () => {
     return { text: async () => files[url], json: async () => files[url] };
   };
   const loaded = await loadDataset({ fetchFn });
-  assert.equal(loaded.tenures.length, 303);
+  assert.equal(loaded.tenures.length, 308);
   assert.deepEqual(loaded.cities, {});
 });
 
@@ -215,8 +215,8 @@ test("citySages lists every sage of a city in chronological order", () => {
 
 test("graph data parses to normalized domain objects", () => {
   const graph = parseGraph(readJson("data/graph.json"));
-  assert.equal(graph.nodes.length, 303);
-  assert.equal(graph.edges.length, 576);
+  assert.equal(graph.nodes.length, 308);
+  assert.equal(graph.edges.length, 588);
   assert.equal(graph.periods.length, 7);
   const nodeIds = new Set(graph.nodes.map((n) => n.id));
   for (const edge of graph.edges) {
@@ -250,7 +250,7 @@ test("deep links resolve by slug and by legacy id", () => {
 
 test("unknown years stay unknown, placement comes from the band", () => {
   const unknown = dataset.tenures.filter((t) => t.dateConfidence === "unknown");
-  assert.equal(unknown.length, 41);
+  assert.equal(unknown.length, 46);
   for (const tenure of unknown) {
     assert.equal(tenure.startYear, null);
     assert.ok(tenure.placementStartYear <= tenure.placementEndYear);
@@ -263,6 +263,6 @@ test("transmission and colleague edges exist and are explicit", () => {
   const transmission = graph.edges.filter((e) => e.type === "transmission");
   const colleague = graph.edges.filter((e) => e.type === "colleague_pair");
   assert.equal(transmission.length, 19);
-  assert.equal(colleague.length, 7);
+  assert.equal(colleague.length, 15);
   assert.ok([...transmission, ...colleague].every((e) => e.basis === "explicit" && e.sourceRef));
 });

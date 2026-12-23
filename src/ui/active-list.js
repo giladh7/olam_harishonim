@@ -2,8 +2,8 @@
 // Kept separate from main.js so rendering can be tested (and timed)
 // without a DOM or a map. Event wiring stays in main.js.
 
-import { escapeHtml } from "./html.js?v=9";
-import { formatYearRange } from "./strings.js?v=9";
+import { escapeHtml } from "./html.js?v=10";
+import { formatYearRange } from "./strings.js?v=10";
 
 export function activeListHtml(tenures, colorForGroup) {
   return tenures.map((tenure) =>

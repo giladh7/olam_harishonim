@@ -9,6 +9,8 @@ import { PERIOD_GROUPS } from "../src/data/groups.js";
 test("defaults match the agreed site behavior", () => {
   assert.equal(CONFIG.defaults.showPlaceLabels, true);
   assert.equal(CONFIG.defaults.showTransitionArcs, false);
+  assert.equal(CONFIG.defaults.showPolities, true);
+  assert.ok(CONFIG.polityFillOpacity > 0 && CONFIG.polityFillOpacity < 0.3);
   assert.equal(CONFIG.defaults.activeListOpen, false);
   assert.deepEqual(CONFIG.defaults.periodGroups,
     PERIOD_GROUPS.map((group) => group.id));

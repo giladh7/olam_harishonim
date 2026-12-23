@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { parseDataset, parseTenures, parseCityImagesScript, parseCityImageScript, parseGraph, resolveCityImages } from "../src/data/parse.js";
-import { activeTenures, tenuresInWindow, searchDataset, citySages, resolveSage, resolvePlaceId } from "../src/data/queries.js";
+import { activeTenures, tenuresInWindow, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "../src/data/queries.js";
 import { PERIOD_GROUPS, groupIdForPeriod } from "../src/data/groups.js";
 import { loadDataset, DATA_URLS } from "../src/data/load.js";
 
@@ -21,6 +21,7 @@ const raw = {
   tenures: readJson("data/tenures.geojson"),
   transitions: readJson("data/transitions.geojson"),
   cities: readJson("data/cities.json"),
+  polities: readJson("data/polities.json"),
   cityImages: { place_jerusalem_50: "data:image/webp;base64,AAAA" },
 };
 const dataset = parseDataset(raw);
@@ -38,6 +39,7 @@ test("domain objects expose no raw snake_case keys", () => {
     ...dataset.periods, ...dataset.places,
     ...dataset.tenures, ...dataset.transitions,
     ...Object.values(dataset.cities),
+    ...dataset.polities.eras.flatMap((era) => era.polities),
   ];
   for (const object of objects) {
     for (const key of Object.keys(object)) {
@@ -151,6 +153,7 @@ test("loadDataset fetches through the injected fetch and parses", async () => {
     [DATA_URLS.tenures]: raw.tenures,
     [DATA_URLS.transitions]: raw.transitions,
     [DATA_URLS.cities]: raw.cities,
+    [DATA_URLS.polities]: raw.polities,
   };
   const fetchFn = async (url) => ({
     text: async () => files[url],
@@ -169,6 +172,7 @@ test("loadDataset survives a cities.json failure", async () => {
       [DATA_URLS.places]: raw.places,
       [DATA_URLS.tenures]: raw.tenures,
       [DATA_URLS.transitions]: raw.transitions,
+      [DATA_URLS.polities]: raw.polities,
     };
     return { text: async () => files[url], json: async () => files[url] };
   };
@@ -265,4 +269,47 @@ test("transmission and colleague edges exist and are explicit", () => {
   assert.equal(transmission.length, 19);
   assert.equal(colleague.length, 15);
   assert.ok([...transmission, ...colleague].every((e) => e.basis === "explicit" && e.sourceRef));
+});
+
+
+test("schematic polities cover the whole timeline without gaps", () => {
+  const eras = dataset.polities.eras;
+  assert.ok(eras.length >= 15);
+  assert.equal(eras[0].startYear, -60);
+  assert.equal(eras.at(-1).endYear, 1038);
+  for (let i = 1; i < eras.length; i++) {
+    assert.equal(eras[i].startYear, eras[i - 1].endYear + 1,
+      `gap or overlap before era starting ${eras[i].startYear}`);
+  }
+  assert.equal(dataset.polities.noteHe, raw.polities.note_he);
+  assert.ok(dataset.polities.noteHe.length > 20);
+  for (const era of eras) {
+    assert.ok(era.polities.length >= 2 && era.polities.length <= 4);
+    const ids = era.polities.map((polity) => polity.id);
+    assert.equal(new Set(ids).size, ids.length, "one marker per polity");
+    for (const polity of era.polities) {
+      assert.match(polity.color, /^#[0-9a-f]{6}$/i);
+      assert.equal(polity.marker.length, 2);
+      assert.ok(polity.polygon.length >= 4);
+      assert.deepEqual(polity.polygon[0], polity.polygon.at(-1),
+        `${polity.id}: polygon ring must close`);
+      assert.ok(polity.nameHe && polity.capitalHe && polity.yearsHe
+        && polity.summaryHe);
+    }
+  }
+});
+
+test("politiesForYear picks the ruling powers of representative years", () => {
+  const idsAt = (year) => politiesForYear(dataset.polities, year)
+    .polities.map((polity) => polity.id);
+  assert.deepEqual(idsAt(0), ["rome", "parthia", "nabataea", "armenia"]);
+  assert.deepEqual(idsAt(200), ["rome", "parthia", "armenia"]);
+  assert.deepEqual(idsAt(400), ["byzantine", "sasanian", "lakhmid"]);
+  assert.deepEqual(idsAt(600), ["byzantine", "sasanian", "ghassanid", "lakhmid"]);
+  assert.deepEqual(idsAt(620), ["byzantine", "sasanian"]);
+  assert.deepEqual(idsAt(700), ["umayyad", "byzantine"]);
+  assert.deepEqual(idsAt(900), ["tulunid", "abbasid", "byzantine"]);
+  assert.deepEqual(idsAt(1038), ["fatimid", "buyid", "mirdasid", "byzantine"]);
+  assert.equal(politiesForYear(dataset.polities, -61), null);
+  assert.equal(politiesForYear(dataset.polities, 1039), null);
 });

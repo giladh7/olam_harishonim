@@ -64,7 +64,8 @@ src/data/queries.js pure queries over domain objects (e.g. tenures in a window)
 src/data/groups.js  the three display period groups and their membership
 src/data/load.js    loads the raw files and returns the parsed dataset
 data/               places / tenures / transitions as GeoJSON, periods.csv,
-                    cities.json, graph.json (graph nodes and edges),
+                    cities.json, polities.json (schematic ruling territories),
+                    graph.json (graph nodes and edges),
                     city-images/ (one embedded illustration file per city,
                     loaded only when that city card opens)
 tests/              node:test suites (architecture, data, latency budgets)
@@ -86,6 +87,16 @@ vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
   default; click a sage to focus), Hebrew info popups referencing the
   paragraph in the Iggeret, and a settings section holding the optional
   toggles (period groups, transition arcs, place labels).
+- A schematic territory layer: soft-colored ruling polities between the
+  Land of Israel and Babylonia for the first year of the selected window,
+  one clickable marker per polity with a short card (name, years, capital,
+  one-line summary). The polygons in `data/polities.json` are hand-drawn
+  orientation shapes, explicitly labeled in the legend and card as
+  schematic and approximate — not surveyed borders. Open border datasets
+  were considered and not imported: historical-basemaps is GPL-3.0,
+  work-in-progress, and about 1 MB per snapshot year; Cliopatria
+  (CC BY 4.0) is a large worldwide file. The layer is on by default at low
+  opacity under every other layer and can be turned off in settings.
 - Sage and city search in one box on the map (touch-friendly result list;
   selecting a sage flies to him, adjusts the year window, and opens his
   popup; selecting a city opens its card).

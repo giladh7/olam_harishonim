@@ -5,16 +5,16 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=13";
-import { loadDataset, loadCityImage } from "./data/load.js?v=13";
-import { illustrationStems } from "./data/parse.js?v=13";
-import { PERIOD_GROUPS } from "./data/groups.js?v=13";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId } from "./data/queries.js?v=13";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=13";
-import { escapeHtml } from "./ui/html.js?v=13";
-import { activeListHtml } from "./ui/active-list.js?v=13";
-import { cityCardHtml } from "./ui/city-card.js?v=13";
-import { chooseMapHit } from "./ui/hit-test.js?v=13";
+import { CONFIG } from "./config.js?v=14";
+import { loadDataset, loadCityImage } from "./data/load.js?v=14";
+import { illustrationStems } from "./data/parse.js?v=14";
+import { PERIOD_GROUPS } from "./data/groups.js?v=14";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=14";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel } from "./ui/strings.js?v=14";
+import { escapeHtml } from "./ui/html.js?v=14";
+import { activeListHtml } from "./ui/active-list.js?v=14";
+import { cityCardHtml } from "./ui/city-card.js?v=14";
+import { chooseMapHit } from "./ui/hit-test.js?v=14";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -25,6 +25,8 @@ const state = {
   selectedSageId: null,
   selectedPlaceId: null,
   popup: null,
+  showPolities: CONFIG.defaults.showPolities,
+  polityEraKey: null,
 };
 
 // Deep link: ?sage=<readable slug>&place=<place slug>&year=<year>.
@@ -78,6 +80,28 @@ function tenuresSource(tenures) {
         endYear: tenure.placementEndYear,
         dateConfidence: tenure.dateConfidence,
       },
+    })),
+  };
+}
+
+function politiesSource(era) {
+  return {
+    type: "FeatureCollection",
+    features: (era?.polities || []).map((polity) => ({
+      type: "Feature",
+      geometry: { type: "Polygon", coordinates: [polity.polygon] },
+      properties: { polityId: polity.id, color: polity.color },
+    })),
+  };
+}
+
+function polityMarkersSource(era) {
+  return {
+    type: "FeatureCollection",
+    features: (era?.polities || []).map((polity) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: polity.marker },
+      properties: { polityId: polity.id, color: polity.color },
     })),
   };
 }
@@ -138,8 +162,24 @@ async function init() {
   function groupFilter() {
     return ["in", ["get", "groupId"], ["literal", [...state.groupIds]]];
   }
+  // Territories follow the first year of the selected window.
+  function currentPolityEra() {
+    return state.dataset
+      ? politiesForYear(state.dataset.polities, state.windowStart) : null;
+  }
+  function updatePolities() {
+    const era = currentPolityEra();
+    const key = era ? `${era.startYear}-${era.endYear}` : "none";
+    if (key !== state.polityEraKey) {
+      state.polityEraKey = key;
+      map.getSource("polities")?.setData(politiesSource(era));
+      map.getSource("polity-markers")?.setData(polityMarkersSource(era));
+    }
+    renderLegend();
+  }
   function applyFilters() {
     renderActiveList();
+    updatePolities();
     if (!map.getLayer("tenures")) return;
     map.setFilter("tenures", ["all", windowFilter(), groupFilter()]);
     // A transition shows when its span overlaps the selected window.
@@ -333,6 +373,33 @@ async function init() {
     map.addSource("places", { type: "geojson", data: placesSource(dataset.places) });
     map.addSource("tenures", { type: "geojson", data: tenuresSource(dataset.tenures) });
     map.addSource("transitions", { type: "geojson", data: transitionsSource(dataset.transitions) });
+    const initialEra = politiesForYear(dataset.polities, state.windowStart);
+    state.polityEraKey = initialEra
+      ? `${initialEra.startYear}-${initialEra.endYear}` : "none";
+    map.addSource("polities", { type: "geojson", data: politiesSource(initialEra) });
+    map.addSource("polity-markers", { type: "geojson", data: polityMarkersSource(initialEra) });
+
+    // Schematic territories first, under every other layer: soft fill,
+    // dashed outline to signal approximate borders.
+    const polityVisibility = state.showPolities ? "visible" : "none";
+    map.addLayer({
+      id: "polities", type: "fill", source: "polities",
+      layout: { visibility: polityVisibility },
+      paint: {
+        "fill-color": ["get", "color"],
+        "fill-opacity": CONFIG.polityFillOpacity,
+        "fill-opacity-transition": { duration: 500 },
+      },
+    });
+    map.addLayer({
+      id: "polity-outlines", type: "line", source: "polities",
+      layout: { visibility: polityVisibility },
+      paint: {
+        "line-color": ["get", "color"], "line-width": 1.2,
+        "line-opacity": CONFIG.polityOutlineOpacity,
+        "line-dasharray": [3, 2],
+      },
+    });
 
     // Transition arcs between centers (below the points).
     map.addLayer({
@@ -364,6 +431,17 @@ async function init() {
         "text-offset": [0, 1.1], "text-anchor": "top",
       },
       paint: { "text-halo-color": "#ffffff", "text-halo-width": 1.4 },
+    });
+    // One marker per polity, below the sage markers so it never
+    // covers a sage or a place ring.
+    map.addLayer({
+      id: "polity-markers", type: "circle", source: "polity-markers",
+      layout: { visibility: polityVisibility },
+      paint: {
+        "circle-radius": CONFIG.polityMarkerRadius,
+        "circle-color": ["get", "color"], "circle-opacity": 0.85,
+        "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.6,
+      },
     });
     // Sages active in the selected year; size by dating confidence.
     map.addLayer({
@@ -399,8 +477,19 @@ async function init() {
           ${escapeHtml(place.modernName)}<br><small>${escapeHtml(place.identificationNote)}</small></div>`)
         .addTo(map);
     };
+    const openPolity = (polity) => {
+      if (state.popup) state.popup.remove();
+      state.popup = new maplibregl.Popup({ offset: 10 })
+        .setLngLat(polity.marker)
+        .setHTML(`<div dir="rtl"><b>${escapeHtml(polity.nameHe)}</b><br>
+          ${escapeHtml(polity.yearsHe)} · ${escapeHtml(STRINGS.polityCapital)}: ${escapeHtml(polity.capitalHe)}<br>
+          ${escapeHtml(polity.summaryHe)}<br>
+          <small>${escapeHtml(dataset.polities.noteHe)}</small></div>`)
+        .addTo(map);
+    };
     // One click handler for the overlapping markers: center selects
     // the sage, the ring around it (or the label) selects the place.
+    // A polity marker is selected only when no sage or place was hit.
     map.on("click", (e) => {
       const r = CONFIG.placeHitRadius;
       const bbox = [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]];
@@ -430,9 +519,17 @@ async function init() {
           || place?.feature.properties.placeId;
         const placeObject = placesById.get(placeId);
         if (placeObject) openPlace(placeObject, e.lngLat);
+      } else if (state.showPolities && map.getLayer("polity-markers")) {
+        const mr = CONFIG.polityMarkerHitRadius;
+        const marker = map.queryRenderedFeatures(
+          [[e.point.x - mr, e.point.y - mr], [e.point.x + mr, e.point.y + mr]],
+          { layers: ["polity-markers"] })[0];
+        const polity = currentPolityEra()?.polities
+          .find((candidate) => candidate.id === marker?.properties.polityId);
+        if (polity) openPolity(polity);
       }
     });
-    for (const layer of ["tenures", "places", "place-rings", "place-labels"]) {
+    for (const layer of ["tenures", "places", "place-rings", "place-labels", "polity-markers"]) {
       map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
       map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
     }
@@ -464,10 +561,17 @@ async function init() {
     yearSyncTimer = setTimeout(syncUrl, 400);
   });
 
-  // Static legend: group colors stay, but there is no period toggle.
+  // Legend: period-group colors, then the ruling polities of the
+  // window start year with the schematic-borders note.
   function renderLegend() {
-    document.getElementById("legend").innerHTML = PERIOD_GROUPS.map((group) =>
+    const groups = PERIOD_GROUPS.map((group) =>
       `<span class="legend-item"><span class="dot" style="background:${groupColor(group.id)}"></span>${escapeHtml(STRINGS.periodGroups[group.id])}</span>`).join("");
+    const era = state.showPolities ? currentPolityEra() : null;
+    const polities = era ? `<span class="legend-heading">${escapeHtml(polityLegendLabel(state.windowStart))}</span>`
+      + era.polities.map((polity) =>
+        `<span class="legend-item"><span class="dot" style="background:${escapeHtml(polity.color)}"></span>${escapeHtml(polity.nameHe)}</span>`).join("")
+      + `<span class="legend-note">${escapeHtml(STRINGS.polityLegendNote)}</span>` : "";
+    document.getElementById("legend").innerHTML = groups + polities;
   }
   renderLegend();
 
@@ -504,6 +608,16 @@ async function init() {
       map.setLayoutProperty("transitions", "visibility",
         e.target.checked ? "visible" : "none");
     }
+  });
+  const politiesToggle = document.getElementById("toggle-polities");
+  politiesToggle.checked = CONFIG.defaults.showPolities;
+  politiesToggle.addEventListener("change", (e) => {
+    state.showPolities = e.target.checked;
+    const v = state.showPolities ? "visible" : "none";
+    for (const layer of ["polities", "polity-outlines", "polity-markers"]) {
+      if (map.getLayer(layer)) map.setLayoutProperty(layer, "visibility", v);
+    }
+    renderLegend();
   });
   const placesToggle = document.getElementById("toggle-places");
   placesToggle.checked = CONFIG.defaults.showPlaceLabels;

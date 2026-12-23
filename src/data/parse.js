@@ -8,7 +8,7 @@
 //
 // No DOM, no window, no MapLibre: pure functions, testable under Node.
 
-import { groupIdForPeriod } from "./groups.js?v=13";
+import { groupIdForPeriod } from "./groups.js?v=14";
 
 function requireFeatures(geojson, label) {
   if (!geojson || !Array.isArray(geojson.features)) {
@@ -163,6 +163,31 @@ export function parseCities(citiesJson, cityImages = {}) {
   return cities;
 }
 
+// Schematic ruling polities between the Land of Israel and Babylonia,
+// by era. Polygons are deliberately coarse orientation shapes, not
+// surveyed borders; the note travels with the data so the UI can say so.
+export function parsePolities(raw) {
+  if (!raw || !Array.isArray(raw.eras)) return { noteHe: "", sourceHe: "", eras: [] };
+  return {
+    noteHe: raw.note_he || "",
+    sourceHe: raw.source_he || "",
+    eras: raw.eras.map((era) => ({
+      startYear: era.start_year,
+      endYear: era.end_year,
+      polities: (era.polities || []).map((polity) => ({
+        id: polity.id,
+        nameHe: polity.name_he,
+        capitalHe: polity.capital_he,
+        yearsHe: polity.years_he,
+        summaryHe: polity.summary_he,
+        color: polity.color,
+        marker: polity.marker,
+        polygon: polity.polygon,
+      })),
+    })).sort((a, b) => a.startYear - b.startYear),
+  };
+}
+
 export function parseDataset(raw) {
   const periods = parsePeriodsCsv(raw.periodsCsv);
   return {
@@ -171,6 +196,7 @@ export function parseDataset(raw) {
     tenures: parseTenures(raw.tenures, periods),
     transitions: parseTransitions(raw.transitions, periods),
     cities: parseCities(raw.cities, raw.cityImages),
+    polities: parsePolities(raw.polities),
   };
 }
 

@@ -32,6 +32,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 
 @media (max-width: 640px) {
   #panel { width: calc(100vw - 24px); max-height: 46vh; }
+  #legend { gap: 5px; padding: 8px 10px; font-size: 12px; max-width: 190px; }
 }
 
 /* City card */
@@ -64,7 +65,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
   direction: ltr; /* stack aligns to the left edge; cards stay RTL inside */
 }
 #side-controls > * { direction: rtl; }
-#settings { max-width: 230px; }
+#settings, #legend { max-width: 230px; }
 #legend, #settings, #settings-toggle {
   background: rgba(255,255,255,.92); border-radius: 12px;
   box-shadow: 0 2px 14px rgba(0,0,0,.18);
@@ -73,6 +74,11 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 #legend { display: flex; flex-direction: column; gap: 8px; }
 .legend-item { display: inline-flex; align-items: center; }
 .legend-item .dot { margin-inline-end: 4px; }
+.legend-heading {
+  margin-top: 4px; padding-top: 8px; border-top: 1px solid #e3e8ef;
+  font-weight: 700; color: #334;
+}
+.legend-note { font-size: 11px; color: #888; }
 
 /* Collapsible active-sages list, closed by default. */
 #active-toggle {

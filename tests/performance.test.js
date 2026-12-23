@@ -26,6 +26,7 @@ const raw = {
   tenures: readJson("data/tenures.geojson"),
   transitions: readJson("data/transitions.geojson"),
   cities: readJson("data/cities.json"),
+  polities: readJson("data/polities.json"),
 };
 const dataset = parseDataset(raw);
 const allGroupIds = PERIOD_GROUPS.map((g) => g.id);
@@ -65,7 +66,7 @@ test("rendering a city card stays within budget", () => {
 test("data payload stays within budget", () => {
   const size = (relPath) => statSync(join(root, relPath)).size;
   const coreData = ["data/periods.csv", "data/places.geojson", "data/tenures.geojson",
-    "data/transitions.geojson", "data/cities.json"]
+    "data/transitions.geojson", "data/cities.json", "data/polities.json"]
     .reduce((sum, relPath) => sum + size(relPath), 0);
   assert.ok(coreData < 1024 * 1024,
     `core data is ${(coreData / 1024).toFixed(0)}KB, budget 1024KB`);

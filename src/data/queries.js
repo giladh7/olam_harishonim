@@ -61,6 +61,14 @@ export function citySages(tenures, placeId) {
       || a.generationOrder - b.generationOrder);
 }
 
+// The schematic polity era covering a year, or null outside the data.
+// The map asks for the window start year, so the territories match the
+// first year of the selected window.
+export function politiesForYear(polities, year) {
+  return polities?.eras.find(
+    (era) => year >= era.startYear && year <= era.endYear) || null;
+}
+
 export function indexById(items) {
   return new Map(items.map((item) => [item.id, item]));
 }

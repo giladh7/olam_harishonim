@@ -55,6 +55,7 @@ const RAW_SCHEMA_FIELDS = [
   "from_year_start_ce", "to_year_end_ce", "period_label",
   "period_id", "period_order", "year_start", "year_end", "year_mid",
   "generation_band", "yeshiva_he", "yeshiva_confidence",
+  "capital_he", "years_he", "note_he", "source_he", "start_year", "end_year",
   "source_paragraph_he", "source_ref",
 ];
 

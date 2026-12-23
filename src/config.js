@@ -43,6 +43,14 @@ export const CONFIG = {
   sageHitRadius: 9,
   placeHitRadius: 15,
 
+  // --- Schematic territory layer ---
+  // Soft fills under every other layer, so cities, sages, and the place
+  // ring stay readable. One small marker per polity opens its card.
+  polityFillOpacity: 0.16,
+  polityOutlineOpacity: 0.5,
+  polityMarkerRadius: 6,
+  polityMarkerHitRadius: 16,
+
   // --- Graph page defaults ---
   graph: {
     layout: "dag", // clean DAG, one period open
@@ -60,6 +68,7 @@ export const CONFIG = {
   defaults: {
     showPlaceLabels: true, // place names on the map
     showTransitionArcs: false, // arcs between successive centers
+    showPolities: true, // schematic ruling territories for the window start year
     // Period groups shown on the map (ids from src/data/groups.js).
     periodGroups: ["tannaim", "amoraim", "savoraim-geonim"],
     activeListOpen: false, // active-sages list starts collapsed

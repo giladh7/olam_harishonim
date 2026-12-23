@@ -11,6 +11,9 @@ export const STRINGS = {
   settings: "הגדרות",
   showTransitionArcs: "קשתות מעבר",
   showPlaceLabels: "תוויות מקומות",
+  showPolities: "שלטונות התקופה",
+  polityCapital: "בירה",
+  polityLegendNote: "גבולות סכמטיים ומקורבים",
   loading: "טוען…",
   closeCityCard: "סגור כרטיס עיר",
   openCityCard: "כרטיס העיר",
@@ -109,6 +112,10 @@ export function formatYearRange(startYear, endYear) {
   const start = startYear < 0 ? `${-startYear} לפנה״ס` : `${startYear}`;
   const end = endYear < 0 ? `${-endYear} לפנה״ס` : `${endYear}`;
   return `${start}–${end}`;
+}
+
+export function polityLegendLabel(year) {
+  return year < 0 ? `שלטונות בשנת ${-year} לפנה״ס` : `שלטונות בשנת ${year}`;
 }
 
 export function activeCountLabel(count) {

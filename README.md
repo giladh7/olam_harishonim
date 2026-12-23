@@ -87,16 +87,27 @@ vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
   default; click a sage to focus), Hebrew info popups referencing the
   paragraph in the Iggeret, and a settings section holding the optional
   toggles (period groups, transition arcs, place labels).
-- A schematic territory layer: soft-colored ruling polities between the
+- One marker per place with active sages, carrying their count; clicking
+  it opens the single sage, or a short chronological picker when several
+  are active there. The city stays one tap away on the place name and on
+  the invisible ring around the marker (shown on hover or selection).
+  Place labels are thinned by collision at low zoom,
+  busiest places first, and all appear when zoomed in.
+- A schematic territory layer: soft, faded ruling polities between the
   Land of Israel and Babylonia for the first year of the selected window,
-  one clickable marker per polity with a short card (name, years, capital,
-  one-line summary). The polygons in `data/polities.json` are hand-drawn
-  orientation shapes, explicitly labeled in the legend and card as
-  schematic and approximate — not surveyed borders. Open border datasets
-  were considered and not imported: historical-basemaps is GPL-3.0,
-  work-in-progress, and about 1 MB per snapshot year; Cliopatria
-  (CC BY 4.0) is a large worldwide file. The layer is on by default at low
-  opacity under every other layer and can be turned off in settings.
+  one small clickable marker per polity with a short card (name, years,
+  capital, one-line summary). The polygons in `data/polities.json` are
+  hand-drawn orientation shapes compared against historical maps of the
+  region (Roman-Parthian, Byzantine-Sasanian, caliphate, and
+  Fatimid-Buyid frontiers) and following the Mediterranean coast, the
+  Euphrates and Tigris, the Taurus ridge, and the desert; the palette is
+  a muted parchment-olive-madder range. They are explicitly labeled in
+  the legend and card as schematic and approximate — not surveyed
+  borders. Open border datasets were considered and not imported:
+  historical-basemaps is GPL-3.0, work-in-progress, and about 1 MB per
+  snapshot year; Cliopatria (CC BY 4.0) is a large worldwide file. The
+  layer is on by default at low opacity under every other layer and can
+  be turned off in settings.
 - Sage and city search in one box on the map (touch-friendly result list;
   selecting a sage flies to him, adjusts the year window, and opens his
   popup; selecting a city opens its card).

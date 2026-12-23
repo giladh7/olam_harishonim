@@ -2,29 +2,43 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chooseMapHit } from "../src/ui/hit-test.js";
 
-const radii = { sageHitRadius: 10, placeHitRadius: 18 };
+const radii = { sageHitRadius: 9, placeHitRadius: 15, polityHitRadius: 14 };
+const none = {
+  clusterDistance: null, placeDistance: null,
+  labelHit: false, polityDistance: null,
+};
 
-test("click on the sage marker center selects the sage", () => {
+test("click on the place marker center selects the sages", () => {
   assert.equal(chooseMapHit(
-    { sageDistance: 2, placeDistance: 2, labelHit: false }, radii), "sage");
+    { ...none, clusterDistance: 2, placeDistance: 2 }, radii), "sages");
 });
 
-test("click on the place ring around the sage selects the place", () => {
+test("click on the invisible ring around the marker selects the place", () => {
   assert.equal(chooseMapHit(
-    { sageDistance: 14, placeDistance: 14, labelHit: false }, radii), "place");
+    { ...none, clusterDistance: 12, placeDistance: 12 }, radii), "place");
 });
 
-test("click on the place label selects the place", () => {
+test("click on the place label selects the place over a polity dot", () => {
   assert.equal(chooseMapHit(
-    { sageDistance: 30, placeDistance: 30, labelHit: true }, radii), "place");
+    { ...none, placeDistance: 30, labelHit: true, polityDistance: 3 },
+    radii), "place");
 });
 
-test("place without an active sage is clickable across its hit area", () => {
+test("place without active sages is clickable across its hit area", () => {
   assert.equal(chooseMapHit(
-    { sageDistance: null, placeDistance: 12, labelHit: false }, radii), "place");
+    { ...none, placeDistance: 12 }, radii), "place");
+});
+
+test("polity dot is selected only when no sage or place was hit", () => {
+  assert.equal(chooseMapHit(
+    { ...none, clusterDistance: 40, placeDistance: 40, polityDistance: 5 },
+    radii), "polity");
+  assert.equal(chooseMapHit(
+    { ...none, clusterDistance: 5, polityDistance: 5 }, radii), "sages");
 });
 
 test("click far from every marker selects nothing", () => {
   assert.equal(chooseMapHit(
-    { sageDistance: 40, placeDistance: 40, labelHit: false }, radii), null);
+    { ...none, clusterDistance: 40, placeDistance: 40, polityDistance: 40 },
+    radii), null);
 });

@@ -16,7 +16,6 @@ export const STRINGS = {
   polityLegendNote: "גבולות סכמטיים ומקורבים",
   loading: "טוען…",
   closeCityCard: "סגור כרטיס עיר",
-  openCityCard: "כרטיס העיר",
   jewishPresence: "אכלוס יהודי",
   torahCenter: "מרכז תורה",
   noIllustration: "אין אילוסטרציה — המקום לא מזוהה בוודאות.",
@@ -132,6 +131,10 @@ export function iggeretSourceLabel(paragraphHe) {
 
 export function citySagesLabel(count) {
   return `רבני העיר לדורותיהם (${count})`;
+}
+
+export function activeSagesAtPlaceLabel(placeNameHe, count) {
+  return `חכמים פעילים ב${placeNameHe} (${count})`;
 }
 
 // Graph page year label: a plain year number, with a BCE suffix for

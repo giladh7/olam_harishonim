@@ -18,6 +18,14 @@ test("defaults match the agreed site behavior", () => {
   assert.ok(CONFIG.selectedZoom > CONFIG.zoom);
 });
 
+test("marker hierarchy stays quiet: polity dot smallest, ring invisible", () => {
+  assert.ok(CONFIG.polityMarkerRadius < CONFIG.clusterRadiusSingle);
+  assert.ok(CONFIG.clusterRadiusSingle < CONFIG.clusterRadiusFew);
+  assert.ok(CONFIG.clusterRadiusFew < CONFIG.clusterRadiusMany);
+  assert.ok(CONFIG.sageHitRadius < CONFIG.placeHitRadius);
+  assert.ok(CONFIG.placeLabelAllZoom > CONFIG.zoom);
+});
+
 test("every period group has a color and a valid default window", () => {
   for (const group of PERIOD_GROUPS) {
     assert.match(CONFIG.groupColors[group.id], /^#[0-9a-f]{6}$/i);

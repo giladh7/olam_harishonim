@@ -35,21 +35,32 @@ export const CONFIG = {
   // --- Search and selection ---
   searchMaxResults: 8,
   selectedZoom: 7,
-  // Sage markers sit exactly on their place point. A visible ring
-  // around the sage marks the place; clicks within sageHitRadius
-  // pixels of the center select the sage, clicks out to
-  // placeHitRadius select the place. Sized for phone taps.
+  // One marker per place with active sages, never one circle per sage:
+  // dozens of sages share a single place point and would stack into an
+  // unreadable blob. The marker carries the active count; its radius
+  // grows in three quiet steps. Clicks within sageHitRadius pixels of
+  // the center select the sages, clicks out to placeHitRadius select
+  // the place. The place ring is an invisible hit area only; it shows
+  // on hover and selection, never as a permanent circle.
+  clusterRadiusSingle: 5,
+  clusterRadiusFew: 6.5, // 2-5 active sages
+  clusterRadiusMany: 8, // 6 or more active sages
   placeRingRadius: 10,
   sageHitRadius: 9,
   placeHitRadius: 15,
+  // Place labels: at low zoom only places with active sages are
+  // labeled (collision thinning by active count); from this zoom all
+  // place labels and the small inactive place dots appear.
+  placeLabelAllZoom: 7,
 
   // --- Schematic territory layer ---
-  // Soft fills under every other layer, so cities, sages, and the place
-  // ring stay readable. One small marker per polity opens its card.
-  polityFillOpacity: 0.16,
-  polityOutlineOpacity: 0.5,
-  polityMarkerRadius: 6,
-  polityMarkerHitRadius: 16,
+  // Soft fills under every other layer, so cities and sages stay
+  // readable. One small quiet dot per polity opens its card; the hit
+  // area stays comfortable for phone taps.
+  polityFillOpacity: 0.12,
+  polityOutlineOpacity: 0.35,
+  polityMarkerRadius: 3.5,
+  polityHitRadius: 14,
 
   // --- Graph page defaults ---
   graph: {

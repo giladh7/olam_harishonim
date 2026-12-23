@@ -5,16 +5,17 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=14";
-import { loadDataset, loadCityImage } from "./data/load.js?v=14";
-import { illustrationStems } from "./data/parse.js?v=14";
-import { PERIOD_GROUPS } from "./data/groups.js?v=14";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=14";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel } from "./ui/strings.js?v=14";
-import { escapeHtml } from "./ui/html.js?v=14";
-import { activeListHtml } from "./ui/active-list.js?v=14";
-import { cityCardHtml } from "./ui/city-card.js?v=14";
-import { chooseMapHit } from "./ui/hit-test.js?v=14";
+import { CONFIG } from "./config.js?v=15";
+import { loadDataset, loadCityImage } from "./data/load.js?v=15";
+import { illustrationStems } from "./data/parse.js?v=15";
+import { PERIOD_GROUPS } from "./data/groups.js?v=15";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=15";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=15";
+import { escapeHtml } from "./ui/html.js?v=15";
+import { activeListHtml } from "./ui/active-list.js?v=15";
+import { cityCardHtml } from "./ui/city-card.js?v=15";
+import { chooseMapHit } from "./ui/hit-test.js?v=15";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=15";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -27,6 +28,8 @@ const state = {
   popup: null,
   showPolities: CONFIG.defaults.showPolities,
   polityEraKey: null,
+  clustersByPlace: new Map(),
+  hoverPlaceId: null,
 };
 
 // Deep link: ?sage=<readable slug>&place=<place slug>&year=<year>.
@@ -56,29 +59,34 @@ function windowEnd() {
 // MapLibre sources are derived from domain objects. Feature properties stay
 // minimal and English-named: ids for lookups, plus the fields the filter
 // and label expressions need. Full objects are looked up by id on click.
-function placesSource(places) {
+function placesSource(places, activeCounts = new Map()) {
   return {
     type: "FeatureCollection",
     features: places.map((place) => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: place.coordinates },
-      properties: { placeId: place.id, nameHe: place.nameHe },
+      properties: {
+        placeId: place.id,
+        nameHe: place.nameHe,
+        activeCount: activeCounts.get(place.id) || 0,
+        // Label collision priority: busier places keep their label.
+        sortKey: -(activeCounts.get(place.id) || 0),
+      },
     })),
   };
 }
 
-function tenuresSource(tenures) {
+// One marker per place with active sages (see ui/place-clusters.js).
+function clustersSource(clusters) {
   return {
     type: "FeatureCollection",
-    features: tenures.map((tenure) => ({
+    features: clusters.map((cluster) => ({
       type: "Feature",
-      geometry: { type: "Point", coordinates: tenure.coordinates },
+      geometry: { type: "Point", coordinates: cluster.coordinates },
       properties: {
-        tenureId: tenure.id,
-        groupId: tenure.groupId,
-        startYear: tenure.placementStartYear,
-        endYear: tenure.placementEndYear,
-        dateConfidence: tenure.dateConfidence,
+        placeId: cluster.placeId,
+        groupId: cluster.groupId,
+        count: cluster.count,
       },
     })),
   };
@@ -152,13 +160,6 @@ async function init() {
     ];
   }
 
-  // A tenure shows when it overlaps the selected year window.
-  function windowFilter() {
-    return ["all",
-      ["<=", ["get", "startYear"], windowEnd()],
-      [">=", ["get", "endYear"], state.windowStart],
-    ];
-  }
   function groupFilter() {
     return ["in", ["get", "groupId"], ["literal", [...state.groupIds]]];
   }
@@ -177,11 +178,27 @@ async function init() {
     }
     renderLegend();
   }
+  // The place ring is invisible until hover or selection; the hit
+  // area itself is computed from distances in the click handler.
+  function refreshRingHighlight() {
+    if (!map.getLayer("place-ring-highlight")) return;
+    const ids = [state.hoverPlaceId, state.selectedPlaceId].filter(Boolean);
+    map.setFilter("place-ring-highlight",
+      ["in", ["get", "placeId"], ["literal", ids]]);
+  }
   function applyFilters() {
-    renderActiveList();
+    if (!state.dataset) { renderActiveList(); updatePolities(); return; }
+    const active = tenuresInWindow(
+      state.dataset.tenures, state.windowStart, windowEnd(), state.groupIds);
+    const clusters = aggregateActivePlaces(active);
+    state.clustersByPlace = new Map(clusters.map((c) => [c.placeId, c]));
+    renderActiveList(active);
     updatePolities();
-    if (!map.getLayer("tenures")) return;
-    map.setFilter("tenures", ["all", windowFilter(), groupFilter()]);
+    map.getSource("place-clusters")?.setData(clustersSource(clusters));
+    map.getSource("places")?.setData(placesSource(
+      state.dataset.places,
+      new Map(clusters.map((c) => [c.placeId, c.count]))));
+    if (!map.getLayer("transitions")) return;
     // A transition shows when its span overlaps the selected window.
     map.setFilter("transitions", ["all",
       ["<=", ["get", "fromStartYear"], windowEnd()],
@@ -190,9 +207,9 @@ async function init() {
     ]);
   }
 
-  function renderActiveList() {
+  function renderActiveList(active) {
     if (!state.dataset) return;
-    const active = tenuresInWindow(
+    active = active || tenuresInWindow(
       state.dataset.tenures, state.windowStart, windowEnd(), state.groupIds);
     document.getElementById("year-label").textContent =
       formatYearRange(state.windowStart, windowEnd());
@@ -228,6 +245,7 @@ async function init() {
     const el = document.getElementById("city-card");
     if (!city || !el) return;
     state.selectedPlaceId = placeId;
+    refreshRingHighlight();
     await ensureCityImages(city);
     if (state.selectedPlaceId !== placeId) return;
     el.innerHTML = cityCardHtml(
@@ -239,6 +257,7 @@ async function init() {
     document.getElementById("city-close").addEventListener("click", () => {
       el.hidden = true;
       if (state.selectedPlaceId === placeId) state.selectedPlaceId = null;
+      refreshRingHighlight();
       syncUrl();
     });
     syncUrl();
@@ -254,13 +273,8 @@ async function init() {
       .setHTML(`<div dir="rtl"><b>${escapeHtml(tenure.nameHe)}</b><br>
         ${escapeHtml(tenure.periodLabelHe)} · ${escapeHtml(tenure.roleHe)}<br>${escapeHtml(tenure.placeLabelHe)}, ${escapeHtml(formatYearRange(tenure.startYear, tenure.endYear))}<br>
         <small>${escapeHtml(tenure.notes || "")}</small><br>
-        <small>${escapeHtml(source)}</small>
-        ${state.dataset?.cities[tenure.placeId]
-          ? `<br><button type="button" class="popup-city">${escapeHtml(STRINGS.openCityCard)}</button>`
-          : ""}</div>`)
+        <small>${escapeHtml(source)}</small></div>`)
       .addTo(map);
-    state.popup.getElement()?.querySelector(".popup-city")
-      ?.addEventListener("click", () => openCityCard(tenure.placeId));
     state.popup.on("close", () => {
       if (state.selectedSageId === tenure.slug) {
         state.selectedSageId = null;
@@ -274,6 +288,7 @@ async function init() {
     if (!tenure) return false;
     state.selectedSageId = tenure.slug || tenure.personId;
     state.selectedPlaceId = tenure.placeId || null;
+    refreshRingHighlight();
     if (tenure.placementStartYear < state.windowStart
         || tenure.placementEndYear > state.windowStart + CONFIG.windowSizeYears) {
       state.windowStart = clampWindowStart(tenure.placementStartYear);
@@ -366,12 +381,11 @@ async function init() {
   map.on("load", async () => {
     const dataset = await datasetPromise;
     state.dataset = dataset;
-    const tenuresById = indexById(dataset.tenures);
     const placesById = indexById(dataset.places);
     const colorExpression = groupColorExpression();
 
     map.addSource("places", { type: "geojson", data: placesSource(dataset.places) });
-    map.addSource("tenures", { type: "geojson", data: tenuresSource(dataset.tenures) });
+    map.addSource("place-clusters", { type: "geojson", data: clustersSource([]) });
     map.addSource("transitions", { type: "geojson", data: transitionsSource(dataset.transitions) });
     const initialEra = politiesForYear(dataset.polities, state.windowStart);
     state.polityEraKey = initialEra
@@ -410,62 +424,92 @@ async function init() {
         "line-opacity": 0.55, "line-dasharray": [2, 1.5],
       },
     });
-    // Places: fixed point plus label.
-    map.addLayer({
-      id: "places", type: "circle", source: "places",
-      layout: { visibility: CONFIG.defaults.showPlaceLabels ? "visible" : "none" },
-      paint: {
-        "circle-radius": 3, "circle-color": "#ffffff",
-        "circle-stroke-color": "#444444", "circle-stroke-width": 1.2,
-      },
-    });
-    map.addLayer({
-      id: "place-labels", type: "symbol", source: "places",
-      layout: {
-        visibility: CONFIG.defaults.showPlaceLabels ? "visible" : "none",
-        "text-field": ["get", "nameHe"], "text-size": 13,
-        // Must be a font the basemap glyph server knows (OpenFreeMap:
-        // Noto Sans), otherwise labels do not load. MapLibre's default
-        // is Open Sans.
-        "text-font": ["Noto Sans Regular"],
-        "text-offset": [0, 1.1], "text-anchor": "top",
-      },
-      paint: { "text-halo-color": "#ffffff", "text-halo-width": 1.4 },
-    });
-    // One marker per polity, below the sage markers so it never
-    // covers a sage or a place ring.
+    // Marker hierarchy, quietest first: polity dot, inactive place
+    // dot (close zoom only), place label, one active-sages marker per
+    // place with its count, and a place ring that shows only on hover
+    // or selection. Nothing permanent competes with the sages.
+    const placeVisibility = CONFIG.defaults.showPlaceLabels ? "visible" : "none";
     map.addLayer({
       id: "polity-markers", type: "circle", source: "polity-markers",
       layout: { visibility: polityVisibility },
       paint: {
         "circle-radius": CONFIG.polityMarkerRadius,
-        "circle-color": ["get", "color"], "circle-opacity": 0.85,
-        "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.6,
+        "circle-color": ["get", "color"], "circle-opacity": 0.8,
+        "circle-stroke-color": "#ffffff", "circle-stroke-width": 1,
       },
     });
-    // Sages active in the selected year; size by dating confidence.
     map.addLayer({
-      id: "tenures", type: "circle", source: "tenures",
+      id: "places", type: "circle", source: "places",
+      minzoom: CONFIG.placeLabelAllZoom,
+      layout: { visibility: placeVisibility },
       paint: {
-        "circle-radius": ["match", ["get", "dateConfidence"],
-          "high", 7, "medium", 6, 5],
-        "circle-color": colorExpression,
-        "circle-opacity": 0.9,
-        "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.4,
+        "circle-radius": 2, "circle-color": "#ffffff",
+        "circle-opacity": 0.7,
+        "circle-stroke-color": "#666666", "circle-stroke-width": 0.8,
+        "circle-stroke-opacity": 0.7,
       },
     });
-
-    // Place ring above the sage markers: sages sit exactly on the
-    // place point and would otherwise hide the small place marker.
-    // The ring stays visible and clickable around the sage.
+    // Labels: low zoom shows only places with active sages, thinned by
+    // collision with busier places first; close zoom shows every place.
+    // The font must be one the basemap glyph server knows (OpenFreeMap:
+    // Noto Sans), otherwise labels do not load.
+    const labelLayout = {
+      visibility: placeVisibility,
+      "text-field": ["get", "nameHe"],
+      "text-font": ["Noto Sans Regular"],
+      "text-anchor": "top",
+      "text-allow-overlap": false,
+      "text-ignore-placement": false,
+      "symbol-sort-key": ["get", "sortKey"],
+    };
     map.addLayer({
-      id: "place-rings", type: "circle", source: "places",
-      layout: { visibility: CONFIG.defaults.showPlaceLabels ? "visible" : "none" },
+      id: "place-labels-active", type: "symbol", source: "places",
+      maxzoom: CONFIG.placeLabelAllZoom,
+      filter: [">", ["get", "activeCount"], 0],
+      layout: { ...labelLayout, "text-size": 12, "text-offset": [0, 0.8] },
+      paint: { "text-halo-color": "#ffffff", "text-halo-width": 1.2 },
+    });
+    map.addLayer({
+      id: "place-labels", type: "symbol", source: "places",
+      minzoom: CONFIG.placeLabelAllZoom,
+      layout: { ...labelLayout, "text-size": 13, "text-offset": [0, 0.7] },
+      paint: { "text-halo-color": "#ffffff", "text-halo-width": 1.2 },
+    });
+    // One marker per place with active sages; radius by count step,
+    // color by the dominant period group at the place.
+    map.addLayer({
+      id: "place-clusters", type: "circle", source: "place-clusters",
+      paint: {
+        "circle-radius": ["step", ["get", "count"],
+          CONFIG.clusterRadiusSingle, 2, CONFIG.clusterRadiusFew,
+          6, CONFIG.clusterRadiusMany],
+        "circle-color": colorExpression,
+        "circle-opacity": 0.92,
+        "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.2,
+      },
+    });
+    map.addLayer({
+      id: "place-cluster-counts", type: "symbol", source: "place-clusters",
+      filter: [">", ["get", "count"], 1],
+      layout: {
+        "text-field": ["to-string", ["get", "count"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10,
+        "text-allow-overlap": true,
+        "text-ignore-placement": true,
+      },
+      paint: { "text-color": "#ffffff" },
+    });
+    // Hover/selection ring only; the clickable ring area around a
+    // marker is computed from distances, not drawn.
+    map.addLayer({
+      id: "place-ring-highlight", type: "circle", source: "places",
+      filter: ["in", ["get", "placeId"], ["literal", []]],
       paint: {
         "circle-radius": CONFIG.placeRingRadius,
         "circle-color": "#444444", "circle-opacity": 0,
-        "circle-stroke-color": "#444444", "circle-stroke-width": 1.6,
-        "circle-stroke-opacity": 0.75,
+        "circle-stroke-color": "#444444", "circle-stroke-width": 1.4,
+        "circle-stroke-opacity": 0.65,
       },
     });
 
@@ -487,52 +531,84 @@ async function init() {
           <small>${escapeHtml(dataset.polities.noteHe)}</small></div>`)
         .addTo(map);
     };
-    // One click handler for the overlapping markers: center selects
-    // the sage, the ring around it (or the label) selects the place.
-    // A polity marker is selected only when no sage or place was hit.
-    map.on("click", (e) => {
-      const r = CONFIG.placeHitRadius;
-      const bbox = [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]];
-      const features = map.queryRenderedFeatures(bbox,
-        { layers: ["tenures", "place-rings"] });
-      const nearest = (layer) => features
-        .filter((f) => f.layer.id === layer)
-        .map((f) => {
-          const p = map.project(f.geometry.coordinates);
-          return { feature: f, distance: Math.hypot(p.x - e.point.x, p.y - e.point.y) };
-        })
-        .sort((a, b) => a.distance - b.distance)[0] || null;
-      const sage = nearest("tenures");
-      const place = nearest("place-rings");
-      const label = map.queryRenderedFeatures(e.point,
-        { layers: ["place-labels"] })[0] || null;
+    const openSagePicker = (cluster) => {
+      if (state.popup) state.popup.remove();
+      const place = placesById.get(cluster.placeId);
+      state.popup = new maplibregl.Popup({ offset: 10 })
+        .setLngLat(cluster.coordinates)
+        .setHTML(`<div dir="rtl"><b>${escapeHtml(
+          activeSagesAtPlaceLabel(place?.nameHe || "", cluster.count))}</b>
+          <div class="sage-picker">${cluster.sages.map((sage) =>
+            `<button type="button" data-sage="${escapeHtml(sage.personId)}">${escapeHtml(sage.nameHe)} <span class="years">${escapeHtml(formatYearRange(sage.startYear, sage.endYear))}</span></button>`).join("")}</div></div>`)
+        .addTo(map);
+      state.popup.getElement()?.querySelectorAll("[data-sage]")
+        .forEach((button) => button.addEventListener("click",
+          () => selectSage(button.dataset.sage)));
+    };
+    // Nearest candidate of each kind, by screen distance. Computed
+    // from domain objects, so invisible hit areas need no drawn layer.
+    const nearestOf = (items, point) => items
+      .map((item) => {
+        const p = map.project(item.coordinates);
+        return { item, distance: Math.hypot(p.x - point.x, p.y - point.y) };
+      })
+      .sort((a, b) => a.distance - b.distance)[0] || null;
+    const hitAt = (point) => {
+      const cluster = nearestOf([...state.clustersByPlace.values()], point);
+      const place = nearestOf(dataset.places, point);
+      const labelLayers = ["place-labels-active", "place-labels"]
+        .filter((layer) => map.getLayer(layer));
+      const label = labelLayers.length
+        ? map.queryRenderedFeatures(point, { layers: labelLayers })[0] || null
+        : null;
+      const polity = state.showPolities
+        ? nearestOf((currentPolityEra()?.polities || [])
+            .map((candidate) => ({ ...candidate, coordinates: candidate.marker })),
+          point)
+        : null;
       const hit = chooseMapHit({
-        sageDistance: sage?.distance ?? null,
+        clusterDistance: cluster?.distance ?? null,
         placeDistance: place?.distance ?? null,
         labelHit: Boolean(label),
+        polityDistance: polity?.distance ?? null,
       }, CONFIG);
-      if (hit === "sage" && sage) {
-        const tenure = tenuresById.get(sage.feature.properties.tenureId);
-        if (tenure) selectSage(tenure.personId);
+      return { hit, cluster, place, label, polity };
+    };
+    // One click handler, one hierarchy: marker center selects the
+    // sages (single sage, or a short picker), the ring around it or
+    // the label selects the place, then the polity dot.
+    map.on("click", (e) => {
+      const { hit, cluster, place, label, polity } = hitAt(e.point);
+      if (hit === "sages" && cluster) {
+        if (cluster.item.count === 1) {
+          selectSage(cluster.item.sages[0].personId);
+        } else {
+          state.selectedPlaceId = cluster.item.placeId;
+          refreshRingHighlight();
+          openSagePicker(cluster.item);
+        }
       } else if (hit === "place") {
-        const placeId = label?.properties.placeId
-          || place?.feature.properties.placeId;
-        const placeObject = placesById.get(placeId);
+        const placeObject = label
+          ? placesById.get(label.properties.placeId) : place?.item;
         if (placeObject) openPlace(placeObject, e.lngLat);
-      } else if (state.showPolities && map.getLayer("polity-markers")) {
-        const mr = CONFIG.polityMarkerHitRadius;
-        const marker = map.queryRenderedFeatures(
-          [[e.point.x - mr, e.point.y - mr], [e.point.x + mr, e.point.y + mr]],
-          { layers: ["polity-markers"] })[0];
-        const polity = currentPolityEra()?.polities
-          .find((candidate) => candidate.id === marker?.properties.polityId);
-        if (polity) openPolity(polity);
+      } else if (hit === "polity" && polity) {
+        openPolity(polity.item);
       }
     });
-    for (const layer of ["tenures", "places", "place-rings", "place-labels", "polity-markers"]) {
-      map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
-      map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
-    }
+    map.on("mousemove", (e) => {
+      const { hit, cluster, place } = hitAt(e.point);
+      const hoverId = hit === "sages" ? cluster?.item.placeId
+        : hit === "place" ? place?.item.id : null;
+      if (hoverId !== state.hoverPlaceId) {
+        state.hoverPlaceId = hoverId;
+        refreshRingHighlight();
+      }
+      map.getCanvas().style.cursor = hit ? "pointer" : "";
+    });
+    map.getCanvas().addEventListener("mouseleave", () => {
+      state.hoverPlaceId = null;
+      refreshRingHighlight();
+    });
 
     applyFilters();
   });
@@ -623,9 +699,9 @@ async function init() {
   placesToggle.checked = CONFIG.defaults.showPlaceLabels;
   placesToggle.addEventListener("change", (e) => {
     const v = e.target.checked ? "visible" : "none";
-    if (map.getLayer("places")) map.setLayoutProperty("places", "visibility", v);
-    if (map.getLayer("place-labels")) map.setLayoutProperty("place-labels", "visibility", v);
-    if (map.getLayer("place-rings")) map.setLayoutProperty("place-rings", "visibility", v);
+    for (const layer of ["places", "place-labels-active", "place-labels"]) {
+      if (map.getLayer(layer)) map.setLayoutProperty(layer, "visibility", v);
+    }
   });
   if (CONFIG.defaults.activeListOpen) activeToggle.click();
 

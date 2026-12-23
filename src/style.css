@@ -165,10 +165,13 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 .city-sage .years { color: #888; font-size: 11px; }
 .city-sage-role { color: #666; font-size: 12px; }
 
-/* City-card link inside a sage popup: a comfortable tap target. */
-.popup-city {
-  margin-top: 6px; padding: 6px 14px; min-height: 36px;
-  border: 1px solid #315f9e; border-radius: 999px;
-  background: #fff; color: #315f9e; font: inherit; cursor: pointer;
+/* Short picker when several sages are active at one place marker. */
+.sage-picker { max-height: 220px; overflow-y: auto; margin-top: 6px; }
+.sage-picker button {
+  display: block; width: 100%; text-align: start; font: inherit;
+  font-size: 13px; background: none; border: 0;
+  border-bottom: 1px solid #f0ece0; padding: 7px 2px; cursor: pointer;
 }
-.popup-city:hover, .popup-city:focus { background: #f2f6fb; }
+.sage-picker button:last-child { border-bottom: 0; }
+.sage-picker button:hover, .sage-picker button:focus { background: #f2f6fb; }
+.sage-picker .years { color: #888; font-size: 11px; }

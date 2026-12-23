@@ -28,3 +28,12 @@ test("click on a different city starts a fresh wait for that city", () => {
   assert.equal(second.action, "schedule");
   assert.equal(second.pending.placeId, "place_sura-mata-mehasia");
 });
+
+test("second tap after the sages list opened still opens details", () => {
+  const first = nextCityClick(null, "place_pumbedita", 1000, 600);
+  const pending = { ...first.pending, detailsUntilMs: 4100 };
+  const second = nextCityClick(pending, "place_pumbedita", 3000, 600);
+  assert.equal(second.action, "details");
+  const tooLate = nextCityClick(pending, "place_pumbedita", 5000, 600);
+  assert.equal(tooLate.action, "schedule");
+});

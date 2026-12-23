@@ -5,18 +5,18 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=25";
-import { loadDataset, loadCityImage } from "./data/load.js?v=25";
-import { illustrationStems } from "./data/parse.js?v=25";
-import { PERIOD_GROUPS } from "./data/groups.js?v=25";
-import { tenuresInWindow, indexById, searchDataset, citySages, citySagesInWindow, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=25";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, citySagesInWindowLabel } from "./ui/strings.js?v=25";
-import { escapeHtml } from "./ui/html.js?v=25";
-import { activeListHtml } from "./ui/active-list.js?v=25";
-import { cityCardHtml } from "./ui/city-card.js?v=25";
-import { chooseMapHit } from "./ui/hit-test.js?v=25";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=25";
-import { nextCityClick } from "./ui/city-click.js?v=25";
+import { CONFIG } from "./config.js?v=26";
+import { loadDataset, loadCityImage } from "./data/load.js?v=26";
+import { illustrationStems } from "./data/parse.js?v=26";
+import { PERIOD_GROUPS } from "./data/groups.js?v=26";
+import { tenuresInWindow, indexById, searchDataset, citySages, citySagesInWindow, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=26";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, citySagesInWindowLabel } from "./ui/strings.js?v=26";
+import { escapeHtml } from "./ui/html.js?v=26";
+import { activeListHtml } from "./ui/active-list.js?v=26";
+import { cityCardHtml } from "./ui/city-card.js?v=26";
+import { chooseMapHit } from "./ui/hit-test.js?v=26";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=26";
+import { nextCityClick } from "./ui/city-click.js?v=26";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -188,6 +188,10 @@ async function init() {
     minZoom: CONFIG.minZoom,
     maxZoom: CONFIG.maxZoom,
     renderWorldCopies: CONFIG.renderWorldCopies,
+    // Double click is handled manually below: on a city it opens
+    // city details, elsewhere it zooms. The built-in handler
+    // would zoom first and move the city away from the pointer.
+    doubleClickZoom: false,
     // Explicitly no maxBounds: panning is never region-locked.
   });
   map.addControl(new maplibregl.NavigationControl(), "top-left");
@@ -720,11 +724,14 @@ async function init() {
           citySagesInWindowLabel(place.nameHe, sages.length,
             state.windowStart, windowEnd()))}</b>
           ${list}
+          <button type="button" class="city-details-button" data-city-details>${escapeHtml(STRINGS.cityDetailsButton)}</button>
           <small>${escapeHtml(STRINGS.doubleClickCityHint)}</small></div>`)
         .addTo(map);
       state.popup.getElement()?.querySelectorAll("[data-sage]")
         .forEach((button) => button.addEventListener("click",
           () => selectSage(button.dataset.sage)));
+      state.popup.getElement()?.querySelector("[data-city-details]")
+        ?.addEventListener("click", () => openPlaceDetails(place));
       syncUrl();
     };
     // Nearest candidate of each kind, by screen distance. Computed
@@ -800,8 +807,14 @@ async function init() {
           openPlaceDetails(cityPlace, e.lngLat);
         } else {
           pendingCityTimer = setTimeout(() => {
-            pendingCityClick = null;
             pendingCityTimer = null;
+            // Keep the pending city briefly after the list opens:
+            // a slower second tap on the same city still opens
+            // the details instead of restarting the single click.
+            if (pendingCityClick?.placeId === cityPlace.id) {
+              pendingCityClick = { ...pendingCityClick,
+                detailsUntilMs: performance.now() + 2500 };
+            }
             openCitySages(cityPlace);
           }, CONFIG.cityDoubleClickMs);
         }
@@ -815,7 +828,20 @@ async function init() {
     // Double-click zoom stays everywhere except on a city, where
     // the double click means city details (handled above).
     map.on("dblclick", (e) => {
-      if (cityPlaceOf(hitAt(e.point))) e.preventDefault();
+      const cityPlace = cityPlaceOf(hitAt(e.point));
+      e.preventDefault();
+      if (cityPlace) {
+        cancelPendingCityClick();
+        openPlaceDetails(cityPlace, e.lngLat);
+      } else {
+        // Manual double-click zoom everywhere else (shift zooms
+        // out), replacing the disabled built-in handler.
+        map.easeTo({
+          center: e.lngLat,
+          zoom: map.getZoom() + (e.originalEvent?.shiftKey ? -1 : 1),
+          duration: 300,
+        });
+      }
     });
     map.on("mousemove", (e) => {
       const { hit, cluster, place } = hitAt(e.point);

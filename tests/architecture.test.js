@@ -118,3 +118,10 @@ test("asset version is consistent across index.html and module imports", () => {
 test("place markers carry no count number", () => {
   assert.doesNotMatch(read("src/main.js"), /place-cluster-counts/);
 });
+
+test("double click is manual: city details, zoom elsewhere", () => {
+  const main = read("src/main.js");
+  assert.match(main, /doubleClickZoom: false/);
+  assert.match(main, /map\.on\("dblclick"/);
+  assert.match(main, /openPlaceDetails\(cityPlace/);
+});

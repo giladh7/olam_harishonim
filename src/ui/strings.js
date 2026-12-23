@@ -14,6 +14,7 @@ export const STRINGS = {
   showPolities: "שלטונות התקופה",
   polityCapital: "בירה",
   doubleClickCityHint: "לחיצה כפולה על העיר לפרטי העיר",
+  cityDetailsButton: "פרטי העיר",
   noCitySagesInWindow: "אין חכמים פעילים בעיר בחלון השנים הנבחר",
   polityLegendNote: "גבולות סכמטיים ומקורבים",
   loading: "טוען…",

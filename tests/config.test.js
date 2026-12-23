@@ -16,7 +16,7 @@ test("defaults match the agreed site behavior", () => {
   assert.deepEqual(CONFIG.defaults.periodGroups,
     PERIOD_GROUPS.map((group) => group.id));
   assert.ok(CONFIG.searchMaxResults > 0);
-  assert.ok(CONFIG.cityDoubleClickMs >= 250 && CONFIG.cityDoubleClickMs <= 500);
+  assert.ok(CONFIG.cityDoubleClickMs >= 500 && CONFIG.cityDoubleClickMs <= 700);
   assert.ok(CONFIG.selectedZoom > CONFIG.zoom);
 });
 
@@ -34,6 +34,9 @@ test("marker hierarchy stays quiet: polity dot smallest, ring invisible", () => 
   assert.ok(CONFIG.clusterRadiusSingle < CONFIG.clusterRadiusFew);
   assert.ok(CONFIG.clusterRadiusFew < CONFIG.clusterRadiusMany);
   assert.ok(CONFIG.sageHitRadius < CONFIG.placeHitRadius);
+  // Phone taps need a generous invisible hit area around the
+  // small visible marker, or the second tap misses the city.
+  assert.ok(CONFIG.placeHitRadius >= 20);
   assert.ok(CONFIG.placeLabelAllZoom > CONFIG.zoom);
 });
 

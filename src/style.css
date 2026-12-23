@@ -175,3 +175,13 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 .sage-picker button:last-child { border-bottom: 0; }
 .sage-picker button:hover, .sage-picker button:focus { background: #f3ecdb; }
 .sage-picker .years { color: #888; font-size: 11px; }
+
+/* Reliable fallback to full city details from the window-sages list,
+   for browsers where a double tap is not dependable. */
+.city-details-button {
+  display: block; width: 100%; margin-top: 8px; padding: 8px;
+  font: inherit; font-size: 14px; font-weight: 700; color: #2f5d7a;
+  background: #f3ecdb; border: 1px solid #d8cdb2; border-radius: 6px;
+  cursor: pointer;
+}
+.city-details-button:hover, .city-details-button:focus { background: #ece0c4; }

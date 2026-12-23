@@ -56,8 +56,15 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 .city-sources { font-size: 11px; }
 .city-sources a { color: #315f9e; }
 
-/* Static period legend. */
-#legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 13px; color: #444; }
+/* Static period legend: vertical, on the side opposite the panel. */
+#legend {
+  position: fixed; inset-inline-end: 12px; top: 50%;
+  transform: translateY(-50%); z-index: 2;
+  display: flex; flex-direction: column; gap: 8px;
+  background: rgba(255,255,255,.92); border-radius: 12px;
+  box-shadow: 0 2px 14px rgba(0,0,0,.18);
+  padding: 10px 12px; font-size: 13px; color: #444;
+}
 .legend-item { display: inline-flex; align-items: center; }
 .legend-item .dot { margin-inline-end: 4px; }
 

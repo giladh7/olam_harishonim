@@ -35,6 +35,13 @@ export const CONFIG = {
   // --- Search and selection ---
   searchMaxResults: 8,
   selectedZoom: 7,
+  // Sage markers sit exactly on their place point. A visible ring
+  // around the sage marks the place; clicks within sageHitRadius
+  // pixels of the center select the sage, clicks out to
+  // placeHitRadius select the place. Sized for phone taps.
+  placeRingRadius: 11,
+  sageHitRadius: 10,
+  placeHitRadius: 18,
 
   // --- Graph page defaults ---
   graph: {

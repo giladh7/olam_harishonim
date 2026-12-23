@@ -5,15 +5,16 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=11";
-import { loadDataset, loadCityImage } from "./data/load.js?v=11";
-import { illustrationStems } from "./data/parse.js?v=11";
-import { PERIOD_GROUPS } from "./data/groups.js?v=11";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId } from "./data/queries.js?v=11";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=11";
-import { escapeHtml } from "./ui/html.js?v=11";
-import { activeListHtml } from "./ui/active-list.js?v=11";
-import { cityCardHtml } from "./ui/city-card.js?v=11";
+import { CONFIG } from "./config.js?v=12";
+import { loadDataset, loadCityImage } from "./data/load.js?v=12";
+import { illustrationStems } from "./data/parse.js?v=12";
+import { PERIOD_GROUPS } from "./data/groups.js?v=12";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId } from "./data/queries.js?v=12";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=12";
+import { escapeHtml } from "./ui/html.js?v=12";
+import { activeListHtml } from "./ui/active-list.js?v=12";
+import { cityCardHtml } from "./ui/city-card.js?v=12";
+import { chooseMapHit } from "./ui/hit-test.js?v=12";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -213,8 +214,13 @@ async function init() {
       .setHTML(`<div dir="rtl"><b>${escapeHtml(tenure.nameHe)}</b><br>
         ${escapeHtml(tenure.periodLabelHe)} · ${escapeHtml(tenure.roleHe)}<br>${escapeHtml(tenure.placeLabelHe)}, ${escapeHtml(formatYearRange(tenure.startYear, tenure.endYear))}<br>
         <small>${escapeHtml(tenure.notes || "")}</small><br>
-        <small>${escapeHtml(source)}</small></div>`)
+        <small>${escapeHtml(source)}</small>
+        ${state.dataset?.cities[tenure.placeId]
+          ? `<br><button type="button" class="popup-city">${escapeHtml(STRINGS.openCityCard)}</button>`
+          : ""}</div>`)
       .addTo(map);
+    state.popup.getElement()?.querySelector(".popup-city")
+      ?.addEventListener("click", () => openCityCard(tenure.placeId));
     state.popup.on("close", () => {
       if (state.selectedSageId === tenure.slug) {
         state.selectedSageId = null;
@@ -371,23 +377,62 @@ async function init() {
       },
     });
 
-    map.on("click", "tenures", (e) => {
-      const tenure = tenuresById.get(e.features[0].properties.tenureId);
-      if (tenure) selectSage(tenure.personId);
+    // Place ring above the sage markers: sages sit exactly on the
+    // place point and would otherwise hide the small place marker.
+    // The ring stays visible and clickable around the sage.
+    map.addLayer({
+      id: "place-rings", type: "circle", source: "places",
+      layout: { visibility: CONFIG.defaults.showPlaceLabels ? "visible" : "none" },
+      paint: {
+        "circle-radius": CONFIG.placeRingRadius,
+        "circle-color": "#444444", "circle-opacity": 0,
+        "circle-stroke-color": "#444444", "circle-stroke-width": 1.6,
+        "circle-stroke-opacity": 0.75,
+      },
     });
-    const onPlaceClick = (e) => {
-      const place = placesById.get(e.features[0].properties.placeId);
-      if (!place) return;
+
+    const openPlace = (place, lngLat) => {
       if (state.dataset.cities[place.id]) { openCityCard(place.id); return; }
       new maplibregl.Popup({ offset: 10 })
-        .setLngLat(e.lngLat)
+        .setLngLat(lngLat)
         .setHTML(`<div dir="rtl"><b>${escapeHtml(place.nameHe)}</b> (${escapeHtml(place.nameEn)})<br>
           ${escapeHtml(place.modernName)}<br><small>${escapeHtml(place.identificationNote)}</small></div>`)
         .addTo(map);
     };
-    map.on("click", "places", onPlaceClick);
-    map.on("click", "place-labels", onPlaceClick);
-    for (const layer of ["tenures", "places", "place-labels"]) {
+    // One click handler for the overlapping markers: center selects
+    // the sage, the ring around it (or the label) selects the place.
+    map.on("click", (e) => {
+      const r = CONFIG.placeHitRadius;
+      const bbox = [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]];
+      const features = map.queryRenderedFeatures(bbox,
+        { layers: ["tenures", "place-rings"] });
+      const nearest = (layer) => features
+        .filter((f) => f.layer.id === layer)
+        .map((f) => {
+          const p = map.project(f.geometry.coordinates);
+          return { feature: f, distance: Math.hypot(p.x - e.point.x, p.y - e.point.y) };
+        })
+        .sort((a, b) => a.distance - b.distance)[0] || null;
+      const sage = nearest("tenures");
+      const place = nearest("place-rings");
+      const label = map.queryRenderedFeatures(e.point,
+        { layers: ["place-labels"] })[0] || null;
+      const hit = chooseMapHit({
+        sageDistance: sage?.distance ?? null,
+        placeDistance: place?.distance ?? null,
+        labelHit: Boolean(label),
+      }, CONFIG);
+      if (hit === "sage" && sage) {
+        const tenure = tenuresById.get(sage.feature.properties.tenureId);
+        if (tenure) selectSage(tenure.personId);
+      } else if (hit === "place") {
+        const placeId = label?.properties.placeId
+          || place?.feature.properties.placeId;
+        const placeObject = placesById.get(placeId);
+        if (placeObject) openPlace(placeObject, e.lngLat);
+      }
+    });
+    for (const layer of ["tenures", "places", "place-rings", "place-labels"]) {
       map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
       map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
     }
@@ -466,6 +511,7 @@ async function init() {
     const v = e.target.checked ? "visible" : "none";
     if (map.getLayer("places")) map.setLayoutProperty("places", "visibility", v);
     if (map.getLayer("place-labels")) map.setLayoutProperty("place-labels", "visibility", v);
+    if (map.getLayer("place-rings")) map.setLayoutProperty("place-rings", "visibility", v);
   });
   if (CONFIG.defaults.activeListOpen) activeToggle.click();
 

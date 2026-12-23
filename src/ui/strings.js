@@ -13,6 +13,7 @@ export const STRINGS = {
   showPlaceLabels: "תוויות מקומות",
   loading: "טוען…",
   closeCityCard: "סגור כרטיס עיר",
+  openCityCard: "כרטיס העיר",
   jewishPresence: "אכלוס יהודי",
   torahCenter: "מרכז תורה",
   noIllustration: "אין אילוסטרציה — המקום לא מזוהה בוודאות.",

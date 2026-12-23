@@ -11,9 +11,9 @@
 // src/ui/strings.js, and data arrives as normalized domain objects from
 // the data layer (loadGraph). No fetching or raw schema fields here.
 
-import { STRINGS, formatGraphYear, gematriaLabel } from "./ui/strings.js?v=11";
-import { loadGraph } from "./data/load.js?v=11";
-import { CONFIG } from "./config.js?v=11";
+import { STRINGS, formatGraphYear, gematriaLabel } from "./ui/strings.js?v=12";
+import { loadGraph } from "./data/load.js?v=12";
+import { CONFIG } from "./config.js?v=12";
 
 const G = STRINGS.graph;
 

@@ -158,3 +158,11 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 .city-sage:hover { background: #f2f6fb; }
 .city-sage .years { color: #888; font-size: 11px; }
 .city-sage-role { color: #666; font-size: 12px; }
+
+/* City-card link inside a sage popup: a comfortable tap target. */
+.popup-city {
+  margin-top: 6px; padding: 6px 14px; min-height: 36px;
+  border: 1px solid #315f9e; border-radius: 999px;
+  background: #fff; color: #315f9e; font: inherit; cursor: pointer;
+}
+.popup-city:hover, .popup-city:focus { background: #f2f6fb; }

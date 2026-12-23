@@ -1,7 +1,7 @@
 // Data layer: loading. Fetches the raw files and hands them to the parsers.
 // The presentation layer asks for a parsed dataset and never sees raw files.
 
-import { parseDataset, parseCityImagesScript } from "./parse.js?v=7";
+import { parseDataset, parseGraph, parseCityImageScript } from "./parse.js?v=11";
 
 export const DATA_URLS = {
   periods: "data/periods.csv",
@@ -9,7 +9,8 @@ export const DATA_URLS = {
   tenures: "data/tenures.geojson",
   transitions: "data/transitions.geojson",
   cities: "data/cities.json",
-  cityImages: "data/city-images.js",
+  graph: "data/graph.json",
+  cityImage: (stem) => `data/city-images/${stem}.js`,
 };
 
 export async function loadDataset({ urls = DATA_URLS, fetchFn = fetch, cityImages = {} } = {}) {
@@ -27,8 +28,12 @@ export async function loadDataset({ urls = DATA_URLS, fetchFn = fetch, cityImage
   return parseDataset({ periodsCsv, places, tenures, transitions, cities, cityImages });
 }
 
-// Lazy: fetched only when the first city card opens.
-export async function loadCityImages({ url = DATA_URLS.cityImages, fetchFn = fetch } = {}) {
-  const text = await fetchFn(url).then((res) => res.text());
-  return parseCityImagesScript(text);
+// Lazy: one illustration file, fetched only when its city card opens.
+export async function loadCityImage(stem, { fetchFn = fetch } = {}) {
+  const text = await fetchFn(DATA_URLS.cityImage(stem)).then((res) => res.text());
+  return parseCityImageScript(text);
+}
+
+export async function loadGraph({ url = DATA_URLS.graph, fetchFn = fetch } = {}) {
+  return parseGraph(await fetchFn(url).then((res) => res.json()));
 }

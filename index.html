@@ -5,14 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>מפת הדורות — אגרת רב שרירא גאון</title>
   <link href="vendor/maplibre-gl.css" rel="stylesheet" />
-  <link href="src/style.css?v=7" rel="stylesheet" />
+  <link href="src/style.css?v=11" rel="stylesheet" />
 </head>
 <body>
   <div id="map"></div>
 
   <aside id="panel">
     <h1>מפת הדורות</h1>
-    <p class="sub">השתלשלות התורה שבעל פה לפי אגרת רב שרירא גאון</p>
+    <p class="sub">השתלשלות התורה שבעל פה לפי אגרת רב שרירא גאון · <a href="graph.html">רשת רב–תלמיד</a></p>
+
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="חיפוש חכם או עיר…" autocomplete="off" aria-label="חיפוש חכם או עיר" />
+      <div id="search-results" role="listbox" hidden></div>
+    </div>
 
     <div class="year-row">
       <button id="play" type="button" aria-label="הפעל ציר זמן">▶</button>
@@ -47,7 +52,7 @@
   </div>
 
   <script src="vendor/maplibre-gl.js"></script>
-  <script type="module" src="src/main.js?v=7"></script>
+  <script type="module" src="src/main.js?v=11"></script>
   <script data-goatcounter="https://olam-harishonim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

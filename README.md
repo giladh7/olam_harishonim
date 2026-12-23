@@ -48,10 +48,13 @@ The canonical version lives in [AGENTS.md](AGENTS.md). In short:
 ## Layout
 
 ```
-index.html          page shell and panel (static Hebrew UI text)
+index.html          map page shell and panel (static Hebrew UI text)
+graph.html          teacher-student graph page (labels from src/ui/strings.js)
 AGENTS.md           permanent instructions for agents and contributors
 src/config.js       presentation config: basemap, center/zoom, period colors, year range
-src/main.js         presentation: map, layers, filters, timeline, popups, city card
+src/main.js         presentation: map, layers, filters, timeline, search, popups, city card
+src/graph.js        presentation: teacher-student graph (DAG by default)
+src/graph.css       graph page styling
 src/ui/strings.js   Hebrew user-facing strings (the only Hebrew in src/)
 src/ui/active-list.js, src/ui/city-card.js, src/ui/html.js
                     pure HTML builders, testable without a DOM
@@ -61,8 +64,9 @@ src/data/queries.js pure queries over domain objects (e.g. tenures in a window)
 src/data/groups.js  the three display period groups and their membership
 src/data/load.js    loads the raw files and returns the parsed dataset
 data/               places / tenures / transitions as GeoJSON, periods.csv,
-                    cities.json, city-images.js (embedded illustrations,
-                    loaded lazily when the first city card opens)
+                    cities.json, graph.json (graph nodes and edges),
+                    city-images/ (one embedded illustration file per city,
+                    loaded only when that city card opens)
 tests/              node:test suites (architecture, data, latency budgets)
 vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
 ```
@@ -82,6 +86,21 @@ vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
   default; click a sage to focus), Hebrew info popups referencing the
   paragraph in the Iggeret, and a settings section holding the optional
   toggles (period groups, transition arcs, place labels).
+- Sage and city search in one box on the map (touch-friendly result list;
+  selecting a sage flies to him, adjusts the year window, and opens his
+  popup; selecting a city opens its card).
+- City cards end with the city's sages across the generations, grouped by
+  period; clicking a sage opens his popup on the map.
+- Deep links: `?sage=<readable slug>&place=<place slug>&year=<year>` (legacy numeric ids still resolve) opens the
+  map (and the graph) on that sage, city, and year. Links between the map
+  and the graph stay plain.
+- A teacher-student graph page (`graph.html`): clean DAG by default, one
+  period open, generation-band rows by yeshiva columns, edge styles by
+  link basis (explicit, derived, not clarified, next in the Iggeret list,
+  colleague pair, rivalry, transmission and colleague layers off by
+  default), touch search, and zoom. The graph shares the map design
+  language: white translucent panels, the blue accent, collapsed
+  advanced options, and the sage card as a bottom sheet on phones.
 
 ## Configuration
 
@@ -108,8 +127,6 @@ groups shown, active list collapsed). Change a default there, not in
   the data layer before the presentation layer builds the source.
 - **Clustering**: add `cluster: true` to the tenures source when showing a
   wide year range.
-- **Sage search**: the parsed dataset is already in memory; searching by the
-  Hebrew name field plus `flyTo` is a small addition.
 - **Visual uncertainty**: `dateConfidence` and `locationConfidence` are
   available on domain objects — for example opacity or a halo by confidence
   level.
@@ -121,7 +138,7 @@ groups shown, active list collapsed). Change a default there, not in
 
 CE years (negative = BCE), WGS84 coordinates. Dates and locations are
 approximate — see the data package README for confidence levels and limits.
-248 links, 21 places, 62 place transitions in the chain. Geonim of
+308 links, 21 places, 67 place transitions in the chain, 588 graph edges. Geonim of
 Pumbedita from Hai bar David (~890) onward appear in Baghdad (the Pumbedita
 affiliation is institutional); the source-paragraph index is 0-based; the
 generation order is list order, not necessarily chronology; the list of
@@ -138,8 +155,11 @@ and sources.
   name, period, Jewish presence (with caveats), Torah-center years, summary,
   key facts, confidence, uncertainty note, illustration path and caption,
   and sources.
-- Illustrations are embedded as data URIs in `data/city-images.js`: 17
+- Illustrations are embedded as data URIs, one file per city under
+  `data/city-images/`, loaded only when that city card opens: 17
   illustrations for 16 places (Jerusalem in two views, ~50 and ~400 CE).
+  `data/city-images.js` is a superseded stub kept because snapshot pushes
+  cannot delete files.
   The five unidentified places have no image and show an uncertainty marker
   on the card instead.
 - The illustrations were generated from historical-archaeological briefs and

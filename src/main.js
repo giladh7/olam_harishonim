@@ -5,15 +5,15 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=7";
-import { loadDataset, loadCityImages } from "./data/load.js?v=7";
-import { resolveCityImages } from "./data/parse.js?v=7";
-import { PERIOD_GROUPS } from "./data/groups.js?v=7";
-import { tenuresInWindow, indexById } from "./data/queries.js?v=7";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=7";
-import { escapeHtml } from "./ui/html.js?v=7";
-import { activeListHtml } from "./ui/active-list.js?v=7";
-import { cityCardHtml } from "./ui/city-card.js?v=7";
+import { CONFIG } from "./config.js?v=11";
+import { loadDataset, loadCityImage } from "./data/load.js?v=11";
+import { illustrationStems } from "./data/parse.js?v=11";
+import { PERIOD_GROUPS } from "./data/groups.js?v=11";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId } from "./data/queries.js?v=11";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=11";
+import { escapeHtml } from "./ui/html.js?v=11";
+import { activeListHtml } from "./ui/active-list.js?v=11";
+import { cityCardHtml } from "./ui/city-card.js?v=11";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -21,7 +21,26 @@ const state = {
   playing: false,
   timer: null,
   dataset: null,
+  selectedSageId: null,
+  selectedPlaceId: null,
+  popup: null,
 };
+
+// Deep link: ?sage=<readable slug>&place=<place slug>&year=<year>.
+// Legacy person_XX_YYY / place_ ids still resolve. The same
+// form works on the graph page. Links between the two pages stay plain.
+const urlParams = new URLSearchParams(location.search);
+function syncUrl() {
+  const q = new URLSearchParams();
+  if (state.selectedSageId) q.set("sage", state.selectedSageId);
+  if (state.selectedPlaceId) q.set("place", state.selectedPlaceId.replace(/^place_/, ""));
+  q.set("year", state.windowStart);
+  history.replaceState(null, "", "?" + q.toString());
+}
+function clampWindowStart(year) {
+  return Math.max(CONFIG.yearMin,
+    Math.min(CONFIG.yearMax - CONFIG.windowSizeYears, year));
+}
 
 function groupColor(groupId) {
   return CONFIG.groupColors[groupId] || CONFIG.fallbackGroupColor;
@@ -54,8 +73,8 @@ function tenuresSource(tenures) {
       properties: {
         tenureId: tenure.id,
         groupId: tenure.groupId,
-        startYear: tenure.startYear,
-        endYear: tenure.endYear,
+        startYear: tenure.placementStartYear,
+        endYear: tenure.placementEndYear,
         dateConfidence: tenure.dateConfidence,
       },
     })),
@@ -140,39 +159,162 @@ async function init() {
     document.getElementById("active-toggle-label").textContent = activeCountLabel(active.length);
     document.getElementById("active-list").innerHTML = activeListHtml(active, groupColor);
     document.querySelectorAll("#active-list li").forEach((li) => {
-      li.addEventListener("click", () => {
-        map.flyTo({ center: [+li.dataset.lon, +li.dataset.lat], zoom: 7 });
-        if (li.dataset.place) openCityCard(li.dataset.place);
-      });
+      li.addEventListener("click", () => selectSage(li.dataset.sage, true));
     });
   }
 
-  let cityImagesPromise = null;
-  function ensureCityImages() {
-    // Illustrations (~3MB) load only when the first city card opens.
-    cityImagesPromise ??= loadCityImages()
-      .then((images) => {
-        state.dataset.cities = resolveCityImages(state.dataset.cities, images);
-      })
-      .catch((error) => console.warn("city images failed to load", error));
-    return cityImagesPromise;
+  const cityImageCache = new Map();
+  function ensureCityImages(city) {
+    // Each illustration loads only when its own city card opens.
+    return Promise.all(illustrationStems(city).map((stem) => {
+      if (!cityImageCache.has(stem)) {
+        cityImageCache.set(stem, loadCityImage(stem)
+          .catch((error) => {
+            console.warn("city image failed to load", error);
+            return "";
+          }));
+      }
+      return cityImageCache.get(stem).then((src) => {
+        const image = city.illustrations.find(
+          (candidate) => candidate.path.includes(stem));
+        if (src && image) image.src = src;
+      });
+    }));
   }
 
   async function openCityCard(placeId) {
-    if (!state.dataset.cities[placeId]) return;
-    await ensureCityImages();
-    const city = state.dataset.cities[placeId];
+    const city = state.dataset?.cities[placeId];
     const el = document.getElementById("city-card");
     if (!city || !el) return;
-    el.innerHTML = cityCardHtml(city);
+    state.selectedPlaceId = placeId;
+    await ensureCityImages(city);
+    if (state.selectedPlaceId !== placeId) return;
+    el.innerHTML = cityCardHtml(
+      city, citySages(state.dataset.tenures, placeId), groupColor);
     el.hidden = false;
     el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    document.getElementById("city-close").addEventListener("click", () => { el.hidden = true; });
+    el.querySelectorAll(".city-sage").forEach((button) =>
+      button.addEventListener("click", () => selectSage(button.dataset.sage, true)));
+    document.getElementById("city-close").addEventListener("click", () => {
+      el.hidden = true;
+      if (state.selectedPlaceId === placeId) state.selectedPlaceId = null;
+      syncUrl();
+    });
+    syncUrl();
+  }
+
+  function sagePopup(tenure) {
+    if (state.popup) state.popup.remove();
+    const source = tenure.sourceParagraph >= 0 && tenure.sourceParagraphHe
+      ? iggeretSourceLabel(tenure.sourceParagraphHe)
+      : STRINGS.notFromIggeret;
+    state.popup = new maplibregl.Popup({ offset: 10 })
+      .setLngLat(tenure.coordinates)
+      .setHTML(`<div dir="rtl"><b>${escapeHtml(tenure.nameHe)}</b><br>
+        ${escapeHtml(tenure.periodLabelHe)} · ${escapeHtml(tenure.roleHe)}<br>${escapeHtml(tenure.placeLabelHe)}, ${escapeHtml(formatYearRange(tenure.startYear, tenure.endYear))}<br>
+        <small>${escapeHtml(tenure.notes || "")}</small><br>
+        <small>${escapeHtml(source)}</small></div>`)
+      .addTo(map);
+    state.popup.on("close", () => {
+      if (state.selectedSageId === tenure.slug) {
+        state.selectedSageId = null;
+        syncUrl();
+      }
+    });
+  }
+
+  function selectSage(key, fly = false) {
+    const tenure = state.dataset ? resolveSage(state.dataset.tenures, key) : null;
+    if (!tenure) return false;
+    state.selectedSageId = tenure.slug || tenure.personId;
+    state.selectedPlaceId = tenure.placeId || null;
+    if (tenure.placementStartYear < state.windowStart
+        || tenure.placementEndYear > state.windowStart + CONFIG.windowSizeYears) {
+      state.windowStart = clampWindowStart(tenure.placementStartYear);
+      yearInput.value = state.windowStart;
+      paintWindowBand();
+    }
+    if (!state.groupIds.has(tenure.groupId)) {
+      state.groupIds.add(tenure.groupId);
+      document.querySelectorAll("#settings-periods input").forEach((cb) => {
+        if (cb.value === tenure.groupId) cb.checked = true;
+      });
+    }
+    applyFilters();
+    if (fly) {
+      map.flyTo({
+        center: tenure.coordinates,
+        zoom: Math.max(map.getZoom(), CONFIG.selectedZoom),
+      });
+    }
+    sagePopup(tenure);
+    syncUrl();
+    return true;
+  }
+
+  function goToPlace(placeId) {
+    const tenure = state.dataset.tenures.find((t) => t.placeId === placeId);
+    state.selectedSageId = null;
+    if (tenure) {
+      map.flyTo({
+        center: tenure.coordinates,
+        zoom: Math.max(map.getZoom(), CONFIG.selectedZoom),
+      });
+    }
+    openCityCard(placeId);
+  }
+
+  // Touch-friendly search: typing shows a result list under the input;
+  // tapping a result selects it. (A datalist does not work reliably on
+  // phones, especially in in-app browsers.)
+  function buildSearch() {
+    const input = document.getElementById("search");
+    const results = document.getElementById("search-results");
+    if (!input || !results) return;
+    let current = [];
+    const hide = () => { results.hidden = true; };
+    const choose = (result) => {
+      hide();
+      input.blur();
+      if (!result) return;
+      if (result.kind === "sage") selectSage(result.tenure.personId, true);
+      else goToPlace(result.city.placeId);
+    };
+    input.addEventListener("input", () => {
+      current = searchDataset(state.dataset, input.value, CONFIG.searchMaxResults);
+      if (!current.length) { hide(); return; }
+      results.innerHTML = current.map((result, i) => result.kind === "sage"
+        ? `<button type="button" role="option" data-i="${i}"><b>${escapeHtml(result.tenure.nameHe)}</b> · ${escapeHtml(result.tenure.placeLabelHe)} <span class="years">${escapeHtml(formatYearRange(result.tenure.startYear, result.tenure.endYear))}</span></button>`
+        : `<button type="button" role="option" data-i="${i}"><b>${escapeHtml(result.city.nameHe)}</b></button>`).join("");
+      results.hidden = false;
+      results.querySelectorAll("button").forEach((button) =>
+        button.addEventListener("pointerdown", (event) => {
+          event.preventDefault();
+          choose(current[+button.dataset.i]);
+        }));
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") choose(current[0]);
+      if (event.key === "Escape") hide();
+    });
+    input.addEventListener("blur", () => setTimeout(hide, 150));
   }
 
   datasetPromise.then((dataset) => {
     state.dataset = dataset;
+    const yearParam = parseInt(urlParams.get("year"), 10);
+    if (!Number.isNaN(yearParam)) {
+      state.windowStart = clampWindowStart(yearParam);
+      yearInput.value = state.windowStart;
+      paintWindowBand();
+    }
     renderActiveList();
+    buildSearch();
+    const sageParam = urlParams.get("sage");
+    const placeParam = urlParams.get("place");
+    if (sageParam && selectSage(sageParam, true)) { /* sage opened */ }
+    else if (placeParam && resolvePlaceId(dataset, placeParam)) goToPlace(resolvePlaceId(dataset, placeParam));
+    else syncUrl();
   }).catch((error) => console.warn("dataset failed to load", error));
 
   map.on("load", async () => {
@@ -231,14 +373,7 @@ async function init() {
 
     map.on("click", "tenures", (e) => {
       const tenure = tenuresById.get(e.features[0].properties.tenureId);
-      if (!tenure) return;
-      new maplibregl.Popup({ offset: 10 })
-        .setLngLat(e.lngLat)
-        .setHTML(`<div dir="rtl"><b>${escapeHtml(tenure.nameHe)}</b><br>
-          ${escapeHtml(tenure.periodLabelHe)} · ${escapeHtml(tenure.roleHe)}<br>${escapeHtml(tenure.placeLabelHe)}, ${tenure.startYear}–${tenure.endYear}<br>
-          <small>${escapeHtml(tenure.notes || "")}</small><br>
-          <small>${escapeHtml(iggeretSourceLabel(tenure.sourceParagraph))}</small></div>`)
-        .addTo(map);
+      if (tenure) selectSage(tenure.personId);
     });
     const onPlaceClick = (e) => {
       const place = placesById.get(e.features[0].properties.placeId);
@@ -275,10 +410,13 @@ async function init() {
       `#315f9e ${startPct + widthPct}%, #d8dee6 ${startPct + widthPct}%)`;
   }
   paintWindowBand();
+  let yearSyncTimer = null;
   yearInput.addEventListener("input", () => {
     state.windowStart = +yearInput.value;
     paintWindowBand();
     applyFilters();
+    clearTimeout(yearSyncTimer);
+    yearSyncTimer = setTimeout(syncUrl, 400);
   });
 
   // Static legend: group colors stay, but there is no period toggle.

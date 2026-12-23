@@ -125,3 +125,36 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
     margin-top: 0; border-top: 0;
   }
 }
+
+/* Sage/city search: touch-friendly result list under the input. */
+.search-wrap { position: relative; margin: 2px 0 12px; }
+#search {
+  width: 100%; padding: 8px 10px; font-size: 16px;
+  border: 1px solid #d8d2c2; border-radius: 8px; background: #fff;
+}
+#search-results {
+  position: absolute; inset-inline: 0; top: calc(100% + 4px); z-index: 5;
+  background: #fff; border: 1px solid #d8d2c2; border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18); overflow: hidden;
+}
+#search-results button {
+  display: block; width: 100%; text-align: start; font: inherit; font-size: 14px;
+  background: none; border: 0; border-bottom: 1px solid #f0ece0;
+  padding: 10px; cursor: pointer;
+}
+#search-results button:last-child { border-bottom: 0; }
+#search-results button:hover, #search-results button:focus { background: #f2f6fb; }
+#search-results .years { color: #888; font-size: 12px; }
+
+/* Sages of the city across the generations, at the city card bottom. */
+.city-sages { margin-top: 12px; border-top: 1px solid #e3ded2; padding-top: 8px; }
+.city-sages summary { cursor: pointer; font-weight: 700; color: #315f9e; padding: 4px 0; }
+.city-sages-period { margin: 12px 0 4px; font-size: 13px; color: #555; }
+.city-sage {
+  display: block; width: 100%; text-align: start; font: inherit; font-size: 13px;
+  background: none; border: 0; border-bottom: 1px solid #f0ece0;
+  padding: 6px 2px; cursor: pointer;
+}
+.city-sage:hover { background: #f2f6fb; }
+.city-sage .years { color: #888; font-size: 11px; }
+.city-sage-role { color: #666; font-size: 12px; }

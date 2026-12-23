@@ -53,12 +53,16 @@ const RAW_SCHEMA_FIELDS = [
   "illustration_caption_he", "jewish_presence", "torah_center_years",
   "summary_he", "key_facts", "uncertainty_note",
   "from_year_start_ce", "to_year_end_ce", "period_label",
+  "period_id", "period_order", "year_start", "year_end", "year_mid",
+  "generation_band", "yeshiva_he", "yeshiva_confidence",
+  "source_paragraph_he", "source_ref",
 ];
 
 test("rule 2: presentation layer never references raw schema fields", () => {
   const presentationFiles = [
-    "src/main.js", "src/config.js", "src/ui/strings.js", "src/ui/html.js",
-    "src/ui/active-list.js", "src/ui/city-card.js", "index.html",
+    "src/main.js", "src/graph.js", "src/config.js", "src/ui/strings.js",
+    "src/ui/html.js", "src/ui/active-list.js", "src/ui/city-card.js",
+    "index.html", "graph.html",
   ];
   for (const relPath of presentationFiles) {
     const source = read(relPath);
@@ -70,8 +74,9 @@ test("rule 2: presentation layer never references raw schema fields", () => {
 });
 
 test("rule 2: presentation layer does not fetch or parse raw data files", () => {
-  for (const relPath of ["src/main.js", "src/config.js", "src/ui/strings.js",
-    "src/ui/html.js", "src/ui/active-list.js", "src/ui/city-card.js"]) {
+  for (const relPath of ["src/main.js", "src/graph.js", "src/config.js",
+    "src/ui/strings.js", "src/ui/html.js", "src/ui/active-list.js",
+    "src/ui/city-card.js"]) {
     const source = read(relPath);
     assert.doesNotMatch(source, /\bfetch\s*\(/,
       `${relPath} must not fetch; loading belongs to src/data/load.js`);
@@ -102,6 +107,7 @@ test("asset version is consistent across index.html and module imports", () => {
     for (const match of text.matchAll(/\?v=(\d+)/g)) versions.add(match[1]);
   };
   collect(read("index.html"));
+  collect(read("graph.html"));
   for (const relPath of walk(join(root, "src")).filter((f) => f.endsWith(".js"))) {
     collect(read(relPath));
   }

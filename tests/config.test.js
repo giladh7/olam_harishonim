@@ -12,6 +12,8 @@ test("defaults match the agreed site behavior", () => {
   assert.equal(CONFIG.defaults.activeListOpen, false);
   assert.deepEqual(CONFIG.defaults.periodGroups,
     PERIOD_GROUPS.map((group) => group.id));
+  assert.ok(CONFIG.searchMaxResults > 0);
+  assert.ok(CONFIG.selectedZoom > CONFIG.zoom);
 });
 
 test("every period group has a color and a valid default window", () => {

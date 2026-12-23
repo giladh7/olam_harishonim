@@ -8,7 +8,7 @@
 //
 // No DOM, no window, no MapLibre: pure functions, testable under Node.
 
-import { groupIdForPeriod } from "./groups.js?v=7";
+import { groupIdForPeriod } from "./groups.js?v=11";
 
 function requireFeatures(geojson, label) {
   if (!geojson || !Array.isArray(geojson.features)) {
@@ -68,11 +68,13 @@ export function parseTenures(geojson, periods) {
     return {
       id: p.tenure_id,
       personId: p.person_id,
+      slug: p.slug || "",
       nameHe: p.name_he,
       nameEn: p.name_en,
       periodId: periodIdFor(periodsByLabel, p.period_he, p.tenure_id),
       groupId: groupIdForPeriod(
-        periodIdFor(periodsByLabel, p.period_he, p.tenure_id), p.year_mid_ce),
+        periodIdFor(periodsByLabel, p.period_he, p.tenure_id),
+        p.year_mid_ce ?? ((p.placement_year_start_ce + p.placement_year_end_ce) / 2)),
       periodLabelHe: p.period_he,
       generationOrder: p.generation_order,
       roleHe: p.role_he,
@@ -80,16 +82,22 @@ export function parseTenures(geojson, periods) {
       placeLabelHe: p.place_he,
       placeLabelEn: p.place_en,
       regionHe: p.region_he,
-      startYear: p.year_start_ce,
-      endYear: p.year_end_ce,
-      midYear: p.year_mid_ce,
+      startYear: p.year_start_ce ?? null,
+      endYear: p.year_end_ce ?? null,
+      midYear: p.year_mid_ce ?? null,
+      placementStartYear: p.placement_year_start_ce ?? p.year_start_ce ?? null,
+      placementEndYear: p.placement_year_end_ce ?? p.year_end_ce ?? null,
       dateConfidence: p.date_confidence,
       locationConfidence: p.location_confidence,
       yearsSource: p.years_source,
       teacherOrPredecessorName: p.teacher_or_predecessor_name,
       successorName: p.successor_name,
       notes: p.notes,
+      yeshivaHe: p.yeshiva_he || "",
+      yeshivaConfidence: p.yeshiva_confidence || "",
+      generationBand: p.generation_band,
       sourceParagraph: p.source_paragraph,
+      sourceParagraphHe: p.source_paragraph_he || "",
       coordinates: feature.geometry.coordinates,
     };
   });
@@ -125,9 +133,8 @@ export function parseTransitions(geojson, periods) {
   });
 }
 
-// cityImages maps an illustration file stem to an embedded data URI
-// (data/city-images.js). Resolving it here keeps asset plumbing out of the
-// presentation layer.
+// cityImages maps an illustration file stem to an embedded data URI.
+// Resolving it here keeps asset plumbing out of the presentation layer.
 export function parseCities(citiesJson, cityImages = {}) {
   const cities = {};
   for (const [placeId, c] of Object.entries(citiesJson ?? {})) {
@@ -171,15 +178,77 @@ function illustrationStem(path) {
   return path.split("/").pop().replace(/\.[^.]+$/, "");
 }
 
-// The illustrations ship as a JS file assigning an object of data URIs
-// (data/city-images.js, ~3MB). It is loaded lazily, only when a city card
-// first opens, so it stays out of the initial page weight. Parsing the
-// assignment as JSON avoids evaluating it as code.
+// Parses a script assigning an object of illustration data URIs.
+// Parsing the assignment as JSON avoids evaluating it as code.
 export function parseCityImagesScript(text) {
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");
   if (start === -1 || end === -1) throw new Error("city images: no object found");
   return JSON.parse(text.slice(start, end + 1));
+}
+
+// One illustration per file (data/city-images/<stem>.js), assigning a
+// single data URI. Loaded only when that city card opens, so opening one
+// city never downloads the other illustrations.
+export function parseCityImageScript(text) {
+  const match = String(text).match(/"(data:image\/[^"]+)"/);
+  if (!match) throw new Error("city image: no data URI found");
+  return match[1];
+}
+
+export function illustrationStems(city) {
+  return city.illustrations.map((image) => illustrationStem(image.path));
+}
+
+// Graph data (data/graph.json): nodes, teacher/successor edges, periods.
+// Normalized to the same English camelCase domain shape as the map data.
+export function parseGraph(raw) {
+  if (!raw || !Array.isArray(raw.nodes) || !Array.isArray(raw.edges)) {
+    throw new Error("graph: expected nodes and edges arrays");
+  }
+  return {
+    nodes: raw.nodes.map((n) => ({
+      id: n.id,
+      slug: n.slug || "",
+      nameHe: n.name,
+      periodId: n.period_id,
+      periodLabelHe: n.period,
+      periodOrder: n.period_order,
+      color: n.color,
+      placeHe: n.place,
+      placeId: n.place_id,
+      roleHe: n.role,
+      startYear: n.year_start ?? null,
+      endYear: n.year_end ?? null,
+      midYear: n.year_mid ?? null,
+      placementStartYear: n.placement_year_start ?? n.year_start ?? null,
+      placementEndYear: n.placement_year_end ?? n.year_end ?? null,
+      generationOrder: n.generation_order,
+      dateConfidence: n.date_confidence,
+      yeshivaHe: n.yeshiva || "",
+      yeshivaConfidence: n.yeshiva_confidence || "",
+      generationBand: n.generation_band,
+      sourceParagraph: n.source_paragraph,
+      sourceParagraphHe: n.source_paragraph_he || "",
+      notes: n.notes || "",
+      degree: n.degree,
+    })),
+    edges: raw.edges.map((e) => ({
+      fromId: e.from,
+      toId: e.to,
+      type: e.type,
+      sourceParagraph: e.source_paragraph,
+      basis: e.basis || "",
+      source: e.source || "",
+      sourceRef: e.source_ref || "",
+    })),
+    periods: (raw.periods || []).map((p) => ({
+      id: p.id,
+      nameHe: p.name,
+      order: p.order,
+      color: p.color,
+    })).sort((a, b) => a.order - b.order),
+  };
 }
 
 // Returns a copy of the parsed cities with illustration sources resolved

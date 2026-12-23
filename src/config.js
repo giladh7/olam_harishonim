@@ -32,6 +32,20 @@ export const CONFIG = {
   playStepYears: 5, // window years per autoplay tick
   playIntervalMs: 120,
 
+  // --- Search and selection ---
+  searchMaxResults: 8,
+  selectedZoom: 7,
+
+  // --- Graph page defaults ---
+  graph: {
+    layout: "dag", // clean DAG, one period open
+    showSuccessorEdges: false, // next-in-list edges off by default
+    showTransmissionEdges: false, // transmission (shmuot) edges off by default
+    showColleagueEdges: false, // colleague (chavruta) edges off by default
+    showLabels: true, // sage names in the older layouts
+    yearMax: 1040,
+  },
+
   // --- Defaults ---
   // Initial state of everything the settings section can change.
   // The settings UI starts from these values; changing a default here

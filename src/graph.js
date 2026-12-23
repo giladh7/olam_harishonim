@@ -11,9 +11,9 @@
 // src/ui/strings.js, and data arrives as normalized domain objects from
 // the data layer (loadGraph). No fetching or raw schema fields here.
 
-import { STRINGS, formatGraphYear, gematriaLabel } from "./ui/strings.js?v=10";
-import { loadGraph } from "./data/load.js?v=10";
-import { CONFIG } from "./config.js?v=10";
+import { STRINGS, formatGraphYear, gematriaLabel } from "./ui/strings.js?v=11";
+import { loadGraph } from "./data/load.js?v=11";
+import { CONFIG } from "./config.js?v=11";
 
 const G = STRINGS.graph;
 
@@ -444,7 +444,7 @@ function draw() {
 
 function arrowDefs() {
   const defs = el("defs");
-  defs.innerHTML = `<marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8d8271"/></marker>
+  defs.innerHTML = `<marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a6"/></marker>
     <marker id="arrHl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3402a"/></marker>`;
   return defs;
 }
@@ -511,7 +511,7 @@ function drawLanes() {
   svg.dataset.h = H;
   periods.forEach((p, li) => {
     const y = laneGeom[li].y;
-    svg.appendChild(el("rect", { x: 0, y, width: W, height: laneGeom[li].h, fill: li % 2 ? "#f1ead9" : "#fbf7ec" }));
+    svg.appendChild(el("rect", { x: 0, y, width: W, height: laneGeom[li].h, fill: li % 2 ? "#e6ebf2" : "#f7f9fc" }));
     const t = el("text", { x: W - 12, y: y + (state.layout === "generations" ? 34 : 24), "text-anchor": "end", class: "lane-label" + (state.layout === "generations" ? " big" : "") });
     t.textContent = p.nameHe; svg.appendChild(t);
     if (state.layout !== "global" && p.yearMin !== undefined) {
@@ -522,7 +522,7 @@ function drawLanes() {
     }
   });
   for (let y = 0; state.layout === "global" && y <= 1000; y += 200) {
-    svg.appendChild(el("line", { x1: xFor(y), y1: TOP - 18, x2: xFor(y), y2: H - 30, stroke: "#ddd2bd", "stroke-dasharray": "3 5" }));
+    svg.appendChild(el("line", { x1: xFor(y), y1: TOP - 18, x2: xFor(y), y2: H - 30, stroke: "#d8dee6", "stroke-dasharray": "3 5" }));
     const t = el("text", { x: xFor(y), y: TOP - 26, "text-anchor": "middle", class: "axis-label" });
     t.textContent = y === 0 ? "0" : y; svg.appendChild(t);
   }

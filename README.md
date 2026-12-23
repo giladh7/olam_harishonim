@@ -91,13 +91,16 @@ vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
   popup; selecting a city opens its card).
 - City cards end with the city's sages across the generations, grouped by
   period; clicking a sage opens his popup on the map.
-- Deep links: `?sage=<person id>&place=<place id>&year=<year>` opens the
+- Deep links: `?sage=<readable slug>&place=<place slug>&year=<year>` (legacy numeric ids still resolve) opens the
   map (and the graph) on that sage, city, and year. Links between the map
   and the graph stay plain.
 - A teacher-student graph page (`graph.html`): clean DAG by default, one
   period open, generation-band rows by yeshiva columns, edge styles by
   link basis (explicit, derived, not clarified, next in the Iggeret list,
-  colleague pair, rivalry), touch search, and zoom.
+  colleague pair, rivalry, transmission and colleague layers off by
+  default), touch search, and zoom. The graph shares the map design
+  language: white translucent panels, the blue accent, collapsed
+  advanced options, and the sage card as a bottom sheet on phones.
 
 ## Configuration
 
@@ -135,7 +138,7 @@ groups shown, active list collapsed). Change a default there, not in
 
 CE years (negative = BCE), WGS84 coordinates. Dates and locations are
 approximate — see the data package README for confidence levels and limits.
-261 links, 21 places, 67 place transitions in the chain, 517 graph edges. Geonim of
+308 links, 21 places, 67 place transitions in the chain, 588 graph edges. Geonim of
 Pumbedita from Hai bar David (~890) onward appear in Baghdad (the Pumbedita
 affiliation is institutional); the source-paragraph index is 0-based; the
 generation order is list order, not necessarily chronology; the list of

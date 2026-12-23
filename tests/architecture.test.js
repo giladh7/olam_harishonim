@@ -122,6 +122,11 @@ test("place markers carry no count number", () => {
 test("double click is manual: city details, zoom elsewhere", () => {
   const main = read("src/main.js");
   assert.match(main, /doubleClickZoom: false/);
-  assert.match(main, /map\.on\("dblclick"/);
-  assert.match(main, /openPlaceDetails\(cityPlace/);
+  // Pointer events on the whole map container, not MapLibre click
+  // events: the library suppresses clicks after 3px of movement
+  // and misses clicks landing on the popup over the marker.
+  assert.match(main, /addEventListener\("pointerup"/);
+  assert.match(main, /addEventListener\("dblclick"/);
+  assert.doesNotMatch(main, /map\.on\("(click|dblclick)"/);
+  assert.match(main, /openPlaceDetails\(place\)/);
 });

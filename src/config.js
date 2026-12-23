@@ -78,6 +78,17 @@ export const CONFIG = {
   // explicit city-details button as a reliable fallback.
   // Elsewhere on the map, double-click zoom keeps working.
   cityDoubleClickMs: 600,
+  // Pointer movement allowed between press and release for a city
+  // click. MapLibre suppresses its own click event after 3px of
+  // movement, which silently ate desktop double clicks on small
+  // markers; the manual pointer handling uses this wider tolerance.
+  cityClickMoveTolerancePx: 10,
+  // After the sages list opens, a further click on the same city
+  // within this grace still counts as the double click.
+  cityDetailsGraceMs: 2500,
+  // The click/click/dblclick sequence can report the same double
+  // click twice; repeats inside this window are ignored.
+  cityDetailsDedupeMs: 900,
   // Place labels: at low zoom only places with active sages are
   // labeled (collision thinning by active count); from this zoom all
   // place labels and the small inactive place dots appear.

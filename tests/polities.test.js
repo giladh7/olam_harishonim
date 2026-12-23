@@ -14,7 +14,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const data = JSON.parse(readFileSync(join(root, "data/polities.json"), "utf8"));
 
-const ringOf = (polity) => polity.polygon.slice(0, -1);
+// Each polity is one or more closed rings (mainland plus islands).
+const ringsOf = (polity) => polity.polygon.map((ring) => ring.slice(0, -1));
 const cross = (a, b, c) =>
   (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
 
@@ -74,8 +75,14 @@ function triangulate(ringInput) {
       const next = ring[(i + 1) % ring.length];
       if (cross(prev, curr, next) <= 0) continue;
       const ear = [prev, curr, next];
+      // A vertex inside the ear or on its boundary blocks the clip;
+      // ray casting alone is ambiguous on the boundary and let
+      // concave notches triangulate across the outside.
+      const inEar = (point) => cross(prev, curr, point) >= -1e-12
+        && cross(curr, next, point) >= -1e-12
+        && cross(next, prev, point) >= -1e-12;
       const blocked = ring.some((point) => point !== prev && point !== curr
-        && point !== next && pointInRing(point, ear));
+        && point !== next && inEar(point));
       if (blocked) continue;
       triangles.push(ear);
       ring.splice(i, 1);
@@ -134,11 +141,59 @@ test("polity eras cover the timeline with no gaps", () => {
 test("polity polygons are simple rings with the marker inside", () => {
   for (const era of data.eras) {
     for (const polity of era.polities) {
-      const ring = ringOf(polity);
-      assert.ok(!selfIntersects(ring),
-        `${era.start_year} ${polity.id}: ring must not self-intersect`);
-      assert.ok(pointInRing(polity.marker, ring),
+      const rings = ringsOf(polity);
+      for (const ring of rings) {
+        assert.ok(!selfIntersects(ring),
+          `${era.start_year} ${polity.id}: ring must not self-intersect`);
+      }
+      assert.ok(rings.some((ring) => pointInRing(polity.marker, ring)),
         `${era.start_year} ${polity.id}: marker must sit inside its territory`);
+    }
+  }
+});
+
+test("no polity fill covers the sea", () => {
+  // Known open-water points around the region. The territories are
+  // clipped to the coastline, so none of them may be coloured in
+  // any era; islands are separate rings, never a bridge of fill.
+  const seaPoints = {
+    mediterraneanSouthOfCyprus: [33.0, 34.0],
+    mediterraneanOffBeirut: [35.0, 33.9],
+    mediterraneanOffAntalya: [31.0, 35.9],
+    mediterraneanOffEgypt: [29.0, 32.3],
+    aegean: [25.3, 38.6],
+    redSea: [38.5, 20.5],
+    persianGulf: [51.5, 26.8],
+    blackSea: [35.0, 43.0],
+    caspianSea: [51.0, 40.0],
+  };
+  for (const era of data.eras) {
+    for (const polity of era.polities) {
+      for (const [name, point] of Object.entries(seaPoints)) {
+        assert.ok(!ringsOf(polity).some((ring) => pointInRing(point, ring)),
+          `${era.start_year} ${polity.id} must not cover ${name}`);
+      }
+    }
+  }
+});
+
+test("no long straight border runs", () => {
+  // A single straight segment longer than 1.6 degrees (roughly
+  // 160 km) reads as a rectangular frame edge on screen, not as a
+  // historical border. Coast, river, and desert borders are drawn
+  // as chains of shorter segments; outer extents undulate.
+  for (const era of data.eras) {
+    for (const polity of era.polities) {
+      for (const ring of ringsOf(polity)) {
+        for (let i = 0; i < ring.length; i++) {
+          const a = ring[i];
+          const b = ring[(i + 1) % ring.length];
+          const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          assert.ok(length <= 1.6,
+            `${era.start_year} ${polity.id}: segment ${a} -> ${b} `
+            + `is ${length.toFixed(2)} degrees`);
+        }
+      }
     }
   }
 });
@@ -150,7 +205,12 @@ test("no two polity fills overlap in any era", () => {
     const polities = era.polities;
     for (let i = 0; i < polities.length; i++) {
       for (let j = i + 1; j < polities.length; j++) {
-        const area = overlapArea(ringOf(polities[i]), ringOf(polities[j]));
+        let area = 0;
+        for (const ringA of ringsOf(polities[i])) {
+          for (const ringB of ringsOf(polities[j])) {
+            area += overlapArea(ringA, ringB);
+          }
+        }
         assert.ok(area < 1e-4,
           `${era.start_year}: ${polities[i].id} overlaps ${polities[j].id} `
           + `by ${area.toFixed(6)} square degrees`);
@@ -182,7 +242,8 @@ test("anchor cities fall in the right polity", () => {
     assert.ok(era, `era for ${year}`);
     for (const [city, polityId] of Object.entries(expected)) {
       const owners = era.polities
-        .filter((polity) => pointInRing(points[city], ringOf(polity)))
+        .filter((polity) => ringsOf(polity)
+          .some((ring) => pointInRing(points[city], ring)))
         .map((polity) => polity.id);
       assert.deepEqual(owners, [polityId], `${city} in ${year}`);
     }

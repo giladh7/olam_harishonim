@@ -94,8 +94,11 @@ vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
   city sages of the selected year window; a double click opens the
   full city details, and the sages list carries a city-details
   button as a reliable fallback. Double-click zoom still works
-  elsewhere (handled manually, so it cannot move a city away
-  from the pointer before the second click lands).
+  elsewhere. City clicks use pointer events on the whole map
+  container rather than MapLibre click events: the library
+  suppresses clicks after 3px of pointer movement and its
+  listeners miss clicks that land on the sages popup covering
+  the marker, both of which silently ate desktop double clicks.
   Place labels are thinned by collision at low zoom,
   busiest places first, and all appear when zoomed in.
 - A schematic territory layer in printed-atlas style: deep muted
@@ -107,7 +110,10 @@ vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
   shaded relief from the OpenFreeMap style's Natural Earth raster —
   with modern borders and basemap labels faded into the background. The polygons in `data/polities.json` are
   hand-drawn as one partition with a single shared border between
-  neighbours and no overlapping fills (enforced by geometry tests),
+  neighbours and no overlapping fills, clipped to the coastline so
+  no fill covers the sea (islands such as Cyprus are separate rings,
+  never a colour bridge), with no long straight frame edges
+  (all enforced by geometry tests),
   compared against historical maps of the
   region (Roman-Parthian, Byzantine-Sasanian, caliphate, and
   Fatimid-Buyid frontiers) and following the Mediterranean coast, the

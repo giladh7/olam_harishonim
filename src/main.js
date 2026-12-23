@@ -5,18 +5,18 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=26";
-import { loadDataset, loadCityImage } from "./data/load.js?v=26";
-import { illustrationStems } from "./data/parse.js?v=26";
-import { PERIOD_GROUPS } from "./data/groups.js?v=26";
-import { tenuresInWindow, indexById, searchDataset, citySages, citySagesInWindow, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=26";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, citySagesInWindowLabel } from "./ui/strings.js?v=26";
-import { escapeHtml } from "./ui/html.js?v=26";
-import { activeListHtml } from "./ui/active-list.js?v=26";
-import { cityCardHtml } from "./ui/city-card.js?v=26";
-import { chooseMapHit } from "./ui/hit-test.js?v=26";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=26";
-import { nextCityClick } from "./ui/city-click.js?v=26";
+import { CONFIG } from "./config.js?v=27";
+import { loadDataset, loadCityImage } from "./data/load.js?v=27";
+import { illustrationStems } from "./data/parse.js?v=27";
+import { PERIOD_GROUPS } from "./data/groups.js?v=27";
+import { tenuresInWindow, indexById, searchDataset, citySages, citySagesInWindow, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=27";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, citySagesInWindowLabel } from "./ui/strings.js?v=27";
+import { escapeHtml } from "./ui/html.js?v=27";
+import { activeListHtml } from "./ui/active-list.js?v=27";
+import { cityCardHtml } from "./ui/city-card.js?v=27";
+import { chooseMapHit } from "./ui/hit-test.js?v=27";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=27";
+import { createCityClickTracker } from "./ui/city-click.js?v=27";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -95,18 +95,26 @@ function clustersSource(clusters) {
   };
 }
 
+function polityArea(polity) {
+  return polity.rings.reduce((total, ring) => total + Math.abs(
+    ring.reduce((sum, point, i) => {
+      const next = ring[(i + 1) % ring.length];
+      return sum + point[0] * next[1] - next[0] * point[1];
+    }, 0)), 0);
+}
+
 function politiesSource(era) {
   return {
     type: "FeatureCollection",
     features: (era?.polities || []).map((polity) => ({
       type: "Feature",
-      geometry: { type: "Polygon", coordinates: [polity.polygon] },
+      // One ring per landmass: mainland plus islands, never a
+      // colour bridge across the sea.
+      geometry: { type: "MultiPolygon",
+        coordinates: polity.rings.map((ring) => [ring]) },
       properties: {
         polityId: polity.id, color: polity.color,
-        sortKey: -Math.abs(polity.polygon.reduce((sum, point, i, ring) => {
-          const next = ring[(i + 1) % ring.length];
-          return sum + point[0] * next[1] - next[0] * point[1];
-        }, 0)),
+        sortKey: -polityArea(polity),
       },
     })),
   };
@@ -122,10 +130,7 @@ function polityMarkersSource(era) {
         polityId: polity.id, color: polity.color,
         labelHe: polity.labelHe,
         // Larger territories keep their name when labels collide.
-        sortKey: -Math.abs(polity.polygon.reduce((sum, point, i, ring) => {
-          const next = ring[(i + 1) % ring.length];
-          return sum + point[0] * next[1] - next[0] * point[1];
-        }, 0)),
+        sortKey: -polityArea(polity),
       },
     })),
   };
@@ -775,15 +780,17 @@ async function init() {
     // the city sages of the selected window after a short wait; a
     // second click on the same city within the delay opens the
     // full city details. The wait is what tells the two apart, on
-    // phone taps and desktop clicks alike; pinch and drag do not
-    // produce map clicks, so they never trigger either.
-    let pendingCityClick = null;
-    let pendingCityTimer = null;
-    const cancelPendingCityClick = () => {
-      clearTimeout(pendingCityTimer);
-      pendingCityTimer = null;
-      pendingCityClick = null;
-    };
+    // phone taps and desktop clicks alike.
+    //
+    // This deliberately does not use MapLibre click/dblclick
+    // events. Two failure modes ate desktop double clicks: the
+    // library suppresses its click event when the pointer moves
+    // 3px or more between press and release (easy on a small
+    // marker), and its listeners sit on the canvas container, so
+    // once the sages popup opened over the marker the second
+    // click landed on the popup and never reached the map.
+    // Pointer events on the whole map container bubble up from
+    // the popup too, and the movement tolerance is wider.
     const cityPlaceOf = ({ hit, cluster, place, label }) => {
       if (hit === "sages" && cluster) {
         return placesById.get(cluster.item.placeId) || null;
@@ -794,51 +801,72 @@ async function init() {
       }
       return null;
     };
-    map.on("click", (e) => {
-      const result = hitAt(e.point);
+    const cityClicks = createCityClickTracker({
+      delayMs: CONFIG.cityDoubleClickMs,
+      graceMs: CONFIG.cityDetailsGraceMs,
+      dedupeMs: CONFIG.cityDetailsDedupeMs,
+      onSages: (placeId) => {
+        const place = placesById.get(placeId);
+        if (place) openCitySages(place);
+      },
+      onDetails: (placeId) => {
+        const place = placesById.get(placeId);
+        if (place) openPlaceDetails(place);
+      },
+    });
+    const container = map.getContainer();
+    const pointOf = (event) => {
+      const rect = container.getBoundingClientRect();
+      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    };
+    const isControlTarget = (event) => event.target.closest?.(
+      "button, a, input, select, textarea, .maplibregl-ctrl");
+    let press = null;
+    container.addEventListener("pointerdown", (event) => {
+      if (event.isPrimary && event.button === 0) {
+        press = { id: event.pointerId, x: event.clientX,
+          y: event.clientY, atMs: performance.now() };
+      }
+    });
+    container.addEventListener("pointerup", (event) => {
+      const started = press;
+      press = null;
+      if (!started || started.id !== event.pointerId) return;
+      if (Math.hypot(event.clientX - started.x,
+          event.clientY - started.y) > CONFIG.cityClickMoveTolerancePx) {
+        return; // a drag or pinch, not a click
+      }
+      if (isControlTarget(event)) return;
+      const result = hitAt(pointOf(event));
       const cityPlace = cityPlaceOf(result);
       if (cityPlace) {
-        const decision = nextCityClick(pendingCityClick, cityPlace.id,
-          performance.now(), CONFIG.cityDoubleClickMs);
-        clearTimeout(pendingCityTimer);
-        pendingCityClick = decision.pending;
-        if (decision.action === "details") {
-          pendingCityTimer = null;
-          openPlaceDetails(cityPlace, e.lngLat);
-        } else {
-          pendingCityTimer = setTimeout(() => {
-            pendingCityTimer = null;
-            // Keep the pending city briefly after the list opens:
-            // a slower second tap on the same city still opens
-            // the details instead of restarting the single click.
-            if (pendingCityClick?.placeId === cityPlace.id) {
-              pendingCityClick = { ...pendingCityClick,
-                detailsUntilMs: performance.now() + 2500 };
-            }
-            openCitySages(cityPlace);
-          }, CONFIG.cityDoubleClickMs);
-        }
-      } else {
-        cancelPendingCityClick();
+        cityClicks.click(cityPlace.id);
+      } else if (!event.target.closest?.(".maplibregl-popup")) {
+        cityClicks.cancel();
         if (result.hit === "polity" && result.polity) {
           openPolity(result.polity.item);
         }
       }
     });
-    // Double-click zoom stays everywhere except on a city, where
-    // the double click means city details (handled above).
-    map.on("dblclick", (e) => {
-      const cityPlace = cityPlaceOf(hitAt(e.point));
-      e.preventDefault();
+    container.addEventListener("pointercancel", () => { press = null; });
+    // The browser dblclick is a backup path: it still fires when
+    // both pointer releases were swallowed, and it bubbles from
+    // the popup covering the marker. The tracker deduplicates it
+    // against the click/click sequence. Everywhere except on a
+    // city, double click zooms (shift zooms out), replacing the
+    // disabled built-in handler.
+    container.addEventListener("dblclick", (event) => {
+      if (isControlTarget(event)) return;
+      const point = pointOf(event);
+      const cityPlace = cityPlaceOf(hitAt(point));
       if (cityPlace) {
-        cancelPendingCityClick();
-        openPlaceDetails(cityPlace, e.lngLat);
-      } else {
-        // Manual double-click zoom everywhere else (shift zooms
-        // out), replacing the disabled built-in handler.
+        event.preventDefault();
+        cityClicks.doubleClick(cityPlace.id);
+      } else if (!event.target.closest?.(".maplibregl-popup")) {
+        event.preventDefault();
         map.easeTo({
-          center: e.lngLat,
-          zoom: map.getZoom() + (e.originalEvent?.shiftKey ? -1 : 1),
+          center: map.unproject(point),
+          zoom: map.getZoom() + (event.shiftKey ? -1 : 1),
           duration: 300,
         });
       }

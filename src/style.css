@@ -29,7 +29,6 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 #active-list li { padding: 5px 4px; border-bottom: 1px solid #eee; cursor: pointer; }
 #active-list li:hover { background: #f2f6fb; }
 #active-list .years { color: #888; font-size: 11px; }
-.note { font-size: 11px; color: #888; margin-top: 14px; }
 
 @media (max-width: 640px) {
   #panel { width: calc(100vw - 24px); max-height: 46vh; }

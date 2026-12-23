@@ -43,14 +43,9 @@ test("every period group has a color and a valid default window", () => {
   assert.ok(CONFIG.defaultWindowStart + CONFIG.windowSizeYears <= CONFIG.yearMax);
 });
 
-test("mesopotamia framing and geography layer are configured", () => {
-  const [[west, south], [east, north]] = CONFIG.regionBounds;
-  assert.ok(west < 35 && east > 48 && south < 31 && north > 38,
-    "region bounds span the Land of Israel to Babylonia");
-  const [[maxWest, maxSouth], [maxEast, maxNorth]] = CONFIG.maxBounds;
-  assert.ok(maxWest < west && maxEast > east
-    && maxSouth < south && maxNorth > north);
-  assert.ok(CONFIG.regionFitMaxZoom > CONFIG.zoom);
+test("geography layer is configured and the map is not region-locked", () => {
+  assert.equal(CONFIG.maxBounds, undefined);
+  assert.equal(CONFIG.regionBounds, undefined);
   assert.match(CONFIG.riverColor, /^#[0-9a-f]{6}$/i);
   assert.ok(Array.isArray(CONFIG.riverWidth));
   assert.ok(Array.isArray(CONFIG.regionLabelOpacity));

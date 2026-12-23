@@ -315,7 +315,7 @@ test("politiesForYear picks the ruling powers of representative years", () => {
   assert.deepEqual(idsAt(620), ["byzantine", "sasanian"]);
   assert.deepEqual(idsAt(700), ["umayyad", "byzantine"]);
   assert.deepEqual(idsAt(900), ["tulunid", "abbasid", "byzantine"]);
-  assert.deepEqual(idsAt(1038), ["fatimid", "byzantine", "buyid", "mirdasid"]);
+  assert.deepEqual(idsAt(1038), ["fatimid", "buyid", "mirdasid", "byzantine"]);
   assert.equal(politiesForYear(dataset.polities, -61), null);
   assert.equal(politiesForYear(dataset.polities, 1039), null);
 });

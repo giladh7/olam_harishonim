@@ -5,17 +5,17 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=19";
-import { loadDataset, loadCityImage } from "./data/load.js?v=19";
-import { illustrationStems } from "./data/parse.js?v=19";
-import { PERIOD_GROUPS } from "./data/groups.js?v=19";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=19";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=19";
-import { escapeHtml } from "./ui/html.js?v=19";
-import { activeListHtml } from "./ui/active-list.js?v=19";
-import { cityCardHtml } from "./ui/city-card.js?v=19";
-import { chooseMapHit } from "./ui/hit-test.js?v=19";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=19";
+import { CONFIG } from "./config.js?v=20";
+import { loadDataset, loadCityImage } from "./data/load.js?v=20";
+import { illustrationStems } from "./data/parse.js?v=20";
+import { PERIOD_GROUPS } from "./data/groups.js?v=20";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=20";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=20";
+import { escapeHtml } from "./ui/html.js?v=20";
+import { activeListHtml } from "./ui/active-list.js?v=20";
+import { cityCardHtml } from "./ui/city-card.js?v=20";
+import { chooseMapHit } from "./ui/hit-test.js?v=20";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=20";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -178,18 +178,7 @@ async function init() {
     style: CONFIG.style,
     center: CONFIG.center,
     zoom: CONFIG.zoom,
-    maxBounds: CONFIG.maxBounds,
   });
-  // Fit the Land of Israel to Babylonia region into the frame, on
-  // phone and desktop alike, unless a deep link opens a specific
-  // sage or place (that selection flies there itself).
-  if (!urlParams.get("sage") && !urlParams.get("place")) {
-    map.fitBounds(CONFIG.regionBounds, {
-      padding: CONFIG.regionFitPadding,
-      maxZoom: CONFIG.regionFitMaxZoom,
-      animate: false,
-    });
-  }
   map.addControl(new maplibregl.NavigationControl(), "top-left");
   map.addControl(new maplibregl.ScaleControl(), "bottom-left");
 

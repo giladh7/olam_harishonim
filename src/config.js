@@ -28,14 +28,9 @@ export const CONFIG = {
   },
   center: [40.5, 33.2], // between the Land of Israel and Babylonia
   zoom: 5.2,
-  // The map is fitted to the region that matters, from the Land of
-  // Israel to Babylonia, so Mesopotamia fills the frame on phone and
-  // desktop alike instead of shrinking inside a world view. Panning
-  // stays inside a generous box around that region.
-  regionBounds: [[33.2, 29.2], [49.2, 38.9]],
-  maxBounds: [[27, 23], [56, 43]],
-  regionFitMaxZoom: 6.4,
-  regionFitPadding: 24,
+  // No region frame and no panning limits: the map opens between
+  // the Land of Israel and Babylonia, but sages from other parts of
+  // the world are planned, so the whole world stays reachable.
 
   // --- Period-group colors (the side legend and the map points) ---
   groupColors: {

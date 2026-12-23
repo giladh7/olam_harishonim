@@ -2,6 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { CONFIG } from "../src/config.js";
 import { PERIOD_GROUPS } from "../src/data/groups.js";
@@ -10,7 +11,7 @@ test("defaults match the agreed site behavior", () => {
   assert.equal(CONFIG.defaults.showPlaceLabels, true);
   assert.equal(CONFIG.defaults.showTransitionArcs, false);
   assert.equal(CONFIG.defaults.showPolities, true);
-  assert.ok(CONFIG.polityFillOpacity > 0.7 && CONFIG.polityFillOpacity < 0.95); // flat, clear atlas fill
+  assert.ok(CONFIG.polityFillOpacity > 0.7 && CONFIG.polityFillOpacity < 0.85); // pale atlas fill, lettering stays readable
   assert.equal(CONFIG.defaults.activeListOpen, false);
   assert.deepEqual(CONFIG.defaults.periodGroups,
     PERIOD_GROUPS.map((group) => group.id));
@@ -60,5 +61,37 @@ test("geography layer is configured and the map is not region-locked", () => {
     const offset = CONFIG.placeLabelOffsets[placeId];
     assert.ok(offset && Math.abs(offset[0]) <= 1.2
       && Math.abs(offset[1]) <= 1.2, placeId);
+  }
+});
+
+test("dark lettering stays readable over every territory fill", () => {
+  // WCAG contrast of the label colors against each fill blended at
+  // the configured opacity over pale land and over a darker relief
+  // proxy, so daylight phone reading keeps a wide margin.
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const luminance = (channels) => {
+    const [r, g, b] = channels.map((u) =>
+      u <= 0.04045 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a, b) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const blend = (fg, bg, alpha) =>
+    rgb(fg).map((u, i) => alpha * u + (1 - alpha) * rgb(bg)[i]);
+  const polities = JSON.parse(readFileSync(
+    new URL("../data/polities.json", import.meta.url), "utf8"));
+  const colors = new Set(polities.eras.flatMap(
+    (era) => era.polities.map((polity) => polity.color)));
+  assert.match(CONFIG.polityOutlineColor, /^#[0-9a-f]{6}$/i);
+  for (const color of colors) {
+    for (const backdrop of [CONFIG.basemapColors.land, "#b9b3a6"]) {
+      const fill = blend(color, backdrop, CONFIG.polityFillOpacity);
+      assert.ok(contrast(rgb(CONFIG.polityLabelColor), fill) >= 7.4,
+        `${color} over ${backdrop}: polity label contrast`);
+      assert.ok(contrast(rgb(CONFIG.placeLabelColor), fill) >= 6.7,
+        `${color} over ${backdrop}: place label contrast`);
+    }
   }
 });

@@ -104,25 +104,28 @@ export const CONFIG = {
   regionLabelSize: ["interpolate", ["linear"], ["zoom"], 4.5, 13, 6, 17],
   regionLabelOpacity: ["interpolate", ["linear"], ["zoom"],
     6.8, 0.55, 8.5, 0.18],
-  regionLabelColor: "#5a4632",
+  regionLabelColor: "#4a3826",
 
   // --- Schematic territory layer ---
-  // Deep muted semi-transparent fills, like a printed historical
-  // atlas, under every other layer so cities and sages stay
-  // readable. The polity name sits large and quiet inside its
-  // territory at low zoom and fades as the reader zooms in; a tiny
-  // anchor dot remains, and the hit area stays comfortable for
-  // phone taps.
-  polityFillOpacity: 0.82, // flat, clear fill like a printed atlas
-  polityOutlineOpacity: 0.8,
+  // Pale flat fills, like a printed historical atlas, under every
+  // other layer so dark city, sage, and territory lettering stays
+  // clearly readable over them in daylight. The polity name sits
+  // large and quiet inside its territory at low zoom and fades as
+  // the reader zooms in; a tiny anchor dot remains, and the hit
+  // area stays comfortable for phone taps.
+  polityFillOpacity: 0.78, // pale atlas fill; relief still hints through
+  polityOutlineColor: "#7a6a52", // one quiet border line between neighbors
+  polityOutlineOpacity: 0.55,
   polityMarkerRadius: 2.5,
   polityHitRadius: 16,
   polityLabelSize: ["interpolate", ["linear"], ["zoom"],
     3.5, 14, 5.2, 23, 7, 18],
   polityLabelOpacity: ["interpolate", ["linear"], ["zoom"],
     6.5, 0.92, 8.5, 0.3],
-  polityLabelColor: "#2b2b26",
-  polityLabelHalo: "rgba(246,238,220,0.55)",
+  polityLabelColor: "#24231f",
+  polityLabelHalo: "rgba(255,250,235,0.8)",
+  placeLabelColor: "#33291d",
+  placeLabelHalo: "rgba(255,250,235,0.95)",
 
   // --- Graph page defaults ---
   graph: {

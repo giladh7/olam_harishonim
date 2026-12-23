@@ -5,17 +5,17 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=22";
-import { loadDataset, loadCityImage } from "./data/load.js?v=22";
-import { illustrationStems } from "./data/parse.js?v=22";
-import { PERIOD_GROUPS } from "./data/groups.js?v=22";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=22";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=22";
-import { escapeHtml } from "./ui/html.js?v=22";
-import { activeListHtml } from "./ui/active-list.js?v=22";
-import { cityCardHtml } from "./ui/city-card.js?v=22";
-import { chooseMapHit } from "./ui/hit-test.js?v=22";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=22";
+import { CONFIG } from "./config.js?v=23";
+import { loadDataset, loadCityImage } from "./data/load.js?v=23";
+import { illustrationStems } from "./data/parse.js?v=23";
+import { PERIOD_GROUPS } from "./data/groups.js?v=23";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=23";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=23";
+import { escapeHtml } from "./ui/html.js?v=23";
+import { activeListHtml } from "./ui/active-list.js?v=23";
+import { cityCardHtml } from "./ui/city-card.js?v=23";
+import { chooseMapHit } from "./ui/hit-test.js?v=23";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=23";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -486,8 +486,8 @@ async function init() {
     map.addSource("rivers", { type: "geojson", data: riversSource(dataset.geography) });
     map.addSource("regions", { type: "geojson", data: regionsSource(dataset.geography) });
 
-    // Schematic territories first, under every other layer: soft fill,
-    // dashed outline to signal approximate borders.
+    // Schematic territories first, under every other layer: pale fill
+    // so dark lettering stays readable, one quiet border line.
     const polityVisibility = state.showPolities ? "visible" : "none";
     map.addLayer({
       id: "polities", type: "fill", source: "polities",
@@ -502,7 +502,7 @@ async function init() {
       id: "polity-outlines", type: "line", source: "polities",
       layout: { visibility: polityVisibility },
       paint: {
-        "line-color": ["get", "color"], "line-width": 1.4,
+        "line-color": CONFIG.polityOutlineColor, "line-width": 1.2,
         "line-opacity": CONFIG.polityOutlineOpacity,
               },
     });
@@ -551,8 +551,8 @@ async function init() {
       paint: {
         "text-color": CONFIG.regionLabelColor,
         "text-opacity": CONFIG.regionLabelOpacity,
-        "text-halo-color": "rgba(247,239,220,0.5)",
-        "text-halo-width": 1.2,
+        "text-halo-color": "rgba(255,250,235,0.75)",
+        "text-halo-width": 1.3,
       },
     });
 
@@ -600,7 +600,7 @@ async function init() {
         "text-color": CONFIG.polityLabelColor,
         "text-opacity": CONFIG.polityLabelOpacity,
         "text-halo-color": CONFIG.polityLabelHalo,
-        "text-halo-width": 1.4,
+        "text-halo-width": 1.6,
       },
     });
     map.addLayer({
@@ -633,8 +633,8 @@ async function init() {
       filter: [">", ["get", "activeCount"], 0],
       layout: { ...labelLayout, "text-size": 12, "text-offset": [0, 0.8] },
       paint: {
-        "text-color": "#3a3126",
-        "text-halo-color": "rgba(247,239,220,0.9)", "text-halo-width": 1.2,
+        "text-color": CONFIG.placeLabelColor,
+        "text-halo-color": CONFIG.placeLabelHalo, "text-halo-width": 1.4,
       },
     });
     map.addLayer({
@@ -643,8 +643,8 @@ async function init() {
       layout: { ...labelLayout, "text-size": 13,
         "text-offset": ["get", "labelOffset"] },
       paint: {
-        "text-color": "#3a3126",
-        "text-halo-color": "rgba(247,239,220,0.9)", "text-halo-width": 1.2,
+        "text-color": CONFIG.placeLabelColor,
+        "text-halo-color": CONFIG.placeLabelHalo, "text-halo-width": 1.4,
       },
     });
     // One clean marker per place with active sages, no number on it;

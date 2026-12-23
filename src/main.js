@@ -5,15 +5,15 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=6";
-import { loadDataset, loadCityImages } from "./data/load.js?v=6";
-import { resolveCityImages } from "./data/parse.js?v=6";
-import { PERIOD_GROUPS } from "./data/groups.js?v=6";
-import { tenuresInWindow, indexById } from "./data/queries.js?v=6";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=6";
-import { escapeHtml } from "./ui/html.js?v=6";
-import { activeListHtml } from "./ui/active-list.js?v=6";
-import { cityCardHtml } from "./ui/city-card.js?v=6";
+import { CONFIG } from "./config.js?v=7";
+import { loadDataset, loadCityImages } from "./data/load.js?v=7";
+import { resolveCityImages } from "./data/parse.js?v=7";
+import { PERIOD_GROUPS } from "./data/groups.js?v=7";
+import { tenuresInWindow, indexById } from "./data/queries.js?v=7";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=7";
+import { escapeHtml } from "./ui/html.js?v=7";
+import { activeListHtml } from "./ui/active-list.js?v=7";
+import { cityCardHtml } from "./ui/city-card.js?v=7";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,

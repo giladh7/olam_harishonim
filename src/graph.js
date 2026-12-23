@@ -44,7 +44,7 @@ function tint(hex, f = 0.82) {
 
 let nodes = [], edges = [], byId = new Map(), periods = [];
 let selected = null;
-let placeFilter = null; // place_id מהקישור/מהמפה: מדגיש את חכמי העיר
+let placeFilter = null; // place_id מהקישור העמוק: מדגיש את חכמי העיר
 const urlParams = new URLSearchParams(location.search);
 const state = {
   layout: "dag", scope: null, // scope: period_id או "all" (ב־DAG)
@@ -57,7 +57,7 @@ fetch("data/graph.json").then(r => r.json()).then(data => {
   periods.forEach(p => state.periods.add(p.id));
   state.scope = periods[0].id; // פתיחה לא עמוסה: תקופה אחת (תנאים)
   buildControls(); layout(); draw(); fitView();
-  // קישור עמוק / מעבר מהמפה: ?sage=&place=&year= באותה צורה כמו במפה
+  // קישור עמוק: ?sage=&place=&year= באותה צורה כמו במפה
   const sageParam = urlParams.get("sage"), placeParam = urlParams.get("place");
   if (placeParam && nodes.some(n => n.place_id === placeParam)) placeFilter = placeParam;
   if (sageParam && byId.has(sageParam)) {
@@ -258,8 +258,6 @@ function syncUrl() {
   if (place) q.set("place", place);
   q.set("year", state.year);
   history.replaceState(null, "", "?" + q.toString());
-  const ml = document.getElementById("map-link");
-  if (ml) ml.href = "index.html?" + q.toString();
 }
 function syncYearInput() {
   const year = document.getElementById("year");
@@ -270,18 +268,57 @@ function syncYearInput() {
 
 /* ================= ממשק ================= */
 function buildControls() {
-  const dl = document.getElementById("names");
-  nodes.slice().sort((a, b) => a.name.localeCompare(b.name, "he")).forEach(n => {
-    const o = document.createElement("option"); o.value = n.name; dl.appendChild(o);
-  });
+  // רשימת תוצאות מותאמת (לא datalist — לא אמין במגע בטלפון):
+  // הקלדה מציגה עד 8 תוצאות מתחת לתיבה, לחיצה/מגע בוחר.
   const normName = t => String(t || "").replace(/[״׳"'`]/g, "").replace(/\s+/g, " ").trim();
-  document.getElementById("search").addEventListener("change", e => {
-    const q = normName(e.target.value);
-    if (!q) return;
-    const n = nodes.find(x => normName(x.name) === q)
-      || nodes.find(x => normName(x.name).startsWith(q))
-      || nodes.find(x => normName(x.name).includes(q));
-    if (n) select(n.id, true);
+  const escSearch = t => String(t ?? "").replace(/[&<>"]/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const searchInput = document.getElementById("search");
+  const searchBox = document.getElementById("search-results");
+  const searchItems = nodes.slice()
+    .sort((a, b) => a.name.localeCompare(b.name, "he"))
+    .map(n => ({ name: n.name, sub: `${n.place}, ${n.year_start}–${n.year_end}`, id: n.id }));
+  const searchMatches = q => searchItems
+    .map(it => {
+      const n = normName(it.name);
+      const rank = n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : -1;
+      return { it, rank };
+    })
+    .filter(x => x.rank >= 0)
+    .sort((a, b) => a.rank - b.rank || a.it.name.localeCompare(b.it.name, "he"))
+    .slice(0, 8)
+    .map(x => x.it);
+  const hideSearch = () => { searchBox.hidden = true; searchBox.innerHTML = ""; };
+  const chooseSearch = it => {
+    searchInput.value = it.name; hideSearch(); searchInput.blur(); select(it.id, true);
+  };
+  const renderSearch = () => {
+    const q = normName(searchInput.value);
+    if (!q) { hideSearch(); return; }
+    const found = searchMatches(q);
+    if (!found.length) { hideSearch(); return; }
+    searchBox.innerHTML = "";
+    found.forEach(it => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "search-result";
+      b.setAttribute("role", "option");
+      b.innerHTML = `<b>${escSearch(it.name)}</b> <span class="search-sub">${escSearch(it.sub)}</span>`;
+      b.addEventListener("pointerdown", e => { e.preventDefault(); chooseSearch(it); });
+      searchBox.appendChild(b);
+    });
+    searchBox.hidden = false;
+  };
+  searchInput.addEventListener("input", renderSearch);
+  searchInput.addEventListener("focus", renderSearch);
+  searchInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const found = searchMatches(normName(searchInput.value));
+      if (found.length) { e.preventDefault(); chooseSearch(found[0]); }
+    } else if (e.key === "Escape") hideSearch();
+  });
+  document.addEventListener("pointerdown", e => {
+    if (!searchBox.hidden && !e.target.closest(".search-wrap")) hideSearch();
   });
   // כפתורי תקופה — הבחירה היחידה בממשק הראשי
   const chips = document.getElementById("period-chips");

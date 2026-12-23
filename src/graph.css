@@ -12,10 +12,25 @@ body { display: flex; flex-direction: column; background: #faf7f0; color: #26221
 .sub { color: #6b6250; font-size: 13px; }
 .sub a { color: #315f9e; }
 .spacer { flex: 1; }
+.search-wrap { position: relative; }
 #search {
-  width: 220px; padding: 8px 12px; font-size: 15px;
+  width: 220px; padding: 8px 12px; font-size: 16px;
   border: 1px solid #c9bda0; border-radius: 999px; background: #fff;
 }
+#search-results {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 6;
+  width: min(320px, calc(100vw - 24px));
+  background: #fffdf7; border: 1px solid #ddd2bd; border-radius: 12px;
+  box-shadow: 0 10px 32px rgba(60, 50, 30, 0.18); max-height: 320px; overflow-y: auto;
+}
+.search-result {
+  display: block; width: 100%; text-align: start; font: inherit; font-size: 14px;
+  background: none; border: 0; border-bottom: 1px solid #f0ece0;
+  padding: 10px 12px; cursor: pointer; color: #26221a;
+}
+.search-result:last-child { border-bottom: 0; }
+.search-result:hover, .search-result:active { background: #f3ecdc; }
+.search-sub { color: #8a7f68; font-size: 12px; }
 #advanced-toggle {
   padding: 8px 14px; font-size: 14px; cursor: pointer;
   border: 1px solid #c9bda0; border-radius: 999px; background: #fff; color: #453e30;

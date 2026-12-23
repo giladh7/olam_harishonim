@@ -41,8 +41,6 @@ function gematria(n) {
     if (state.selectedPlace) q.set("place", state.selectedPlace);
     q.set("year", state.year);
     history.replaceState(null, "", "?" + q.toString());
-    const gl = document.getElementById("graph-link");
-    if (gl) gl.href = "graph.html?" + q.toString();
   }
   const normName = (s) => String(s || "").replace(/[״׳"'`]/g, "").replace(/\s+/g, " ").trim();
 
@@ -242,30 +240,62 @@ function gematria(n) {
     openCityCard(placeId);
   }
   function buildSearch() {
-    const dl = document.getElementById("search-names");
-    const actions = new Map();
-    const add = (value, action) => {
-      if (actions.has(value)) return;
-      actions.set(value, action);
-      const o = document.createElement("option"); o.value = value; dl.appendChild(o);
-    };
+    // רשימת תוצאות מותאמת (לא datalist — לא אמין במגע בטלפון):
+    // הקלדה מציגה עד 8 תוצאות מתחת לתיבה, לחיצה/מגע בוחר.
+    const input = document.getElementById("search");
+    const box = document.getElementById("search-results");
+    const items = [];
     state.tenures.map((f) => f.properties)
       .sort((a, b) => a.name_he.localeCompare(b.name_he, "he"))
-      .forEach((p) => add(`${p.name_he} · ${p.place_he}, ${p.year_start_ce}–${p.year_end_ce}`,
-        () => selectSage(p.person_id, true)));
+      .forEach((p) => items.push({
+        name: p.name_he,
+        sub: `${p.place_he}, ${p.year_start_ce}–${p.year_end_ce}`,
+        action: () => selectSage(p.person_id, true),
+      }));
     Object.entries(state.cities)
       .sort((a, b) => a[1].name_he.localeCompare(b[1].name_he, "he"))
-      .forEach(([id, c]) => add(c.name_he, () => goToPlace(id)));
-    document.getElementById("search").addEventListener("change", (e) => {
-      const q = normName(e.target.value);
-      if (!q) return;
-      for (const [value, action] of actions) if (normName(value) === q) { action(); return; }
-      const f = state.tenures.find((x) => normName(x.properties.name_he) === q)
-        || state.tenures.find((x) => normName(x.properties.name_he).startsWith(q))
-        || state.tenures.find((x) => normName(x.properties.name_he).includes(q));
-      if (f) { selectSage(f.properties.person_id, true); return; }
-      const place = Object.entries(state.cities).find(([, c]) => normName(c.name_he).includes(q));
-      if (place) goToPlace(place[0]);
+      .forEach(([id, c]) => items.push({
+        name: c.name_he, sub: "עיר", action: () => goToPlace(id),
+      }));
+    const matches = (q) => items
+      .map((it) => {
+        const n = normName(it.name);
+        const rank = n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : -1;
+        return { it, rank };
+      })
+      .filter((x) => x.rank >= 0)
+      .sort((a, b) => a.rank - b.rank || a.it.name.localeCompare(b.it.name, "he"))
+      .slice(0, 8)
+      .map((x) => x.it);
+    const hide = () => { box.hidden = true; box.innerHTML = ""; };
+    const choose = (it) => { input.value = it.name; hide(); input.blur(); it.action(); };
+    const render = () => {
+      const q = normName(input.value);
+      if (!q) { hide(); return; }
+      const found = matches(q);
+      if (!found.length) { hide(); return; }
+      box.innerHTML = "";
+      found.forEach((it) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "search-result";
+        b.setAttribute("role", "option");
+        b.innerHTML = `<b>${escHtml(it.name)}</b> <span class="search-sub">${escHtml(it.sub)}</span>`;
+        b.addEventListener("pointerdown", (e) => { e.preventDefault(); choose(it); });
+        box.appendChild(b);
+      });
+      box.hidden = false;
+    };
+    input.addEventListener("input", render);
+    input.addEventListener("focus", render);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const found = matches(normName(input.value));
+        if (found.length) { e.preventDefault(); choose(found[0]); }
+      } else if (e.key === "Escape") hide();
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (!box.hidden && !e.target.closest(".search-wrap")) hide();
     });
   }
 

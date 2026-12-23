@@ -10,7 +10,7 @@ test("defaults match the agreed site behavior", () => {
   assert.equal(CONFIG.defaults.showPlaceLabels, true);
   assert.equal(CONFIG.defaults.showTransitionArcs, false);
   assert.equal(CONFIG.defaults.showPolities, true);
-  assert.ok(CONFIG.polityFillOpacity > 0.2 && CONFIG.polityFillOpacity < 0.5);
+  assert.ok(CONFIG.polityFillOpacity > 0.7 && CONFIG.polityFillOpacity < 0.95); // flat, clear atlas fill
   assert.equal(CONFIG.defaults.activeListOpen, false);
   assert.deepEqual(CONFIG.defaults.periodGroups,
     PERIOD_GROUPS.map((group) => group.id));

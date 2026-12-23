@@ -16,15 +16,15 @@ export const CONFIG = {
   // printed historical atlas rather than a modern street map.
   style: "https://tiles.openfreemap.org/styles/positron",
   basemapColors: {
-    land: "#ece0c4", // warm sand
-    water: "#a8c8dd", // soft sea blue
-    waterway: "#9dbfd4",
-    green: "#cfd8b4", // pale olive for parks and woods
+    land: "#e9e7e0", // pale grey-white, relief shows outside territories
+    water: "#2f9fd8", // strong sea blue
+    waterway: "#5db3dd",
+    green: "#d8dcc8", // pale grey-green
     boundaryOpacity: 0.22, // modern borders stay faint
     labelOpacity: 0.55, // basemap labels stay in the background
     labelHalo: "rgba(246,238,220,0.8)",
     reliefOpacity: ["interpolate", ["linear"], ["zoom"],
-      3, 0.8, 5.2, 0.62, 7, 0.35, 8.5, 0.12],
+      3, 0.95, 5.2, 0.85, 7, 0.55, 8.5, 0.25],
   },
   center: [40.5, 33.2], // between the Land of Israel and Babylonia
   zoom: 5.2,
@@ -60,9 +60,9 @@ export const CONFIG = {
   // the center select the sages, clicks out to placeHitRadius select
   // the place. The place ring is an invisible hit area only; it shows
   // on hover and selection, never as a permanent circle.
-  clusterRadiusSingle: 5,
-  clusterRadiusFew: 6.5, // 2-5 active sages
-  clusterRadiusMany: 8, // 6 or more active sages
+  clusterRadiusSingle: 4,
+  clusterRadiusFew: 5, // 2-5 active sages
+  clusterRadiusMany: 6.5, // 6 or more active sages
   placeRingRadius: 10,
   sageHitRadius: 9,
   placeHitRadius: 15,
@@ -108,15 +108,15 @@ export const CONFIG = {
   // territory at low zoom and fades as the reader zooms in; a tiny
   // anchor dot remains, and the hit area stays comfortable for
   // phone taps.
-  polityFillOpacity: 0.36,
-  polityOutlineOpacity: 0.55,
+  polityFillOpacity: 0.82, // flat, clear fill like a printed atlas
+  polityOutlineOpacity: 0.8,
   polityMarkerRadius: 2.5,
   polityHitRadius: 16,
   polityLabelSize: ["interpolate", ["linear"], ["zoom"],
-    3.5, 12, 5.2, 18, 7, 16],
+    3.5, 14, 5.2, 23, 7, 18],
   polityLabelOpacity: ["interpolate", ["linear"], ["zoom"],
-    6.5, 0.82, 8.5, 0.25],
-  polityLabelColor: "#243447",
+    6.5, 0.92, 8.5, 0.3],
+  polityLabelColor: "#2b2b26",
   polityLabelHalo: "rgba(246,238,220,0.55)",
 
   // --- Graph page defaults ---

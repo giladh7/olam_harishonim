@@ -89,10 +89,10 @@ vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
   paragraph in the Iggeret, and a settings section holding the optional
   toggles (period groups, transition arcs, place labels).
 - One clean marker per place with active sages, with no number on it
-  (its radius grows in quiet steps with the count); clicking
-  it opens the single sage, or a short chronological picker when several
-  are active there. The city stays one tap away on the place name and on
-  the invisible ring around the marker (shown on hover or selection).
+  (its radius grows in quiet steps with the count). One click on a
+  city (marker, invisible ring around it, or place name) lists the
+  city sages of the selected year window; a double click opens the
+  full city details. Double-click zoom still works elsewhere.
   Place labels are thinned by collision at low zoom,
   busiest places first, and all appear when zoomed in.
 - A schematic territory layer in printed-atlas style: deep muted

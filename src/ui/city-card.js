@@ -2,8 +2,8 @@
 // Kept separate from main.js so rendering can be tested (and timed)
 // without a DOM or a map. Event wiring stays in main.js.
 
-import { escapeHtml } from "./html.js?v=24";
-import { STRINGS, illustrationAlt, citySagesLabel, formatYearRange } from "./strings.js?v=24";
+import { escapeHtml } from "./html.js?v=25";
+import { STRINGS, illustrationAlt, citySagesLabel, formatYearRange } from "./strings.js?v=25";
 
 // Sages of the city across the generations, grouped by period. Buttons
 // carry the person id; event wiring stays in main.js.

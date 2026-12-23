@@ -5,17 +5,18 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=24";
-import { loadDataset, loadCityImage } from "./data/load.js?v=24";
-import { illustrationStems } from "./data/parse.js?v=24";
-import { PERIOD_GROUPS } from "./data/groups.js?v=24";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=24";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=24";
-import { escapeHtml } from "./ui/html.js?v=24";
-import { activeListHtml } from "./ui/active-list.js?v=24";
-import { cityCardHtml } from "./ui/city-card.js?v=24";
-import { chooseMapHit } from "./ui/hit-test.js?v=24";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=24";
+import { CONFIG } from "./config.js?v=25";
+import { loadDataset, loadCityImage } from "./data/load.js?v=25";
+import { illustrationStems } from "./data/parse.js?v=25";
+import { PERIOD_GROUPS } from "./data/groups.js?v=25";
+import { tenuresInWindow, indexById, searchDataset, citySages, citySagesInWindow, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=25";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, citySagesInWindowLabel } from "./ui/strings.js?v=25";
+import { escapeHtml } from "./ui/html.js?v=25";
+import { activeListHtml } from "./ui/active-list.js?v=25";
+import { cityCardHtml } from "./ui/city-card.js?v=25";
+import { chooseMapHit } from "./ui/hit-test.js?v=25";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=25";
+import { nextCityClick } from "./ui/city-click.js?v=25";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -676,13 +677,19 @@ async function init() {
       },
     });
 
-    const openPlace = (place, lngLat) => {
+    // Double click on a city: the full city details card, with the
+    // illustration and the all-generations sages list at its bottom.
+    const openPlaceDetails = (place, lngLat) => {
+      if (state.popup) state.popup.remove();
       if (state.dataset.cities[place.id]) { openCityCard(place.id); return; }
-      new maplibregl.Popup({ offset: 10 })
-        .setLngLat(lngLat)
+      state.selectedPlaceId = place.id;
+      refreshRingHighlight();
+      state.popup = new maplibregl.Popup({ offset: 10 })
+        .setLngLat(lngLat || place.coordinates)
         .setHTML(`<div dir="rtl"><b>${escapeHtml(place.nameHe)}</b> (${escapeHtml(place.nameEn)})<br>
           ${escapeHtml(place.modernName)}<br><small>${escapeHtml(place.identificationNote)}</small></div>`)
         .addTo(map);
+      syncUrl();
     };
     const openPolity = (polity) => {
       if (state.popup) state.popup.remove();
@@ -694,19 +701,31 @@ async function init() {
           <small>${escapeHtml(dataset.polities.noteHe)}</small></div>`)
         .addTo(map);
     };
-    const openSagePicker = (cluster) => {
+    // Single click on a city: its sages in the selected year
+    // window only. Tapping a sage opens that sage; the hint points
+    // to the double click for full city details.
+    const openCitySages = (place) => {
       if (state.popup) state.popup.remove();
-      const place = placesById.get(cluster.placeId);
+      state.selectedPlaceId = place.id;
+      refreshRingHighlight();
+      const sages = citySagesInWindow(dataset.tenures, place.id,
+        state.windowStart, windowEnd(), state.groupIds);
+      const list = sages.length
+        ? `<div class="sage-picker">${sages.map((sage) =>
+            `<button type="button" data-sage="${escapeHtml(sage.personId)}">${escapeHtml(sage.nameHe)} <span class="years">${escapeHtml(formatYearRange(sage.startYear, sage.endYear))}</span></button>`).join("")}</div>`
+        : `<div>${escapeHtml(STRINGS.noCitySagesInWindow)}</div>`;
       state.popup = new maplibregl.Popup({ offset: 10 })
-        .setLngLat(cluster.coordinates)
+        .setLngLat(place.coordinates)
         .setHTML(`<div dir="rtl"><b>${escapeHtml(
-          activeSagesAtPlaceLabel(place?.nameHe || "", cluster.count))}</b>
-          <div class="sage-picker">${cluster.sages.map((sage) =>
-            `<button type="button" data-sage="${escapeHtml(sage.personId)}">${escapeHtml(sage.nameHe)} <span class="years">${escapeHtml(formatYearRange(sage.startYear, sage.endYear))}</span></button>`).join("")}</div></div>`)
+          citySagesInWindowLabel(place.nameHe, sages.length,
+            state.windowStart, windowEnd()))}</b>
+          ${list}
+          <small>${escapeHtml(STRINGS.doubleClickCityHint)}</small></div>`)
         .addTo(map);
       state.popup.getElement()?.querySelectorAll("[data-sage]")
         .forEach((button) => button.addEventListener("click",
           () => selectSage(button.dataset.sage)));
+      syncUrl();
     };
     // Nearest candidate of each kind, by screen distance. Computed
     // from domain objects, so invisible hit areas need no drawn layer.
@@ -745,26 +764,58 @@ async function init() {
         : polity;
       return { hit, cluster, place, label, polity: polityHit };
     };
-    // One click handler, one hierarchy: marker center selects the
-    // sages (single sage, or a short picker), the ring around it or
-    // the label selects the place, then the polity dot.
-    map.on("click", (e) => {
-      const { hit, cluster, place, label, polity } = hitAt(e.point);
+    // City clicks: one click (marker center, ring, or label) shows
+    // the city sages of the selected window after a short wait; a
+    // second click on the same city within the delay opens the
+    // full city details. The wait is what tells the two apart, on
+    // phone taps and desktop clicks alike; pinch and drag do not
+    // produce map clicks, so they never trigger either.
+    let pendingCityClick = null;
+    let pendingCityTimer = null;
+    const cancelPendingCityClick = () => {
+      clearTimeout(pendingCityTimer);
+      pendingCityTimer = null;
+      pendingCityClick = null;
+    };
+    const cityPlaceOf = ({ hit, cluster, place, label }) => {
       if (hit === "sages" && cluster) {
-        if (cluster.item.count === 1) {
-          selectSage(cluster.item.sages[0].personId);
-        } else {
-          state.selectedPlaceId = cluster.item.placeId;
-          refreshRingHighlight();
-          openSagePicker(cluster.item);
-        }
-      } else if (hit === "place") {
-        const placeObject = label
-          ? placesById.get(label.properties.placeId) : place?.item;
-        if (placeObject) openPlace(placeObject, e.lngLat);
-      } else if (hit === "polity" && polity) {
-        openPolity(polity.item);
+        return placesById.get(cluster.item.placeId) || null;
       }
+      if (hit === "place") {
+        return label ? placesById.get(label.properties.placeId)
+          : place?.item || null;
+      }
+      return null;
+    };
+    map.on("click", (e) => {
+      const result = hitAt(e.point);
+      const cityPlace = cityPlaceOf(result);
+      if (cityPlace) {
+        const decision = nextCityClick(pendingCityClick, cityPlace.id,
+          performance.now(), CONFIG.cityDoubleClickMs);
+        clearTimeout(pendingCityTimer);
+        pendingCityClick = decision.pending;
+        if (decision.action === "details") {
+          pendingCityTimer = null;
+          openPlaceDetails(cityPlace, e.lngLat);
+        } else {
+          pendingCityTimer = setTimeout(() => {
+            pendingCityClick = null;
+            pendingCityTimer = null;
+            openCitySages(cityPlace);
+          }, CONFIG.cityDoubleClickMs);
+        }
+      } else {
+        cancelPendingCityClick();
+        if (result.hit === "polity" && result.polity) {
+          openPolity(result.polity.item);
+        }
+      }
+    });
+    // Double-click zoom stays everywhere except on a city, where
+    // the double click means city details (handled above).
+    map.on("dblclick", (e) => {
+      if (cityPlaceOf(hitAt(e.point))) e.preventDefault();
     });
     map.on("mousemove", (e) => {
       const { hit, cluster, place } = hitAt(e.point);

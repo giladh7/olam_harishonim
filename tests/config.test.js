@@ -16,6 +16,7 @@ test("defaults match the agreed site behavior", () => {
   assert.deepEqual(CONFIG.defaults.periodGroups,
     PERIOD_GROUPS.map((group) => group.id));
   assert.ok(CONFIG.searchMaxResults > 0);
+  assert.ok(CONFIG.cityDoubleClickMs >= 250 && CONFIG.cityDoubleClickMs <= 500);
   assert.ok(CONFIG.selectedZoom > CONFIG.zoom);
 });
 

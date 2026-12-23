@@ -53,6 +53,16 @@ export function searchDataset(dataset, query, maxResults = 8) {
     .map(({ rank: _rank, ...result }) => result);
 }
 
+// Sages of one city active in the selected year window, in
+// chronological order: the single-click city list. The full
+// all-generations list stays inside the city details card.
+export function citySagesInWindow(tenures, placeId, windowStart, windowEnd, groupIds) {
+  return tenuresInWindow(tenures, windowStart, windowEnd, groupIds)
+    .filter((tenure) => tenure.placeId === placeId)
+    .sort((a, b) => (a.placementStartYear ?? a.startYear) - (b.placementStartYear ?? b.startYear)
+      || a.generationOrder - b.generationOrder);
+}
+
 // Every sage of one city, in chronological order, for the city card.
 export function citySages(tenures, placeId) {
   return tenures

@@ -71,6 +71,11 @@ export const CONFIG = {
   placeRingRadius: 10,
   sageHitRadius: 9,
   placeHitRadius: 15,
+  // One city click shows the city sages of the selected window;
+  // a second click on the same city within this delay opens the
+  // full city details instead of zooming. Elsewhere on the map,
+  // double-click zoom keeps working as usual.
+  cityDoubleClickMs: 350,
   // Place labels: at low zoom only places with active sages are
   // labeled (collision thinning by active count); from this zoom all
   // place labels and the small inactive place dots appear.

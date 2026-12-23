@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { parseDataset, parseTenures, parseCityImagesScript, parseCityImageScript, parseGraph, resolveCityImages } from "../src/data/parse.js";
-import { activeTenures, tenuresInWindow, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "../src/data/queries.js";
+import { activeTenures, tenuresInWindow, searchDataset, citySages, citySagesInWindow, resolveSage, resolvePlaceId, politiesForYear } from "../src/data/queries.js";
 import { PERIOD_GROUPS, groupIdForPeriod } from "../src/data/groups.js";
 import { loadDataset, DATA_URLS } from "../src/data/load.js";
 
@@ -218,6 +218,21 @@ test("citySages lists every sage of a city in chronological order", () => {
   for (let i = 1; i < sages.length; i++) {
     assert.ok(sages[i - 1].placementStartYear <= sages[i].placementStartYear);
   }
+});
+
+test("citySagesInWindow lists only the city sages of the window", () => {
+  const groups = ["tannaim", "amoraim", "savoraim-geonim"];
+  const sages = citySagesInWindow(
+    dataset.tenures, "place_pumbedita", 250, 350, groups);
+  assert.ok(sages.length > 0);
+  assert.ok(sages.length < citySages(dataset.tenures, "place_pumbedita").length);
+  assert.ok(sages.every((t) => t.placeId === "place_pumbedita"
+    && t.placementStartYear <= 350 && t.placementEndYear >= 250));
+  for (let i = 1; i < sages.length; i++) {
+    assert.ok(sages[i - 1].placementStartYear <= sages[i].placementStartYear);
+  }
+  assert.deepEqual(citySagesInWindow(
+    dataset.tenures, "place_pumbedita", -60, 0, groups), []);
 });
 
 test("graph data parses to normalized domain objects", () => {

@@ -13,6 +13,8 @@ export const STRINGS = {
   showPlaceLabels: "תוויות מקומות",
   showPolities: "שלטונות התקופה",
   polityCapital: "בירה",
+  doubleClickCityHint: "לחיצה כפולה על העיר לפרטי העיר",
+  noCitySagesInWindow: "אין חכמים פעילים בעיר בחלון השנים הנבחר",
   polityLegendNote: "גבולות סכמטיים ומקורבים",
   loading: "טוען…",
   closeCityCard: "סגור כרטיס עיר",
@@ -135,6 +137,9 @@ export function citySagesLabel(count) {
 
 export function activeSagesAtPlaceLabel(placeNameHe, count) {
   return `חכמים פעילים ב${placeNameHe} (${count})`;
+}
+export function citySagesInWindowLabel(placeNameHe, count, startYear, endYear) {
+  return `חכמי ${placeNameHe} · ${formatYearRange(startYear, endYear)} (${count})`;
 }
 
 // Graph page year label: a plain year number, with a BCE suffix for

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>מפת הדורות — אגרת רב שרירא גאון</title>
   <link href="vendor/maplibre-gl.css" rel="stylesheet" />
-  <link href="src/style.css?v=4" rel="stylesheet" />
+  <link href="src/style.css?v=5" rel="stylesheet" />
 </head>
 <body>
   <div id="map"></div>
@@ -24,31 +24,30 @@
     <input id="year" type="range" min="-60" max="938" step="1" value="150" aria-label="חלון שנים" />
     <div class="ticks"><span>60 לפנה״ס</span><span>500</span><span>1038</span></div>
 
-
-
     <button id="active-toggle" type="button" aria-expanded="false" aria-controls="active-list">
       <span id="active-toggle-label">פעילים בחלון הנבחר</span>
       <span class="chevron" aria-hidden="true">▾</span>
     </button>
     <ul id="active-list" hidden></ul>
 
-    <button id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings">
-      <span aria-hidden="true">⚙</span> הגדרות
-    </button>
+    <section id="city-card" hidden></section>
+
+  </aside>
+
+  <div id="side-controls">
     <section id="settings" hidden>
       <div id="settings-periods"></div>
       <label><input type="checkbox" id="toggle-transitions" /> קשתות מעבר</label>
       <label><input type="checkbox" id="toggle-places" checked /> תוויות מקומות</label>
     </section>
-
-    <section id="city-card" hidden></section>
-
-  </aside>
-
-  <div id="legend" aria-label="מקרא תקופות"></div>
+    <div id="legend" aria-label="מקרא תקופות"></div>
+    <button id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings">
+      <span aria-hidden="true">⚙</span> הגדרות
+    </button>
+  </div>
 
   <script src="vendor/maplibre-gl.js"></script>
-  <script type="module" src="src/main.js?v=4"></script>
+  <script type="module" src="src/main.js?v=5"></script>
   <script data-goatcounter="https://olam-harishonim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

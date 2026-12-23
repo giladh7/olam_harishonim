@@ -92,3 +92,18 @@ test("agent instructions exist and state the five rules", () => {
   assert.match(agents, /phone and desktop/i);
   assert.match(read("README.md"), /AGENTS\.md/);
 });
+
+test("asset version is consistent across index.html and module imports", () => {
+  // GitHub Pages caches aggressively; a new index.html with a cached old
+  // module (or vice versa) breaks the site. Every asset reference carries
+  // the same ?v= version, bumped together on each front-end change.
+  const versions = new Set();
+  const collect = (text) => {
+    for (const match of text.matchAll(/\?v=(\d+)/g)) versions.add(match[1]);
+  };
+  collect(read("index.html"));
+  for (const relPath of walk(join(root, "src")).filter((f) => f.endsWith(".js"))) {
+    collect(read(relPath));
+  }
+  assert.equal(versions.size, 1, `mixed asset versions: ${[...versions]}`);
+});

@@ -2,8 +2,8 @@
 // Kept separate from main.js so rendering can be tested (and timed)
 // without a DOM or a map. Event wiring stays in main.js.
 
-import { escapeHtml } from "./html.js";
-import { STRINGS, illustrationAlt } from "./strings.js";
+import { escapeHtml } from "./html.js?v=6";
+import { STRINGS, illustrationAlt } from "./strings.js?v=6";
 
 export function cityCardHtml(city) {
   const confidenceHe = STRINGS.confidence[city.confidence] || "";

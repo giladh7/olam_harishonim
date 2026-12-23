@@ -89,6 +89,10 @@ Consequences:
 - Do not edit vendored files in `vendor/`; they are third-party code with
   their own licenses.
 - Keep the GoatCounter analytics script in `index.html`.
+- Asset references carry a shared `?v=` version (index.html and every
+  module import). Bump it in all of them together on each front-end
+  change; GitHub Pages caching otherwise mixes new HTML with old modules
+  and breaks the site. A test enforces a single version.
 - All front-end configuration and defaults live in `src/config.js` only.
   Do not hard-code a default (visibility, colors, timeline, initial
   toggles) in `main.js`, `index.html`, or CSS; read it from `CONFIG`.

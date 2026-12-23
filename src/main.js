@@ -5,17 +5,17 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=18";
-import { loadDataset, loadCityImage } from "./data/load.js?v=18";
-import { illustrationStems } from "./data/parse.js?v=18";
-import { PERIOD_GROUPS } from "./data/groups.js?v=18";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=18";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=18";
-import { escapeHtml } from "./ui/html.js?v=18";
-import { activeListHtml } from "./ui/active-list.js?v=18";
-import { cityCardHtml } from "./ui/city-card.js?v=18";
-import { chooseMapHit } from "./ui/hit-test.js?v=18";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=18";
+import { CONFIG } from "./config.js?v=19";
+import { loadDataset, loadCityImage } from "./data/load.js?v=19";
+import { illustrationStems } from "./data/parse.js?v=19";
+import { PERIOD_GROUPS } from "./data/groups.js?v=19";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=19";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=19";
+import { escapeHtml } from "./ui/html.js?v=19";
+import { activeListHtml } from "./ui/active-list.js?v=19";
+import { cityCardHtml } from "./ui/city-card.js?v=19";
+import { chooseMapHit } from "./ui/hit-test.js?v=19";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=19";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,

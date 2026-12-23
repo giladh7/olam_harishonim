@@ -1,24 +1,25 @@
-// Presentation config: basemap, viewport, period colors, timeline range.
-// Period labels and data file locations are not presentation concerns; they
-// come from the data layer (src/data/). Colors are keyed by period id.
+// Presentation config: basemap, viewport, period-group colors, timeline.
+// Period-group membership and data file locations are not presentation
+// concerns; they come from the data layer (src/data/). Group labels are UI
+// strings (src/ui/strings.js). Colors are keyed by period-group id.
 
 export const CONFIG = {
   // Basemap: OpenFreeMap, free and no API key. Other styles: liberty / bright.
   style: "https://tiles.openfreemap.org/styles/positron",
   center: [40.5, 33.2], // between the Land of Israel and Babylonia
   zoom: 5.2,
-  periodColors: {
-    period_01: "#b7791f",
-    period_02: "#2e7d6b",
-    period_03: "#315f9e",
-    period_04: "#7a5aa6",
-    period_05: "#8a4b2a",
-    period_06: "#1f7a8c",
-    period_07: "#a03d63",
+  groupColors: {
+    tannaim: "#b7791f",
+    amoraim: "#315f9e",
+    "savoraim-geonim": "#a03d63",
   },
-  fallbackPeriodColor: "#666666",
+  fallbackGroupColor: "#666666",
   yearMin: -60,
   yearMax: 1038,
-  playStepYears: 4, // years per autoplay tick
+  // The timeline slider drags a window of this many years, not a single
+  // year. The slider value is the window start.
+  windowSizeYears: 100,
+  defaultWindowStart: 150,
+  playStepYears: 5, // window years per autoplay tick
   playIntervalMs: 120,
 };

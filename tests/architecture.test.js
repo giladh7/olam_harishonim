@@ -57,7 +57,8 @@ const RAW_SCHEMA_FIELDS = [
 
 test("rule 2: presentation layer never references raw schema fields", () => {
   const presentationFiles = [
-    "src/main.js", "src/config.js", "src/ui/strings.js", "index.html",
+    "src/main.js", "src/config.js", "src/ui/strings.js", "src/ui/html.js",
+    "src/ui/active-list.js", "src/ui/city-card.js", "index.html",
   ];
   for (const relPath of presentationFiles) {
     const source = read(relPath);
@@ -69,7 +70,8 @@ test("rule 2: presentation layer never references raw schema fields", () => {
 });
 
 test("rule 2: presentation layer does not fetch or parse raw data files", () => {
-  for (const relPath of ["src/main.js", "src/config.js", "src/ui/strings.js"]) {
+  for (const relPath of ["src/main.js", "src/config.js", "src/ui/strings.js",
+    "src/ui/html.js", "src/ui/active-list.js", "src/ui/city-card.js"]) {
     const source = read(relPath);
     assert.doesNotMatch(source, /\bfetch\s*\(/,
       `${relPath} must not fetch; loading belongs to src/data/load.js`);

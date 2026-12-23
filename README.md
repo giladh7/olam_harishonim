@@ -38,8 +38,10 @@ The canonical version lives in [AGENTS.md](AGENTS.md). In short:
    enforce rules 1 and 2; data tests parse the real data files. CI runs the
    suite on every push and pull request.
 4. **Clean front end, no unrequested features.** Keep the design clean and
-   minimal; add only what the user explicitly asked for. If a request is
-   unclear, ask for clarification instead of guessing.
+   minimal; add only what the user explicitly asked for. Design
+   improvements may be proposed on your own initiative, but implemented
+   only after the user approves them. If a request is unclear, ask for
+   clarification instead of guessing.
 5. **Phone and desktop.** Every front-end change must work and look good on
    both a phone-sized and a desktop viewport; check both before pushing.
 
@@ -51,25 +53,32 @@ AGENTS.md           permanent instructions for agents and contributors
 src/config.js       presentation config: basemap, center/zoom, period colors, year range
 src/main.js         presentation: map, layers, filters, timeline, popups, city card
 src/ui/strings.js   Hebrew user-facing strings (the only Hebrew in src/)
+src/ui/active-list.js, src/ui/city-card.js, src/ui/html.js
+                    pure HTML builders, testable without a DOM
 src/style.css       panel styling (RTL, mobile-friendly)
 src/data/parse.js   parsers: raw GeoJSON/CSV/JSON -> normalized domain objects
-src/data/queries.js pure queries over domain objects (e.g. active tenures)
+src/data/queries.js pure queries over domain objects (e.g. tenures in a window)
+src/data/groups.js  the three display period groups and their membership
 src/data/load.js    loads the raw files and returns the parsed dataset
 data/               places / tenures / transitions as GeoJSON, periods.csv,
                     cities.json, city-images.js (embedded illustrations)
-tests/              node:test suites (architecture, data parsing, queries)
+tests/              node:test suites (architecture, data, latency budgets)
 vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
 ```
 
 ## What already works
 
-- Three layers: places with labels, active sages (color by period, size by
-  `dateConfidence`), and transition arcs between centers.
-- A timeline slider from -60 to 1038 with autoplay; filtering uses MapLibre
-  `filter` expressions over properties derived from domain objects.
-- Period filters, layer toggles, a list of sages active in the selected year
-  (click to focus), and Hebrew info popups referencing the paragraph in the
-  Iggeret.
+- Three layers: places with labels, active sages (color by period group,
+  size by `dateConfidence`), and transition arcs between centers.
+- The seven raw periods collapse into three display groups: Tannaim,
+  Amoraim, and Savoraim and Geonim together. Exilarchs join the group of
+  their own years (see `src/data/groups.js`).
+- A timeline slider that drags a 100-year window across -60 to 1038, with
+  autoplay; filtering uses MapLibre `filter` expressions over properties
+  derived from domain objects.
+- Period-group filters, layer toggles, a list of sages active in the
+  selected window (click to focus), and Hebrew info popups referencing the
+  paragraph in the Iggeret.
 
 ## Natural extension points
 

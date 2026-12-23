@@ -8,6 +8,8 @@
 //
 // No DOM, no window, no MapLibre: pure functions, testable under Node.
 
+import { groupIdForPeriod } from "./groups.js";
+
 function requireFeatures(geojson, label) {
   if (!geojson || !Array.isArray(geojson.features)) {
     throw new Error(`${label}: expected a GeoJSON FeatureCollection`);
@@ -69,6 +71,8 @@ export function parseTenures(geojson, periods) {
       nameHe: p.name_he,
       nameEn: p.name_en,
       periodId: periodIdFor(periodsByLabel, p.period_he, p.tenure_id),
+      groupId: groupIdForPeriod(
+        periodIdFor(periodsByLabel, p.period_he, p.tenure_id), p.year_mid_ce),
       periodLabelHe: p.period_he,
       generationOrder: p.generation_order,
       roleHe: p.role_he,
@@ -103,6 +107,9 @@ export function parseTransitions(geojson, periods) {
       fromNameHe: p.from_name_he,
       toNameHe: p.to_name_he,
       periodId: periodIdFor(periodsByLabel, p.period_he, p.transition_id),
+      groupId: groupIdForPeriod(
+        periodIdFor(periodsByLabel, p.period_he, p.transition_id),
+        (p.from_year_start_ce + p.to_year_end_ce) / 2),
       periodLabelHe: p.period_he,
       fromPlaceId: p.from_place_id,
       toPlaceId: p.to_place_id,

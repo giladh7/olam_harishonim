@@ -8,7 +8,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { parseDataset, parseTenures } from "../src/data/parse.js";
-import { activeTenures } from "../src/data/queries.js";
+import { activeTenures, tenuresInWindow } from "../src/data/queries.js";
+import { PERIOD_GROUPS, groupIdForPeriod } from "../src/data/groups.js";
 import { loadDataset, DATA_URLS } from "../src/data/load.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -82,22 +83,54 @@ test("city illustrations resolve through the injected image map", () => {
   assert.equal(total, 17);
 });
 
-test("activeTenures matches a direct scan of the raw data", () => {
-  const allPeriodIds = dataset.periods.map((p) => p.id);
-  for (const year of [-60, 0, 200, 500, 900, 1038]) {
+test("three period groups cover every tenure exactly once", () => {
+  assert.deepEqual(PERIOD_GROUPS.map((g) => g.id),
+    ["tannaim", "amoraim", "savoraim-geonim"]);
+  const counts = {};
+  for (const tenure of dataset.tenures) {
+    counts[tenure.groupId] = (counts[tenure.groupId] || 0) + 1;
+  }
+  assert.deepEqual(counts, { tannaim: 73, amoraim: 66, "savoraim-geonim": 109 });
+});
+
+test("exilarchs join the group of their own years", () => {
+  assert.equal(groupIdForPeriod("period_05", 199.5), "tannaim");
+  assert.equal(groupIdForPeriod("period_05", 235), "amoraim");
+  assert.equal(groupIdForPeriod("period_05", 504), "savoraim-geonim");
+  const exilarchs = dataset.tenures.filter((t) => t.periodId === "period_05");
+  assert.equal(exilarchs.length, 13);
+  assert.deepEqual(
+    exilarchs.map((t) => t.groupId).sort(),
+    ["amoraim", "amoraim", "amoraim", "amoraim", "amoraim",
+     "savoraim-geonim", "savoraim-geonim", "savoraim-geonim", "savoraim-geonim",
+     "savoraim-geonim", "savoraim-geonim", "savoraim-geonim", "tannaim"]);
+});
+
+test("tenuresInWindow matches a direct scan of the raw data", () => {
+  const allGroupIds = PERIOD_GROUPS.map((g) => g.id);
+  for (const start of [-60, 150, 440, 740, 938]) {
+    const end = start + 100;
     const expectedIds = raw.tenures.features
-      .filter((f) => f.properties.year_start_ce <= year
-        && f.properties.year_end_ce >= year)
+      .filter((f) => f.properties.year_start_ce <= end
+        && f.properties.year_end_ce >= start)
       .sort((a, b) => a.properties.generation_order - b.properties.generation_order)
       .map((f) => f.properties.tenure_id);
-    const actualIds = activeTenures(dataset.tenures, year, allPeriodIds)
+    const actualIds = tenuresInWindow(dataset.tenures, start, end, allGroupIds)
       .map((t) => t.id);
-    assert.deepEqual(actualIds, expectedIds, `year ${year}`);
+    assert.deepEqual(actualIds, expectedIds, `window ${start}-${end}`);
   }
-  assert.equal(activeTenures(dataset.tenures, 200, allPeriodIds).length, 10);
-  assert.equal(activeTenures(dataset.tenures, 200, []).length, 0);
-  const onePeriod = activeTenures(dataset.tenures, 200, [dataset.periods[0].id]);
-  assert.ok(onePeriod.every((t) => t.periodId === dataset.periods[0].id));
+  assert.equal(tenuresInWindow(dataset.tenures, 150, 250, allGroupIds).length, 58);
+  assert.equal(tenuresInWindow(dataset.tenures, 150, 250, []).length, 0);
+  const oneGroup = tenuresInWindow(dataset.tenures, 150, 250, ["tannaim"]);
+  assert.ok(oneGroup.length > 0 && oneGroup.every((t) => t.groupId === "tannaim"));
+});
+
+test("activeTenures is a one-year window", () => {
+  const allGroupIds = PERIOD_GROUPS.map((g) => g.id);
+  assert.equal(activeTenures(dataset.tenures, 200, allGroupIds).length, 10);
+  assert.deepEqual(
+    activeTenures(dataset.tenures, 200, allGroupIds).map((t) => t.id),
+    tenuresInWindow(dataset.tenures, 200, 200, allGroupIds).map((t) => t.id));
 });
 
 test("unknown period label in raw data is a loud error, not a silent drop", () => {

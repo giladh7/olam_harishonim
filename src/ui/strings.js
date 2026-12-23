@@ -3,6 +3,11 @@
 // that references these strings by key.
 
 export const STRINGS = {
+  periodGroups: {
+    tannaim: "תנאים",
+    amoraim: "אמוראים",
+    "savoraim-geonim": "סבוראים וגאונים",
+  },
   closeCityCard: "סגור כרטיס עיר",
   jewishPresence: "אכלוס יהודי",
   torahCenter: "מרכז תורה",
@@ -17,6 +22,12 @@ export const STRINGS = {
 
 export function formatYear(year) {
   return year < 0 ? `${-year} לפנה״ס` : `שנת ${year}`;
+}
+
+export function formatYearRange(startYear, endYear) {
+  const start = startYear < 0 ? `${-startYear} לפנה״ס` : `${startYear}`;
+  const end = endYear < 0 ? `${-endYear} לפנה״ס` : `${endYear}`;
+  return `${start}–${end}`;
 }
 
 export function activeCountLabel(count) {

@@ -7,26 +7,27 @@
 
 import { CONFIG } from "./config.js";
 import { loadDataset } from "./data/load.js";
-import { activeTenures, indexById } from "./data/queries.js";
-import {
-  STRINGS, formatYear, activeCountLabel, illustrationAlt, iggeretSourceLabel,
-} from "./ui/strings.js";
+import { PERIOD_GROUPS } from "./data/groups.js";
+import { tenuresInWindow, indexById } from "./data/queries.js";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js";
+import { escapeHtml } from "./ui/html.js";
+import { activeListHtml } from "./ui/active-list.js";
+import { cityCardHtml } from "./ui/city-card.js";
 
 const state = {
-  year: 200,
-  periodIds: new Set(),
+  windowStart: CONFIG.defaultWindowStart,
+  groupIds: new Set(PERIOD_GROUPS.map((group) => group.id)),
   playing: false,
   timer: null,
   dataset: null,
 };
 
-function periodColor(periodId) {
-  return CONFIG.periodColors[periodId] || CONFIG.fallbackPeriodColor;
+function groupColor(groupId) {
+  return CONFIG.groupColors[groupId] || CONFIG.fallbackGroupColor;
 }
 
-function escapeHtml(text) {
-  return String(text ?? "").replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function windowEnd() {
+  return state.windowStart + CONFIG.windowSizeYears;
 }
 
 // MapLibre sources are derived from domain objects. Feature properties stay
@@ -51,7 +52,7 @@ function tenuresSource(tenures) {
       geometry: { type: "Point", coordinates: tenure.coordinates },
       properties: {
         tenureId: tenure.id,
-        periodId: tenure.periodId,
+        groupId: tenure.groupId,
         startYear: tenure.startYear,
         endYear: tenure.endYear,
         dateConfidence: tenure.dateConfidence,
@@ -68,7 +69,7 @@ function transitionsSource(transitions) {
       geometry: { type: "LineString", coordinates: transition.coordinates },
       properties: {
         transitionId: transition.id,
-        periodId: transition.periodId,
+        groupId: transition.groupId,
         fromStartYear: transition.fromStartYear,
         toEndYear: transition.toEndYear,
       },
@@ -98,45 +99,43 @@ async function init() {
 
   const datasetPromise = loadDataset({ cityImages: window.CITY_IMAGES || {} });
 
-  function periodColorExpression(periods) {
+  function groupColorExpression() {
     return [
-      "match", ["get", "periodId"],
-      ...periods.flatMap((period) => [period.id, periodColor(period.id)]),
-      CONFIG.fallbackPeriodColor,
+      "match", ["get", "groupId"],
+      ...PERIOD_GROUPS.flatMap((group) => [group.id, groupColor(group.id)]),
+      CONFIG.fallbackGroupColor,
     ];
   }
 
-  function yearFilter() {
+  // A tenure shows when it overlaps the selected year window.
+  function windowFilter() {
     return ["all",
-      ["<=", ["get", "startYear"], state.year],
-      [">=", ["get", "endYear"], state.year],
+      ["<=", ["get", "startYear"], windowEnd()],
+      [">=", ["get", "endYear"], state.windowStart],
     ];
   }
-  function periodFilter() {
-    return ["in", ["get", "periodId"], ["literal", [...state.periodIds]]];
+  function groupFilter() {
+    return ["in", ["get", "groupId"], ["literal", [...state.groupIds]]];
   }
   function applyFilters() {
     if (!map.getLayer("tenures")) return;
-    map.setFilter("tenures", ["all", yearFilter(), periodFilter()]);
-    // A transition shows while the year is inside its window
-    // (from the predecessor's start to the successor's end).
+    map.setFilter("tenures", ["all", windowFilter(), groupFilter()]);
+    // A transition shows when its span overlaps the selected window.
     map.setFilter("transitions", ["all",
-      ["<=", ["get", "fromStartYear"], state.year],
-      [">=", ["get", "toEndYear"], state.year],
-      periodFilter(),
+      ["<=", ["get", "fromStartYear"], windowEnd()],
+      [">=", ["get", "toEndYear"], state.windowStart],
+      groupFilter(),
     ]);
     renderActiveList();
   }
 
   function renderActiveList() {
-    const active = activeTenures(state.dataset.tenures, state.year, state.periodIds);
-    document.getElementById("year-label").textContent = formatYear(state.year);
+    const active = tenuresInWindow(
+      state.dataset.tenures, state.windowStart, windowEnd(), state.groupIds);
+    document.getElementById("year-label").textContent =
+      formatYearRange(state.windowStart, windowEnd());
     document.getElementById("active-label").textContent = activeCountLabel(active.length);
-    document.getElementById("active-list").innerHTML = active.map((tenure) =>
-      `<li data-lon="${tenure.coordinates[0]}" data-lat="${tenure.coordinates[1]}" data-place="${escapeHtml(tenure.placeId || "")}">
-        <span class="dot" style="background:${periodColor(tenure.periodId)}"></span>
-        <b>${escapeHtml(tenure.nameHe)}</b> · ${escapeHtml(tenure.roleHe)} · ${escapeHtml(tenure.placeLabelHe)}
-        <span class="years">${tenure.startYear}–${tenure.endYear}</span></li>`).join("");
+    document.getElementById("active-list").innerHTML = activeListHtml(active, groupColor);
     document.querySelectorAll("#active-list li").forEach((li) => {
       li.addEventListener("click", () => {
         map.flyTo({ center: [+li.dataset.lon, +li.dataset.lat], zoom: 7 });
@@ -149,23 +148,7 @@ async function init() {
     const city = state.dataset.cities[placeId];
     const el = document.getElementById("city-card");
     if (!city || !el) return;
-    const confidenceHe = STRINGS.confidence[city.confidence] || "";
-    el.innerHTML = `
-      <button id="city-close" type="button" aria-label="${escapeHtml(STRINGS.closeCityCard)}">✕</button>
-      <h2>${escapeHtml(city.nameHe)}</h2>
-      <div class="city-period">${escapeHtml(city.periodLabelHe)}</div>
-      ${city.illustrations.map((image) => `<figure><img src="${escapeHtml(image.src)}" alt="${escapeHtml(illustrationAlt(city.nameHe))}" loading="lazy" />
-        <figcaption>${escapeHtml(image.captionHe)}</figcaption></figure>`).join("")}
-      ${city.illustrations.length === 0 ? `<p class="city-noimg">${escapeHtml(STRINGS.noIllustration)}</p>` : ""}
-      <dl>
-        <dt>${escapeHtml(STRINGS.jewishPresence)}</dt><dd>${escapeHtml(city.jewishPresenceHe)}</dd>
-        <dt>${escapeHtml(STRINGS.torahCenter)}</dt><dd>${escapeHtml(city.torahCenterYearsHe)}</dd>
-      </dl>
-      <p>${escapeHtml(city.summaryHe)}</p>
-      <ul>${city.keyFactsHe.map((fact) => `<li>${escapeHtml(fact)}</li>`).join("")}</ul>
-      <p class="city-uncertainty">${escapeHtml(confidenceHe)}${city.uncertaintyNoteHe ? " · " + escapeHtml(city.uncertaintyNoteHe) : ""}</p>
-      ${city.sources.length ? `<p class="city-sources">${escapeHtml(STRINGS.sources)}: ${city.sources.map((url, i) =>
-        `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ")}</p>` : ""}`;
+    el.innerHTML = cityCardHtml(city);
     el.hidden = false;
     el.scrollIntoView({ behavior: "smooth", block: "nearest" });
     document.getElementById("city-close").addEventListener("click", () => { el.hidden = true; });
@@ -174,10 +157,9 @@ async function init() {
   map.on("load", async () => {
     const dataset = await datasetPromise;
     state.dataset = dataset;
-    state.periodIds = new Set(dataset.periods.map((period) => period.id));
     const tenuresById = indexById(dataset.tenures);
     const placesById = indexById(dataset.places);
-    const colorExpression = periodColorExpression(dataset.periods);
+    const colorExpression = groupColorExpression();
 
     map.addSource("places", { type: "geojson", data: placesSource(dataset.places) });
     map.addSource("tenures", { type: "geojson", data: tenuresSource(dataset.tenures) });
@@ -251,26 +233,28 @@ async function init() {
       map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
     }
 
-    renderPeriodFilters(dataset.periods);
+    renderGroupFilters();
     applyFilters();
   });
 
-  // Controls. Period checkboxes are rendered once the dataset arrives,
-  // because period labels are data.
+  // Controls. The slider drags a year window; its value is the window start.
   const yearInput = document.getElementById("year");
+  yearInput.min = CONFIG.yearMin;
+  yearInput.max = CONFIG.yearMax - CONFIG.windowSizeYears;
+  yearInput.value = state.windowStart;
   yearInput.addEventListener("input", () => {
-    state.year = +yearInput.value;
+    state.windowStart = +yearInput.value;
     applyFilters();
   });
 
-  function renderPeriodFilters(periods) {
+  function renderGroupFilters() {
     const periodsEl = document.getElementById("periods");
-    periodsEl.innerHTML = periods.map((period) =>
-      `<label><input type="checkbox" value="${escapeHtml(period.id)}" checked />
-        <span class="dot" style="background:${periodColor(period.id)}"></span>${escapeHtml(period.nameHe)}</label>`).join("");
+    periodsEl.innerHTML = PERIOD_GROUPS.map((group) =>
+      `<label><input type="checkbox" value="${escapeHtml(group.id)}" checked />
+        <span class="dot" style="background:${groupColor(group.id)}"></span>${escapeHtml(STRINGS.periodGroups[group.id])}</label>`).join("");
     periodsEl.addEventListener("change", (e) => {
-      e.target.checked ? state.periodIds.add(e.target.value)
-                       : state.periodIds.delete(e.target.value);
+      e.target.checked ? state.groupIds.add(e.target.value)
+                       : state.groupIds.delete(e.target.value);
       applyFilters();
     });
   }
@@ -288,15 +272,16 @@ async function init() {
   playBtn.addEventListener("click", () => {
     state.playing = !state.playing;
     playBtn.textContent = state.playing ? "⏸" : "▶";
+    const maxWindowStart = CONFIG.yearMax - CONFIG.windowSizeYears;
     if (state.playing) {
-      if (state.year >= CONFIG.yearMax) state.year = CONFIG.yearMin;
+      if (state.windowStart >= maxWindowStart) state.windowStart = CONFIG.yearMin;
       state.timer = setInterval(() => {
-        state.year += CONFIG.playStepYears;
-        if (state.year >= CONFIG.yearMax) {
-          state.year = CONFIG.yearMax;
+        state.windowStart += CONFIG.playStepYears;
+        if (state.windowStart >= maxWindowStart) {
+          state.windowStart = maxWindowStart;
           playBtn.click();
         }
-        yearInput.value = state.year;
+        yearInput.value = state.windowStart;
         applyFilters();
       }, CONFIG.playIntervalMs);
     } else {

@@ -64,8 +64,11 @@ Consequences:
 
 - Keep the design clean and minimal. Do not add features, controls, panels,
   decorations, or behavior that the user did not explicitly ask for.
-- Implement exactly what was requested — no scope creep, no "while I was
-  at it" improvements to the front end.
+- Taking initiative means proposing: when you see a design improvement,
+  propose it to the user and implement only what they approve. A proposal
+  is not permission.
+- Implement exactly what was requested or approved — no scope creep, no
+  "while I was at it" improvements to the front end.
 - If a request is unclear or you are unsure what the user wants, stop and
   ask for clarification before building. Do not guess at product or design
   decisions.

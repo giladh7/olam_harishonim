@@ -87,7 +87,8 @@ vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
   default; click a sage to focus), Hebrew info popups referencing the
   paragraph in the Iggeret, and a settings section holding the optional
   toggles (period groups, transition arcs, place labels).
-- One marker per place with active sages, carrying their count; clicking
+- One clean marker per place with active sages, with no number on it
+  (its radius grows in quiet steps with the count); clicking
   it opens the single sage, or a short chronological picker when several
   are active there. The city stays one tap away on the place name and on
   the invisible ring around the marker (shown on hover or selection).

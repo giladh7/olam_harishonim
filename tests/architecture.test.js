@@ -55,7 +55,7 @@ const RAW_SCHEMA_FIELDS = [
   "from_year_start_ce", "to_year_end_ce", "period_label",
   "period_id", "period_order", "year_start", "year_end", "year_mid",
   "generation_band", "yeshiva_he", "yeshiva_confidence",
-  "capital_he", "years_he", "note_he", "source_he", "start_year", "end_year",
+  "capital_he", "years_he", "note_he", "source_he", "start_year", "end_year", "label_he",
   "source_paragraph_he", "source_ref",
 ];
 
@@ -113,4 +113,8 @@ test("asset version is consistent across index.html and module imports", () => {
     collect(read(relPath));
   }
   assert.equal(versions.size, 1, `mixed asset versions: ${[...versions]}`);
+});
+
+test("place markers carry no count number", () => {
+  assert.doesNotMatch(read("src/main.js"), /place-cluster-counts/);
 });

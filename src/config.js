@@ -52,8 +52,8 @@ export const CONFIG = {
   selectedZoom: 7,
   // One marker per place with active sages, never one circle per sage:
   // dozens of sages share a single place point and would stack into an
-  // unreadable blob. The marker carries the active count; its radius
-  // grows in three quiet steps. Clicks within sageHitRadius pixels of
+  // unreadable blob. The marker is clean, with no number on it; its
+  // radius grows in three quiet steps with the active count. Clicks within sageHitRadius pixels of
   // the center select the sages, clicks out to placeHitRadius select
   // the place. The place ring is an invisible hit area only; it shows
   // on hover and selection, never as a permanent circle.

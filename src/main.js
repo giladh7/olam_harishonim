@@ -5,17 +5,17 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=16";
-import { loadDataset, loadCityImage } from "./data/load.js?v=16";
-import { illustrationStems } from "./data/parse.js?v=16";
-import { PERIOD_GROUPS } from "./data/groups.js?v=16";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=16";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=16";
-import { escapeHtml } from "./ui/html.js?v=16";
-import { activeListHtml } from "./ui/active-list.js?v=16";
-import { cityCardHtml } from "./ui/city-card.js?v=16";
-import { chooseMapHit } from "./ui/hit-test.js?v=16";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=16";
+import { CONFIG } from "./config.js?v=17";
+import { loadDataset, loadCityImage } from "./data/load.js?v=17";
+import { illustrationStems } from "./data/parse.js?v=17";
+import { PERIOD_GROUPS } from "./data/groups.js?v=17";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=17";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=17";
+import { escapeHtml } from "./ui/html.js?v=17";
+import { activeListHtml } from "./ui/active-list.js?v=17";
+import { cityCardHtml } from "./ui/city-card.js?v=17";
+import { chooseMapHit } from "./ui/hit-test.js?v=17";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=17";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -483,7 +483,7 @@ async function init() {
     });
     // Marker hierarchy, quietest first: polity dot, inactive place
     // dot (close zoom only), place label, one active-sages marker per
-    // place with its count, and a place ring that shows only on hover
+    // place, and a place ring that shows only on hover
     // or selection. Nothing permanent competes with the sages.
     const placeVisibility = CONFIG.defaults.showPlaceLabels ? "visible" : "none";
     map.addLayer({
@@ -562,8 +562,9 @@ async function init() {
         "text-halo-color": "rgba(247,239,220,0.9)", "text-halo-width": 1.2,
       },
     });
-    // One marker per place with active sages; radius by count step,
-    // color by the dominant period group at the place.
+    // One clean marker per place with active sages, no number on it;
+    // radius grows in quiet steps with the count, color by the
+    // dominant period group at the place.
     map.addLayer({
       id: "place-clusters", type: "circle", source: "place-clusters",
       paint: {
@@ -574,18 +575,6 @@ async function init() {
         "circle-opacity": 0.94,
         "circle-stroke-color": "#f7efdc", "circle-stroke-width": 1.2,
       },
-    });
-    map.addLayer({
-      id: "place-cluster-counts", type: "symbol", source: "place-clusters",
-      filter: [">", ["get", "count"], 1],
-      layout: {
-        "text-field": ["to-string", ["get", "count"]],
-        "text-font": ["Noto Sans Regular"],
-        "text-size": 10,
-        "text-allow-overlap": true,
-        "text-ignore-placement": true,
-      },
-      paint: { "text-color": "#ffffff" },
     });
     // Hover/selection ring only; the clickable ring area around a
     // marker is computed from distances, not drawn.

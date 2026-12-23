@@ -37,6 +37,16 @@ test("polity dot is selected only when no sage or place was hit", () => {
     { ...none, clusterDistance: 5, polityDistance: 5 }, radii), "sages");
 });
 
+test("polity name label opens the polity, below sages and place", () => {
+  assert.equal(chooseMapHit(
+    { ...none, clusterDistance: 40, placeDistance: 40,
+      polityLabelHit: true }, radii), "polity");
+  assert.equal(chooseMapHit(
+    { ...none, clusterDistance: 5, polityLabelHit: true }, radii), "sages");
+  assert.equal(chooseMapHit(
+    { ...none, placeDistance: 12, polityLabelHit: true }, radii), "place");
+});
+
 test("click far from every marker selects nothing", () => {
   assert.equal(chooseMapHit(
     { ...none, clusterDistance: 40, placeDistance: 40, polityDistance: 40 },

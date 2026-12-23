@@ -10,7 +10,7 @@ body { display: flex; flex-direction: column; background: #eef1f5; color: #222; 
 .title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 #topbar h1 { font-size: 20px; margin: 0; white-space: nowrap; }
 .sub { color: #555; font-size: 13px; }
-.sub a { color: #315f9e; }
+.sub a { color: #2f5d7a; }
 .spacer { flex: 1; }
 .search-wrap { position: relative; }
 #search {
@@ -46,7 +46,7 @@ body { display: flex; flex-direction: column; background: #eef1f5; color: #222; 
   border: 1.5px solid #d8dee6; border-radius: 999px; background: #fff; color: #334;
 }
 .chip .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; }
-.chip.active { background: #315f9e; border-color: #315f9e; color: #fff; font-weight: 600; }
+.chip.active { background: #2f5d7a; border-color: #2f5d7a; color: #fff; font-weight: 600; }
 
 /* --- Advanced options (hidden by default) --- */
 #advanced {
@@ -87,7 +87,7 @@ body { display: flex; flex-direction: column; background: #eef1f5; color: #222; 
   box-shadow: 0 2px 14px rgba(0,0,0,.18);
 }
 #zoom-controls button:hover { background: #f2f6fb; }
-#zoom-controls button:focus-visible { outline: 2px solid #315f9e; outline-offset: 2px; }
+#zoom-controls button:focus-visible { outline: 2px solid #2f5d7a; outline-offset: 2px; }
 #zoom-controls #zoom-fit { font-size: 13px; font-weight: 600; }
 #card {
   position: absolute; bottom: 16px; inset-inline-start: 16px; width: 320px; max-width: calc(100% - 32px);
@@ -98,7 +98,7 @@ body { display: flex; flex-direction: column; background: #eef1f5; color: #222; 
 #card .meta { font-size: 14px; line-height: 1.65; color: #444; }
 #card .rel { font-size: 14px; line-height: 1.8; margin-top: 8px; }
 #card .notes { font-size: 13px; line-height: 1.6; color: #444; margin-top: 8px; max-height: 180px; overflow-y: auto; }
-#card button.link { background: none; border: none; color: #315f9e; cursor: pointer; font-size: 14px; padding: 0; }
+#card button.link { background: none; border: none; color: #2f5d7a; cursor: pointer; font-size: 14px; padding: 0; }
 #card .close { float: inline-end; background: none; border: none; font-size: 20px; cursor: pointer; color: #666; padding: 4px; }
 
 /* --- Nodes and edges: DAG layout --- */
@@ -149,7 +149,7 @@ body { display: flex; flex-direction: column; background: #eef1f5; color: #222; 
 /* Focus visibility, matching the map accent. */
 #search:focus-visible, #advanced-toggle:focus-visible, .chip:focus-visible,
 .search-result:focus-visible, #card button:focus-visible {
-  outline: 2px solid #315f9e; outline-offset: 2px;
+  outline: 2px solid #2f5d7a; outline-offset: 2px;
 }
 
 @media (max-width: 640px) {

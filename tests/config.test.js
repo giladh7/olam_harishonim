@@ -10,12 +10,21 @@ test("defaults match the agreed site behavior", () => {
   assert.equal(CONFIG.defaults.showPlaceLabels, true);
   assert.equal(CONFIG.defaults.showTransitionArcs, false);
   assert.equal(CONFIG.defaults.showPolities, true);
-  assert.ok(CONFIG.polityFillOpacity > 0 && CONFIG.polityFillOpacity < 0.3);
+  assert.ok(CONFIG.polityFillOpacity > 0.2 && CONFIG.polityFillOpacity < 0.5);
   assert.equal(CONFIG.defaults.activeListOpen, false);
   assert.deepEqual(CONFIG.defaults.periodGroups,
     PERIOD_GROUPS.map((group) => group.id));
   assert.ok(CONFIG.searchMaxResults > 0);
   assert.ok(CONFIG.selectedZoom > CONFIG.zoom);
+});
+
+test("historical-atlas basemap colors are configured", () => {
+  for (const key of ["land", "water", "waterway", "green"]) {
+    assert.match(CONFIG.basemapColors[key], /^#[0-9a-f]{6}$/i);
+  }
+  assert.ok(Array.isArray(CONFIG.basemapColors.reliefOpacity));
+  assert.ok(Array.isArray(CONFIG.polityLabelSize));
+  assert.ok(Array.isArray(CONFIG.polityLabelOpacity));
 });
 
 test("marker hierarchy stays quiet: polity dot smallest, ring invisible", () => {

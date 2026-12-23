@@ -295,6 +295,9 @@ test("schematic polities cover the whole timeline without gaps", () => {
         `${polity.id}: polygon ring must close`);
       assert.ok(polity.nameHe && polity.capitalHe && polity.yearsHe
         && polity.summaryHe);
+      // Short atlas label for the large in-territory name.
+      assert.ok(polity.labelHe && polity.labelHe.length <= 12,
+        `${polity.id}: short label`);
     }
   }
 });

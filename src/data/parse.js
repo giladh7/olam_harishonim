@@ -8,7 +8,7 @@
 //
 // No DOM, no window, no MapLibre: pure functions, testable under Node.
 
-import { groupIdForPeriod } from "./groups.js?v=15";
+import { groupIdForPeriod } from "./groups.js?v=16";
 
 function requireFeatures(geojson, label) {
   if (!geojson || !Array.isArray(geojson.features)) {
@@ -177,6 +177,7 @@ export function parsePolities(raw) {
       polities: (era.polities || []).map((polity) => ({
         id: polity.id,
         nameHe: polity.name_he,
+        labelHe: polity.label_he || polity.name_he,
         capitalHe: polity.capital_he,
         yearsHe: polity.years_he,
         summaryHe: polity.summary_he,

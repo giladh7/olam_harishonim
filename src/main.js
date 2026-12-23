@@ -5,17 +5,17 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=15";
-import { loadDataset, loadCityImage } from "./data/load.js?v=15";
-import { illustrationStems } from "./data/parse.js?v=15";
-import { PERIOD_GROUPS } from "./data/groups.js?v=15";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=15";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=15";
-import { escapeHtml } from "./ui/html.js?v=15";
-import { activeListHtml } from "./ui/active-list.js?v=15";
-import { cityCardHtml } from "./ui/city-card.js?v=15";
-import { chooseMapHit } from "./ui/hit-test.js?v=15";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=15";
+import { CONFIG } from "./config.js?v=16";
+import { loadDataset, loadCityImage } from "./data/load.js?v=16";
+import { illustrationStems } from "./data/parse.js?v=16";
+import { PERIOD_GROUPS } from "./data/groups.js?v=16";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=16";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=16";
+import { escapeHtml } from "./ui/html.js?v=16";
+import { activeListHtml } from "./ui/active-list.js?v=16";
+import { cityCardHtml } from "./ui/city-card.js?v=16";
+import { chooseMapHit } from "./ui/hit-test.js?v=16";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=16";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -109,7 +109,15 @@ function polityMarkersSource(era) {
     features: (era?.polities || []).map((polity) => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: polity.marker },
-      properties: { polityId: polity.id, color: polity.color },
+      properties: {
+        polityId: polity.id, color: polity.color,
+        labelHe: polity.labelHe,
+        // Larger territories keep their name when labels collide.
+        sortKey: -Math.abs(polity.polygon.reduce((sum, point, i, ring) => {
+          const next = ring[(i + 1) % ring.length];
+          return sum + point[0] * next[1] - next[0] * point[1];
+        }, 0)),
+      },
     })),
   };
 }
@@ -378,7 +386,56 @@ async function init() {
     else syncUrl();
   }).catch((error) => console.warn("dataset failed to load", error));
 
+  // Warm historical-atlas styling over the quiet Positron basemap:
+  // sand land, soft blue sea, shaded relief from the style's own
+  // Natural Earth raster source (already declared, unused by
+  // Positron), faded modern borders and basemap labels. Every step
+  // is guarded, so a changed upstream style degrades to the plain
+  // basemap instead of breaking the map.
+  function styleBasemap() {
+    const colors = CONFIG.basemapColors;
+    const paint = (layer, property, value) => {
+      try {
+        if (map.getLayer(layer)) map.setPaintProperty(layer, property, value);
+      } catch (e) { /* upstream style changed; keep its default */ }
+    };
+    paint("background", "background-color", colors.land);
+    paint("water", "fill-color", colors.water);
+    paint("waterway", "line-color", colors.waterway);
+    for (const layer of ["park", "landcover_wood", "landuse_residential"]) {
+      paint(layer, "fill-color", colors.green);
+    }
+    for (const layer of ["boundary_2", "boundary_3", "boundary_disputed"]) {
+      paint(layer, "line-opacity", colors.boundaryOpacity);
+    }
+    // Shaded relief under the water and landcover fills, like the
+    // printed atlas: terrain first, territories and cities above.
+    try {
+      if (map.getSource("ne2_shaded") && !map.getLayer("relief")) {
+        map.addLayer({
+          id: "relief", type: "raster", source: "ne2_shaded",
+          maxzoom: 9,
+          paint: {
+            "raster-opacity": colors.reliefOpacity,
+            "raster-saturation": -0.18,
+            "raster-contrast": -0.06,
+            "raster-fade-duration": 300,
+          },
+        }, map.getLayer("park") ? "park" : undefined);
+      }
+    } catch (e) { console.warn("relief layer unavailable", e); }
+    // Basemap labels stay in the background; our own labels are
+    // added after this and keep full strength.
+    for (const layer of map.getStyle().layers) {
+      if (layer.type === "symbol") {
+        paint(layer.id, "text-opacity", colors.labelOpacity);
+        paint(layer.id, "text-halo-color", colors.labelHalo);
+      }
+    }
+  }
+
   map.on("load", async () => {
+    styleBasemap();
     const dataset = await datasetPromise;
     state.dataset = dataset;
     const placesById = indexById(dataset.places);
@@ -409,9 +466,9 @@ async function init() {
       id: "polity-outlines", type: "line", source: "polities",
       layout: { visibility: polityVisibility },
       paint: {
-        "line-color": ["get", "color"], "line-width": 1.2,
+        "line-color": ["get", "color"], "line-width": 1.4,
         "line-opacity": CONFIG.polityOutlineOpacity,
-        "line-dasharray": [3, 2],
+        "line-dasharray": [4, 2],
       },
     });
 
@@ -434,8 +491,32 @@ async function init() {
       layout: { visibility: polityVisibility },
       paint: {
         "circle-radius": CONFIG.polityMarkerRadius,
-        "circle-color": ["get", "color"], "circle-opacity": 0.8,
-        "circle-stroke-color": "#ffffff", "circle-stroke-width": 1,
+        "circle-color": "#ffffff", "circle-opacity": 0.9,
+        "circle-stroke-color": ["get", "color"], "circle-stroke-width": 1.2,
+      },
+    });
+    // The polity name, large and quiet inside its territory, as in a
+    // printed historical atlas. It fades at close zoom so city and
+    // sage detail stays in front; tapping it opens the polity card.
+    map.addLayer({
+      id: "polity-labels", type: "symbol", source: "polity-markers",
+      layout: {
+        visibility: polityVisibility,
+        "text-field": ["get", "labelHe"],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": CONFIG.polityLabelSize,
+        "text-letter-spacing": 0.04,
+        "text-anchor": "center",
+        "text-offset": [0, -1.1],
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "symbol-sort-key": ["get", "sortKey"],
+      },
+      paint: {
+        "text-color": CONFIG.polityLabelColor,
+        "text-opacity": CONFIG.polityLabelOpacity,
+        "text-halo-color": CONFIG.polityLabelHalo,
+        "text-halo-width": 1.4,
       },
     });
     map.addLayer({
@@ -444,8 +525,8 @@ async function init() {
       layout: { visibility: placeVisibility },
       paint: {
         "circle-radius": 2, "circle-color": "#ffffff",
-        "circle-opacity": 0.7,
-        "circle-stroke-color": "#666666", "circle-stroke-width": 0.8,
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#6b543a", "circle-stroke-width": 0.8,
         "circle-stroke-opacity": 0.7,
       },
     });
@@ -467,13 +548,19 @@ async function init() {
       maxzoom: CONFIG.placeLabelAllZoom,
       filter: [">", ["get", "activeCount"], 0],
       layout: { ...labelLayout, "text-size": 12, "text-offset": [0, 0.8] },
-      paint: { "text-halo-color": "#ffffff", "text-halo-width": 1.2 },
+      paint: {
+        "text-color": "#3a3126",
+        "text-halo-color": "rgba(247,239,220,0.9)", "text-halo-width": 1.2,
+      },
     });
     map.addLayer({
       id: "place-labels", type: "symbol", source: "places",
       minzoom: CONFIG.placeLabelAllZoom,
       layout: { ...labelLayout, "text-size": 13, "text-offset": [0, 0.7] },
-      paint: { "text-halo-color": "#ffffff", "text-halo-width": 1.2 },
+      paint: {
+        "text-color": "#3a3126",
+        "text-halo-color": "rgba(247,239,220,0.9)", "text-halo-width": 1.2,
+      },
     });
     // One marker per place with active sages; radius by count step,
     // color by the dominant period group at the place.
@@ -484,8 +571,8 @@ async function init() {
           CONFIG.clusterRadiusSingle, 2, CONFIG.clusterRadiusFew,
           6, CONFIG.clusterRadiusMany],
         "circle-color": colorExpression,
-        "circle-opacity": 0.92,
-        "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.2,
+        "circle-opacity": 0.94,
+        "circle-stroke-color": "#f7efdc", "circle-stroke-width": 1.2,
       },
     });
     map.addLayer({
@@ -566,13 +653,21 @@ async function init() {
             .map((candidate) => ({ ...candidate, coordinates: candidate.marker })),
           point)
         : null;
+      const polityLabel = state.showPolities && map.getLayer("polity-labels")
+        ? map.queryRenderedFeatures(point, { layers: ["polity-labels"] })[0] || null
+        : null;
       const hit = chooseMapHit({
         clusterDistance: cluster?.distance ?? null,
         placeDistance: place?.distance ?? null,
         labelHit: Boolean(label),
         polityDistance: polity?.distance ?? null,
+        polityLabelHit: Boolean(polityLabel),
       }, CONFIG);
-      return { hit, cluster, place, label, polity };
+      const polityHit = polityLabel
+        ? { item: (currentPolityEra()?.polities || [])
+            .find((candidate) => candidate.id === polityLabel.properties.polityId) }
+        : polity;
+      return { hit, cluster, place, label, polity: polityHit };
     };
     // One click handler, one hierarchy: marker center selects the
     // sages (single sage, or a short picker), the ring around it or
@@ -624,8 +719,8 @@ async function init() {
     const widthPct = (CONFIG.windowSizeYears / span) * 100;
     // The page is RTL, so the track runs right (earliest) to left (latest).
     yearInput.style.background =
-      `linear-gradient(to left, #d8dee6 ${startPct}%, #315f9e ${startPct}%, ` +
-      `#315f9e ${startPct + widthPct}%, #d8dee6 ${startPct + widthPct}%)`;
+      `linear-gradient(to left, #e3d7bd ${startPct}%, #2f5d7a ${startPct}%, ` +
+      `#2f5d7a ${startPct + widthPct}%, #e3d7bd ${startPct + widthPct}%)`;
   }
   paintWindowBand();
   let yearSyncTimer = null;
@@ -690,7 +785,7 @@ async function init() {
   politiesToggle.addEventListener("change", (e) => {
     state.showPolities = e.target.checked;
     const v = state.showPolities ? "visible" : "none";
-    for (const layer of ["polities", "polity-outlines", "polity-markers"]) {
+    for (const layer of ["polities", "polity-outlines", "polity-markers", "polity-labels"]) {
       if (map.getLayer(layer)) map.setLayoutProperty(layer, "visibility", v);
     }
     renderLegend();

@@ -5,7 +5,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 #panel {
   position: fixed; top: 12px; inset-inline-start: 12px; width: 300px;
   max-height: calc(100vh - 24px); overflow-y: auto;
-  background: rgba(255,255,255,.98); border-radius: 12px;
+  background: rgba(252,248,238,.97); border-radius: 12px;
   box-shadow: 0 4px 24px rgba(0,0,0,.25); padding: 16px; z-index: 2;
 }
 #panel h1 { margin: 0; font-size: 20px; }
@@ -14,7 +14,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 .year-row { display: flex; align-items: center; gap: 12px; }
 #play {
   width: 40px; height: 40px; border-radius: 50%; border: 0;
-  background: #315f9e; color: #fff; font-size: 16px; cursor: pointer;
+  background: #2f5d7a; color: #fff; font-size: 16px; cursor: pointer;
 }
 #year-label { font-size: 18px; font-weight: 700; }
 #active-label { font-size: 13px; color: #555; }
@@ -27,7 +27,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 }
 #active-list { list-style: none; margin: 0; padding: 0; font-size: 13px; }
 #active-list li { padding: 5px 4px; border-bottom: 1px solid #eee; cursor: pointer; }
-#active-list li:hover { background: #f2f6fb; }
+#active-list li:hover { background: #f3ecdb; }
 #active-list .years { color: #888; font-size: 11px; }
 
 @media (max-width: 640px) {
@@ -38,7 +38,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 /* City card */
 #city-card {
   position: relative; margin-top: 16px; padding-top: 4px;
-  border-top: 2px solid #315f9e; font-size: 13px; line-height: 1.5;
+  border-top: 2px solid #2f5d7a; font-size: 13px; line-height: 1.5;
 }
 #city-card h2 { margin: 4px 0 0; font-size: 18px; color: #222; }
 #city-close {
@@ -50,12 +50,12 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 #city-card img { width: 100%; border-radius: 8px; display: block; }
 #city-card figcaption { font-size: 11px; color: #777; margin-top: 4px; }
 #city-card dl { margin: 8px 0; }
-#city-card dt { font-weight: 700; color: #315f9e; margin-top: 6px; }
+#city-card dt { font-weight: 700; color: #2f5d7a; margin-top: 6px; }
 #city-card dd { margin: 0; }
 #city-card ul { margin: 6px 0; padding-inline-start: 18px; }
 .city-uncertainty, .city-noimg { font-size: 11px; color: #888; }
 .city-sources { font-size: 11px; }
-.city-sources a { color: #315f9e; }
+.city-sources a { color: #2f5d7a; }
 
 /* Bottom-left stack: settings card, legend, settings button.
    Keeps the panel small, especially on phones. */
@@ -67,7 +67,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 #side-controls > * { direction: rtl; }
 #settings, #legend { max-width: 230px; }
 #legend, #settings, #settings-toggle {
-  background: rgba(255,255,255,.92); border-radius: 12px;
+  background: rgba(252,248,238,.94); border-radius: 12px;
   box-shadow: 0 2px 14px rgba(0,0,0,.18);
   padding: 10px 12px; font-size: 13px; color: #444;
 }
@@ -75,7 +75,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 .legend-item { display: inline-flex; align-items: center; }
 .legend-item .dot { margin-inline-end: 4px; }
 .legend-heading {
-  margin-top: 4px; padding-top: 8px; border-top: 1px solid #e3e8ef;
+  margin-top: 4px; padding-top: 8px; border-top: 1px solid #e7dcc4;
   font-weight: 700; color: #334;
 }
 .legend-note { font-size: 11px; color: #888; }
@@ -84,7 +84,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 #active-toggle {
   display: flex; justify-content: space-between; align-items: center;
   width: 100%; margin-top: 14px; padding: 8px 2px;
-  background: none; border: 0; border-top: 1px solid #e3e8ef;
+  background: none; border: 0; border-top: 1px solid #e7dcc4;
   font-size: 14px; font-weight: 700; color: #222; cursor: pointer;
   text-align: start;
 }
@@ -100,17 +100,17 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
    gradient itself is painted from JS (paintWindowBand in main.js). */
 #year {
   -webkit-appearance: none; appearance: none;
-  height: 6px; border-radius: 3px; background: #d8dee6; cursor: pointer;
+  height: 6px; border-radius: 3px; background: #e3d7bd; cursor: pointer;
 }
 #year::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
   width: 18px; height: 18px; border-radius: 50%;
-  background: #fff; border: 2px solid #315f9e;
+  background: #fff; border: 2px solid #2f5d7a;
   box-shadow: 0 1px 4px rgba(0,0,0,.3);
 }
 #year::-moz-range-thumb {
   width: 16px; height: 16px; border-radius: 50%;
-  background: #fff; border: 2px solid #315f9e;
+  background: #fff; border: 2px solid #2f5d7a;
   box-shadow: 0 1px 4px rgba(0,0,0,.3);
 }
 
@@ -149,19 +149,19 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
   padding: 10px; cursor: pointer;
 }
 #search-results button:last-child { border-bottom: 0; }
-#search-results button:hover, #search-results button:focus { background: #f2f6fb; }
+#search-results button:hover, #search-results button:focus { background: #f3ecdb; }
 #search-results .years { color: #888; font-size: 12px; }
 
 /* Sages of the city across the generations, at the city card bottom. */
 .city-sages { margin-top: 12px; border-top: 1px solid #e3ded2; padding-top: 8px; }
-.city-sages summary { cursor: pointer; font-weight: 700; color: #315f9e; padding: 4px 0; }
+.city-sages summary { cursor: pointer; font-weight: 700; color: #2f5d7a; padding: 4px 0; }
 .city-sages-period { margin: 12px 0 4px; font-size: 13px; color: #555; }
 .city-sage {
   display: block; width: 100%; text-align: start; font: inherit; font-size: 13px;
   background: none; border: 0; border-bottom: 1px solid #f0ece0;
   padding: 6px 2px; cursor: pointer;
 }
-.city-sage:hover { background: #f2f6fb; }
+.city-sage:hover { background: #f3ecdb; }
 .city-sage .years { color: #888; font-size: 11px; }
 .city-sage-role { color: #666; font-size: 12px; }
 
@@ -173,5 +173,5 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
   border-bottom: 1px solid #f0ece0; padding: 7px 2px; cursor: pointer;
 }
 .sage-picker button:last-child { border-bottom: 0; }
-.sage-picker button:hover, .sage-picker button:focus { background: #f2f6fb; }
+.sage-picker button:hover, .sage-picker button:focus { background: #f3ecdb; }
 .sage-picker .years { color: #888; font-size: 11px; }

@@ -56,3 +56,54 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 .city-uncertainty, .city-noimg { font-size: 11px; color: #888; }
 .city-sources { font-size: 11px; }
 .city-sources a { color: #315f9e; }
+
+/* Period-group chips: toggle buttons, color doubles as the map legend. */
+#periods { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 2px;
+  border: 1px solid #c9d2dd; border-radius: 999px; background: #fff;
+  padding: 5px 10px; font-size: 13px; cursor: pointer; color: #222;
+}
+.chip .dot { margin-inline-end: 4px; }
+.chip.off { opacity: .45; background: #f2f4f7; }
+.chip:focus-visible { outline: 2px solid #315f9e; outline-offset: 1px; }
+
+/* Compact layer toggles in one row. */
+.layers-row { display: flex; gap: 14px; margin-top: 10px; }
+.layers-row label { display: inline-block; padding: 0; font-size: 13px; }
+
+/* Timeline slider with a highlighted 100-year window band. The band
+   gradient itself is painted from JS (paintWindowBand in main.js). */
+#year {
+  -webkit-appearance: none; appearance: none;
+  height: 6px; border-radius: 3px; background: #d8dee6; cursor: pointer;
+}
+#year::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; border: 2px solid #315f9e;
+  box-shadow: 0 1px 4px rgba(0,0,0,.3);
+}
+#year::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 2px solid #315f9e;
+  box-shadow: 0 1px 4px rgba(0,0,0,.3);
+}
+
+#panel { overflow-x: hidden; }
+#city-card img { max-width: 100%; height: auto; }
+#city-card { overflow-wrap: break-word; }
+
+@media (max-width: 640px) {
+  /* Keep zoom controls clear of the full-width panel. */
+  .maplibregl-ctrl-top-left { top: auto; bottom: 108px; }
+  /* City card as a bottom sheet: map stays visible above it. */
+  #city-card {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 3;
+    max-height: 55vh; overflow-y: auto;
+    background: #fff; border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 24px rgba(0,0,0,.3);
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    margin-top: 0; border-top: 0;
+  }
+}

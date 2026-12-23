@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { parseDataset, parseTenures } from "../src/data/parse.js";
+import { parseDataset, parseTenures, parseCityImagesScript, resolveCityImages } from "../src/data/parse.js";
 import { activeTenures, tenuresInWindow } from "../src/data/queries.js";
 import { PERIOD_GROUPS, groupIdForPeriod } from "../src/data/groups.js";
 import { loadDataset, DATA_URLS } from "../src/data/load.js";
@@ -170,4 +170,18 @@ test("loadDataset survives a cities.json failure", async () => {
   const loaded = await loadDataset({ fetchFn });
   assert.equal(loaded.tenures.length, 248);
   assert.deepEqual(loaded.cities, {});
+});
+
+test("city images parse from the script format and resolve lazily", () => {
+  const script = '// comment\nwindow.CITY_IMAGES = {"place_x": "data:image/webp;base64,AAAA"};\n';
+  assert.deepEqual(parseCityImagesScript(script),
+    { place_x: "data:image/webp;base64,AAAA" });
+  assert.throws(() => parseCityImagesScript("no object here"), /no object/);
+  const before = dataset.cities.place_jerusalem.illustrations[0].src;
+  const resolved = resolveCityImages(dataset.cities,
+    { place_jerusalem_50: "data:image/webp;base64,ZZZZ" });
+  assert.equal(resolved.place_jerusalem.illustrations[0].src,
+    "data:image/webp;base64,ZZZZ");
+  assert.equal(dataset.cities.place_jerusalem.illustrations[0].src, before,
+    "resolving must not mutate the parsed dataset");
 });

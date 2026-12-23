@@ -1,7 +1,7 @@
 // Data layer: loading. Fetches the raw files and hands them to the parsers.
 // The presentation layer asks for a parsed dataset and never sees raw files.
 
-import { parseDataset } from "./parse.js";
+import { parseDataset, parseCityImagesScript } from "./parse.js";
 
 export const DATA_URLS = {
   periods: "data/periods.csv",
@@ -9,6 +9,7 @@ export const DATA_URLS = {
   tenures: "data/tenures.geojson",
   transitions: "data/transitions.geojson",
   cities: "data/cities.json",
+  cityImages: "data/city-images.js",
 };
 
 export async function loadDataset({ urls = DATA_URLS, fetchFn = fetch, cityImages = {} } = {}) {
@@ -24,4 +25,10 @@ export async function loadDataset({ urls = DATA_URLS, fetchFn = fetch, cityImage
     }),
   ]);
   return parseDataset({ periodsCsv, places, tenures, transitions, cities, cityImages });
+}
+
+// Lazy: fetched only when the first city card opens.
+export async function loadCityImages({ url = DATA_URLS.cityImages, fetchFn = fetch } = {}) {
+  const text = await fetchFn(url).then((res) => res.text());
+  return parseCityImagesScript(text);
 }

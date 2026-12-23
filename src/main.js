@@ -6,7 +6,8 @@
 // and from data values on the domain objects.
 
 import { CONFIG } from "./config.js";
-import { loadDataset } from "./data/load.js";
+import { loadDataset, loadCityImages } from "./data/load.js";
+import { resolveCityImages } from "./data/parse.js";
 import { PERIOD_GROUPS } from "./data/groups.js";
 import { tenuresInWindow, indexById } from "./data/queries.js";
 import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js";
@@ -97,7 +98,7 @@ async function init() {
   map.addControl(new maplibregl.NavigationControl(), "top-left");
   map.addControl(new maplibregl.ScaleControl(), "bottom-left");
 
-  const datasetPromise = loadDataset({ cityImages: window.CITY_IMAGES || {} });
+  const datasetPromise = loadDataset();
 
   function groupColorExpression() {
     return [
@@ -144,7 +145,20 @@ async function init() {
     });
   }
 
-  function openCityCard(placeId) {
+  let cityImagesPromise = null;
+  function ensureCityImages() {
+    // Illustrations (~3MB) load only when the first city card opens.
+    cityImagesPromise ??= loadCityImages()
+      .then((images) => {
+        state.dataset.cities = resolveCityImages(state.dataset.cities, images);
+      })
+      .catch((error) => console.warn("city images failed to load", error));
+    return cityImagesPromise;
+  }
+
+  async function openCityCard(placeId) {
+    if (!state.dataset.cities[placeId]) return;
+    await ensureCityImages();
     const city = state.dataset.cities[placeId];
     const el = document.getElementById("city-card");
     if (!city || !el) return;
@@ -242,20 +256,36 @@ async function init() {
   yearInput.min = CONFIG.yearMin;
   yearInput.max = CONFIG.yearMax - CONFIG.windowSizeYears;
   yearInput.value = state.windowStart;
+  function paintWindowBand() {
+    const span = CONFIG.yearMax - CONFIG.yearMin;
+    const startPct = ((state.windowStart - CONFIG.yearMin) / span) * 100;
+    const widthPct = (CONFIG.windowSizeYears / span) * 100;
+    // The page is RTL, so the track runs right (earliest) to left (latest).
+    yearInput.style.background =
+      `linear-gradient(to left, #d8dee6 ${startPct}%, #315f9e ${startPct}%, ` +
+      `#315f9e ${startPct + widthPct}%, #d8dee6 ${startPct + widthPct}%)`;
+  }
+  paintWindowBand();
   yearInput.addEventListener("input", () => {
     state.windowStart = +yearInput.value;
+    paintWindowBand();
     applyFilters();
   });
 
   function renderGroupFilters() {
     const periodsEl = document.getElementById("periods");
     periodsEl.innerHTML = PERIOD_GROUPS.map((group) =>
-      `<label><input type="checkbox" value="${escapeHtml(group.id)}" checked />
-        <span class="dot" style="background:${groupColor(group.id)}"></span>${escapeHtml(STRINGS.periodGroups[group.id])}</label>`).join("");
-    periodsEl.addEventListener("change", (e) => {
-      e.target.checked ? state.groupIds.add(e.target.value)
-                       : state.groupIds.delete(e.target.value);
-      applyFilters();
+      `<button type="button" class="chip" data-group="${escapeHtml(group.id)}" aria-pressed="true">
+        <span class="dot" style="background:${groupColor(group.id)}"></span>${escapeHtml(STRINGS.periodGroups[group.id])}</button>`).join("");
+    periodsEl.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const groupId = chip.dataset.group;
+        const selected = !state.groupIds.has(groupId);
+        selected ? state.groupIds.add(groupId) : state.groupIds.delete(groupId);
+        chip.setAttribute("aria-pressed", String(selected));
+        chip.classList.toggle("off", !selected);
+        applyFilters();
+      });
     });
   }
 
@@ -282,6 +312,7 @@ async function init() {
           playBtn.click();
         }
         yearInput.value = state.windowStart;
+        paintWindowBand();
         applyFilters();
       }, CONFIG.playIntervalMs);
     } else {

@@ -18,7 +18,7 @@
       <button id="play" type="button" aria-label="הפעל ציר זמן">▶</button>
       <div>
         <div id="year-label">150–250</div>
-        <div id="active-label"></div>
+        <div id="active-label">טוען…</div>
       </div>
     </div>
     <input id="year" type="range" min="-60" max="938" step="1" value="150" aria-label="חלון שנים" />
@@ -27,9 +27,10 @@
     <h2>תקופות</h2>
     <div id="periods"></div>
 
-    <h2>שכבות</h2>
-    <label><input type="checkbox" id="toggle-transitions" checked /> מעברי מרכזים (קשתות)</label>
-    <label><input type="checkbox" id="toggle-places" checked /> תוויות מקומות</label>
+    <div class="layers-row">
+      <label><input type="checkbox" id="toggle-transitions" checked /> קשתות מעבר</label>
+      <label><input type="checkbox" id="toggle-places" checked /> תוויות מקומות</label>
+    </div>
 
     <h2>פעילים בחלון הנבחר</h2>
     <ul id="active-list"></ul>
@@ -40,7 +41,6 @@
   </aside>
 
   <script src="vendor/maplibre-gl.js"></script>
-  <script src="data/city-images.js"></script>
   <script type="module" src="src/main.js"></script>
   <script data-goatcounter="https://olam-harishonim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -8,6 +8,7 @@ export const STRINGS = {
     amoraim: "אמוראים",
     "savoraim-geonim": "סבוראים וגאונים",
   },
+  loading: "טוען…",
   closeCityCard: "סגור כרטיס עיר",
   jewishPresence: "אכלוס יהודי",
   torahCenter: "מרכז תורה",

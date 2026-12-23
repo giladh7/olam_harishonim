@@ -69,9 +69,15 @@ test("data payload stays within budget", () => {
     .reduce((sum, relPath) => sum + size(relPath), 0);
   assert.ok(coreData < 1024 * 1024,
     `core data is ${(coreData / 1024).toFixed(0)}KB, budget 1024KB`);
-  // Embedded illustrations dominate the page weight. The budget only
-  // guards against growth until lazy loading is approved.
+  // Embedded illustrations dominate the page weight and load lazily, only
+  // when a city card opens. The budget guards against growth.
   const images = size("data/city-images.js");
   assert.ok(images < 3.5 * 1024 * 1024,
     `city-images.js is ${(images / 1024 / 1024).toFixed(2)}MB, budget 3.5MB`);
+});
+
+test("initial page load excludes the illustration payload", () => {
+  const indexHtml = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(!indexHtml.includes("city-images"),
+    "index.html must not load city-images.js up front");
 });

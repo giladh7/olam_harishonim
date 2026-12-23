@@ -146,7 +146,8 @@ export function parseCities(citiesJson, cityImages = {}) {
       confidence: c.confidence || "",
       uncertaintyNoteHe: c.uncertainty_note || "",
       illustrations: paths.map((path, i) => ({
-        src: cityImages[path.split("/").pop().replace(/\.[^.]+$/, "")] || path,
+        path,
+        src: cityImages[illustrationStem(path)] || path,
         captionHe: captions[i] || "",
       })),
       sources: c.sources || [],
@@ -164,4 +165,35 @@ export function parseDataset(raw) {
     transitions: parseTransitions(raw.transitions, periods),
     cities: parseCities(raw.cities, raw.cityImages),
   };
+}
+
+function illustrationStem(path) {
+  return path.split("/").pop().replace(/\.[^.]+$/, "");
+}
+
+// The illustrations ship as a JS file assigning an object of data URIs
+// (data/city-images.js, ~3MB). It is loaded lazily, only when a city card
+// first opens, so it stays out of the initial page weight. Parsing the
+// assignment as JSON avoids evaluating it as code.
+export function parseCityImagesScript(text) {
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start === -1 || end === -1) throw new Error("city images: no object found");
+  return JSON.parse(text.slice(start, end + 1));
+}
+
+// Returns a copy of the parsed cities with illustration sources resolved
+// through a lazily loaded image map.
+export function resolveCityImages(cities, cityImages) {
+  const resolved = {};
+  for (const [placeId, city] of Object.entries(cities)) {
+    resolved[placeId] = {
+      ...city,
+      illustrations: city.illustrations.map((image) => ({
+        ...image,
+        src: cityImages[illustrationStem(image.path)] || image.src,
+      })),
+    };
+  }
+  return resolved;
 }

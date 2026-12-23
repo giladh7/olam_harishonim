@@ -35,7 +35,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
   #panel { width: calc(100vw - 24px); max-height: 46vh; }
 }
 
-/* כרטיס עיר */
+/* City card */
 #city-card {
   position: relative; margin-top: 16px; padding-top: 4px;
   border-top: 2px solid #315f9e; font-size: 13px; line-height: 1.5;

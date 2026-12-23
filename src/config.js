@@ -1,27 +1,24 @@
-// הגדרות מרכזיות — כאן משנים צבעים, תקופות ומקורות נתונים.
-window.CONFIG = {
-  // מפת רקע: OpenFreeMap, חינמי ובלי מפתח API. סגנונות נוספים: liberty / bright.
+// Presentation config: basemap, viewport, period colors, timeline range.
+// Period labels and data file locations are not presentation concerns; they
+// come from the data layer (src/data/). Colors are keyed by period id.
+
+export const CONFIG = {
+  // Basemap: OpenFreeMap, free and no API key. Other styles: liberty / bright.
   style: "https://tiles.openfreemap.org/styles/positron",
-  center: [40.5, 33.2], // בין ארץ ישראל לבבל
+  center: [40.5, 33.2], // between the Land of Israel and Babylonia
   zoom: 5.2,
-  data: {
-    places: "data/places.geojson",
-    tenures: "data/tenures.geojson",
-    transitions: "data/transitions.geojson",
-    cities: "data/cities.json",
+  periodColors: {
+    period_01: "#b7791f",
+    period_02: "#2e7d6b",
+    period_03: "#315f9e",
+    period_04: "#7a5aa6",
+    period_05: "#8a4b2a",
+    period_06: "#1f7a8c",
+    period_07: "#a03d63",
   },
-  // חייב להתאים ל־periods.csv בחבילת הנתונים
-  periods: [
-    { name_he: "תנאים", color: "#b7791f" },
-    { name_he: "אמוראי ארץ ישראל", color: "#2e7d6b" },
-    { name_he: "אמוראי בבל", color: "#315f9e" },
-    { name_he: "סבוראים", color: "#7a5aa6" },
-    { name_he: "ראשי גולה", color: "#8a4b2a" },
-    { name_he: "גאוני סורא", color: "#1f7a8c" },
-    { name_he: "גאוני פומבדיתא", color: "#a03d63" },
-  ],
+  fallbackPeriodColor: "#666666",
   yearMin: -60,
   yearMax: 1038,
-  playStepYears: 4, // שנים לכל פעימת הפעלה
+  playStepYears: 4, // years per autoplay tick
   playIntervalMs: 120,
 };

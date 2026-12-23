@@ -1,0 +1,92 @@
+// Architecture tests: enforce the permanent rules in AGENTS.md.
+// Rule 1: English code and documentation; Hebrew only in UI strings and data.
+// Rule 2: strict separation between the data layer and presentation.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const HEBREW = /[\u0590-\u05FF]/;
+const HEBREW_ALLOWED = new Set(["index.html", "src/ui/strings.js"]);
+const SKIPPED_DIRS = new Set([".git", "vendor", "data", "node_modules"]);
+
+function walk(dir) {
+  return readdirSync(dir).flatMap((entry) => {
+    const path = join(dir, entry);
+    if (statSync(path).isDirectory()) {
+      return SKIPPED_DIRS.has(entry) ? [] : walk(path);
+    }
+    return [relative(root, path)];
+  });
+}
+
+function read(relPath) {
+  return readFileSync(join(root, relPath), "utf8");
+}
+
+test("rule 1: Hebrew only in UI strings and data values", () => {
+  const offenders = walk(root).filter((relPath) =>
+    !HEBREW_ALLOWED.has(relPath) && HEBREW.test(read(relPath)));
+  assert.deepEqual(offenders, [],
+    `Hebrew found outside src/ui/strings.js, index.html and data/: ${offenders.join(", ")}`);
+});
+
+test("rule 2: data layer has no presentation dependencies", () => {
+  for (const relPath of walk(root).filter((p) => p.startsWith("src/data/"))) {
+    const source = read(relPath);
+    assert.doesNotMatch(source, /\b(document|window|maplibregl|localStorage)\b/,
+      `${relPath} must not touch the DOM, window, or MapLibre`);
+    assert.doesNotMatch(source, /from\s+["']\.\.\//,
+      `${relPath} must not import from outside the data layer`);
+  }
+});
+
+const RAW_SCHEMA_FIELDS = [
+  "period_he", "name_he", "role_he", "place_he", "region_he",
+  "year_start_ce", "year_end_ce", "year_mid_ce",
+  "place_id", "tenure_id", "person_id", "transition_id",
+  "generation_order", "source_paragraph",
+  "date_confidence", "location_confidence",
+  "illustration_caption_he", "jewish_presence", "torah_center_years",
+  "summary_he", "key_facts", "uncertainty_note",
+  "from_year_start_ce", "to_year_end_ce", "period_label",
+];
+
+test("rule 2: presentation layer never references raw schema fields", () => {
+  const presentationFiles = [
+    "src/main.js", "src/config.js", "src/ui/strings.js", "index.html",
+  ];
+  for (const relPath of presentationFiles) {
+    const source = read(relPath);
+    for (const field of RAW_SCHEMA_FIELDS) {
+      assert.ok(!source.includes(field),
+        `${relPath} references raw schema field ${field}; use the data layer`);
+    }
+  }
+});
+
+test("rule 2: presentation layer does not fetch or parse raw data files", () => {
+  for (const relPath of ["src/main.js", "src/config.js", "src/ui/strings.js"]) {
+    const source = read(relPath);
+    assert.doesNotMatch(source, /\bfetch\s*\(/,
+      `${relPath} must not fetch; loading belongs to src/data/load.js`);
+    assert.doesNotMatch(source, /["']data\//,
+      `${relPath} must not reference raw data paths (importing ./data/ is fine)`);
+    assert.doesNotMatch(source, /\.geojson|\.csv/,
+      `${relPath} must not reference raw data file formats`);
+  }
+});
+
+test("agent instructions exist and state the five rules", () => {
+  const agents = read("AGENTS.md");
+  assert.match(agents, /English/);
+  assert.match(agents, /separation between data and presentation/i);
+  assert.match(agents, /tests/i);
+  assert.match(agents, /no unrequested features/i);
+  assert.match(agents, /ask for clarification/i);
+  assert.match(agents, /phone and desktop/i);
+  assert.match(read("README.md"), /AGENTS\.md/);
+});

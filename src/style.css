@@ -57,16 +57,23 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 .city-sources { font-size: 11px; }
 .city-sources a { color: #315f9e; }
 
-/* Period-group chips: toggle buttons, color doubles as the map legend. */
-#periods { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip {
-  display: inline-flex; align-items: center; gap: 2px;
-  border: 1px solid #c9d2dd; border-radius: 999px; background: #fff;
-  padding: 5px 10px; font-size: 13px; cursor: pointer; color: #222;
+/* Static period legend. */
+#legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 13px; color: #444; }
+.legend-item { display: inline-flex; align-items: center; }
+.legend-item .dot { margin-inline-end: 4px; }
+
+/* Collapsible active-sages list, closed by default. */
+#active-toggle {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; margin-top: 14px; padding: 8px 2px;
+  background: none; border: 0; border-top: 1px solid #e3e8ef;
+  font-size: 14px; font-weight: 700; color: #222; cursor: pointer;
+  text-align: start;
 }
-.chip .dot { margin-inline-end: 4px; }
-.chip.off { opacity: .45; background: #f2f4f7; }
-.chip:focus-visible { outline: 2px solid #315f9e; outline-offset: 1px; }
+#active-toggle .chevron { transition: transform .15s; color: #667; }
+#active-toggle.open .chevron { transform: rotate(180deg); }
+#active-list { max-height: 38vh; overflow-y: auto; }
+.years { white-space: nowrap; }
 
 /* Compact layer toggles in one row. */
 .layers-row { display: flex; gap: 14px; margin-top: 10px; }

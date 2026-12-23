@@ -24,16 +24,18 @@
     <input id="year" type="range" min="-60" max="938" step="1" value="150" aria-label="חלון שנים" />
     <div class="ticks"><span>60 לפנה״ס</span><span>500</span><span>1038</span></div>
 
-    <h2>תקופות</h2>
-    <div id="periods"></div>
+    <div id="legend" aria-label="מקרא תקופות"></div>
 
     <div class="layers-row">
       <label><input type="checkbox" id="toggle-transitions" checked /> קשתות מעבר</label>
       <label><input type="checkbox" id="toggle-places" checked /> תוויות מקומות</label>
     </div>
 
-    <h2>פעילים בחלון הנבחר</h2>
-    <ul id="active-list"></ul>
+    <button id="active-toggle" type="button" aria-expanded="false" aria-controls="active-list">
+      <span id="active-toggle-label">פעילים בחלון הנבחר</span>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </button>
+    <ul id="active-list" hidden></ul>
 
     <section id="city-card" hidden></section>
 

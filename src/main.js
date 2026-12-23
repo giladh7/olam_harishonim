@@ -136,6 +136,7 @@ async function init() {
     document.getElementById("year-label").textContent =
       formatYearRange(state.windowStart, windowEnd());
     document.getElementById("active-label").textContent = activeCountLabel(active.length);
+    document.getElementById("active-toggle-label").textContent = activeCountLabel(active.length);
     document.getElementById("active-list").innerHTML = activeListHtml(active, groupColor);
     document.querySelectorAll("#active-list li").forEach((li) => {
       li.addEventListener("click", () => {
@@ -247,7 +248,6 @@ async function init() {
       map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
     }
 
-    renderGroupFilters();
     applyFilters();
   });
 
@@ -272,22 +272,21 @@ async function init() {
     applyFilters();
   });
 
-  function renderGroupFilters() {
-    const periodsEl = document.getElementById("periods");
-    periodsEl.innerHTML = PERIOD_GROUPS.map((group) =>
-      `<button type="button" class="chip" data-group="${escapeHtml(group.id)}" aria-pressed="true">
-        <span class="dot" style="background:${groupColor(group.id)}"></span>${escapeHtml(STRINGS.periodGroups[group.id])}</button>`).join("");
-    periodsEl.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const groupId = chip.dataset.group;
-        const selected = !state.groupIds.has(groupId);
-        selected ? state.groupIds.add(groupId) : state.groupIds.delete(groupId);
-        chip.setAttribute("aria-pressed", String(selected));
-        chip.classList.toggle("off", !selected);
-        applyFilters();
-      });
-    });
+  // Static legend: group colors stay, but there is no period toggle.
+  function renderLegend() {
+    document.getElementById("legend").innerHTML = PERIOD_GROUPS.map((group) =>
+      `<span class="legend-item"><span class="dot" style="background:${groupColor(group.id)}"></span>${escapeHtml(STRINGS.periodGroups[group.id])}</span>`).join("");
   }
+  renderLegend();
+
+  const activeToggle = document.getElementById("active-toggle");
+  activeToggle.addEventListener("click", () => {
+    const list = document.getElementById("active-list");
+    const expanded = list.hidden;
+    list.hidden = !expanded;
+    activeToggle.setAttribute("aria-expanded", String(expanded));
+    activeToggle.classList.toggle("open", expanded);
+  });
 
   document.getElementById("toggle-transitions").addEventListener("change", (e) =>
     map.setLayoutProperty("transitions", "visibility",

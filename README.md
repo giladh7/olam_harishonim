@@ -77,10 +77,10 @@ vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
 - A timeline slider that drags a 100-year window across -60 to 1038, with
   autoplay; filtering uses MapLibre `filter` expressions over properties
   derived from domain objects.
-- Period-group toggle chips (color doubles as the map legend), compact
-  layer toggles, a list of sages active in the
-  selected window (click to focus), and Hebrew info popups referencing the
-  paragraph in the Iggeret.
+- A static period-color legend, compact layer toggles, a collapsible list
+  of sages active in the selected window (closed by default; click a sage
+  to focus), and Hebrew info popups referencing the paragraph in the
+  Iggeret.
 
 ## Natural extension points
 

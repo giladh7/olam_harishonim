@@ -1,0 +1,27 @@
+// Data layer: loading. Fetches the raw files and hands them to the parsers.
+// The presentation layer asks for a parsed dataset and never sees raw files.
+
+import { parseDataset } from "./parse.js";
+
+export const DATA_URLS = {
+  periods: "data/periods.csv",
+  places: "data/places.geojson",
+  tenures: "data/tenures.geojson",
+  transitions: "data/transitions.geojson",
+  cities: "data/cities.json",
+};
+
+export async function loadDataset({ urls = DATA_URLS, fetchFn = fetch, cityImages = {} } = {}) {
+  const [periodsCsv, places, tenures, transitions, cities] = await Promise.all([
+    fetchFn(urls.periods).then((res) => res.text()),
+    fetchFn(urls.places).then((res) => res.json()),
+    fetchFn(urls.tenures).then((res) => res.json()),
+    fetchFn(urls.transitions).then((res) => res.json()),
+    // City cards are an enhancement: a failure here must not break the map.
+    fetchFn(urls.cities).then((res) => res.json()).catch((error) => {
+      console.warn("cities.json failed to load", error);
+      return {};
+    }),
+  ]);
+  return parseDataset({ periodsCsv, places, tenures, transitions, cities, cityImages });
+}

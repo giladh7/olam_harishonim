@@ -2,7 +2,7 @@
 html, body { margin: 0; height: 100%; font-family: "Segoe UI", Arial, sans-serif; }
 body { display: flex; flex-direction: column; background: #faf7f0; color: #26221a; }
 
-/* --- סרגל עליון מינימלי --- */
+/* --- Minimal top bar --- */
 #topbar {
   background: #fffdf7; border-bottom: 1px solid #e3dac6;
   padding: 10px 16px 8px; flex: 0 0 auto; z-index: 3;
@@ -48,7 +48,7 @@ body { display: flex; flex-direction: column; background: #faf7f0; color: #26221
 .chip .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; }
 .chip.active { background: #453e30; border-color: #453e30; color: #fffdf7; font-weight: 600; }
 
-/* --- אפשרויות נוספות (מוסתר כברירת מחדל) --- */
+/* --- Advanced options (hidden by default) --- */
 #advanced {
   position: absolute; top: 118px; inset-inline-end: 16px; width: 300px; max-height: 76%;
   overflow-y: auto; padding: 14px 16px; z-index: 4;
@@ -71,7 +71,7 @@ body { display: flex; flex-direction: column; background: #faf7f0; color: #26221
 .period-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 5px; }
 .note { font-size: 12.5px; line-height: 1.55; color: #5d5545; background: #f3ecdc; border-radius: 8px; padding: 9px 11px; }
 
-/* --- במה וכרטיס --- */
+/* --- Stage and sage card --- */
 #stage { flex: 1; min-height: 0; position: relative; }
 #graph { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 #graph:active { cursor: grabbing; }
@@ -100,7 +100,7 @@ body { display: flex; flex-direction: column; background: #faf7f0; color: #26221
 #card button.link { background: none; border: none; color: #315f9e; cursor: pointer; font-size: 14px; padding: 0; }
 #card .close { float: inline-end; background: none; border: none; font-size: 20px; cursor: pointer; color: #8a7f68; }
 
-/* --- צמתים וקשתות: DAG --- */
+/* --- Nodes and edges: DAG layout --- */
 .pill { cursor: pointer; stroke-width: 1.6; }
 .pill.selected { stroke: #26221a; stroke-width: 3; }
 .pill.dim, .pill-label.dim, .edge.dim { opacity: 0.08; }
@@ -111,7 +111,7 @@ body { display: flex; flex-direction: column; background: #faf7f0; color: #26221
 .band-label { font-size: 26px; font-weight: 700; fill: #453e30; }
 .band-years { font-size: 16px; fill: #8a7f68; }
 
-/* --- פריסות ישנות --- */
+/* --- Legacy layouts --- */
 .lane-label { font-size: 15px; font-weight: 700; fill: #6b6250; }
 .lane-label.big { font-size: 24px; fill: #453e30; }
 .place-label { font-size: 11px; fill: #8a7f68; pointer-events: none;

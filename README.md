@@ -1,98 +1,169 @@
-# שלד MapLibre — מפת הדורות לפי אגרת רב שרירא גאון
+# Generations map — Iggeret of Rav Sherira Gaon
 
-פרויקט סטטי בלי שלב בנייה: HTML + CSS + JS, ספריית MapLibre GL 4.7.1 ותוסף ה־RTL לעברית נמצאים בתוך הפרויקט (`vendor/`, עם קבצי הרישיון) — אין תלות ב־CDN. מבחוץ נטענים אריחי מפת הרקע (OpenFreeMap) ומונה הביקורים GoatCounter בעמוד המפה (`index.html`) בלבד; בעמוד התרשים (`graph.html`) אין מונה.
+A static project with no build step: HTML + CSS + JS. MapLibre GL 4.7.1 and
+the Hebrew RTL text plugin are vendored in the project (`vendor/`, with their
+license files), so there is no CDN dependency. The only external load is the
+basemap tiles (OpenFreeMap). The live site is published by GitHub Pages from
+the `main` branch: https://giladh7.github.io/olam_harishonim/
 
-## הרצה
+## Running locally
 
-מהתיקייה הזו:
+From this directory:
 
 ```bash
 python3 -m http.server 8000
-# ואז לפתוח http://localhost:8000
+# then open http://localhost:8000
 ```
 
-(פתיחה ישירה של `index.html` כקובץ לא תעבוד — הדפדפן חוסם `fetch` מקומי.)
-עם Node: `npx serve .` עובד אותו דבר.
+(Opening `index.html` directly as a file will not work — the browser blocks
+local `fetch`.) With Node, `npx serve .` works the same way.
 
-## מבנה
+## Project rules for contributors and agents
+
+The canonical version lives in [AGENTS.md](AGENTS.md). In short:
+
+1. **English code and documentation.** All code, comments, identifiers, and
+   docs are in English. Hebrew appears only where the content itself must be
+   Hebrew: user-facing UI strings (`src/ui/strings.js`, static text in
+   `index.html`) and data values under `data/`.
+2. **Strict separation between data and presentation.** `src/data/` loads,
+   parses, and validates the raw data and exposes normalized domain objects
+   and pure queries; it never touches the DOM or MapLibre. The presentation
+   layer (`src/main.js`, `src/config.js`, `src/ui/`, `src/style.css`) renders
+   only those domain objects and never references raw schema fields. A schema
+   change is absorbed in the data layer; a rendering change never touches
+   the data.
+3. **Tests.** Every change adds or updates tests in `tests/`. Run them with
+   `npm test` (Node's built-in runner, no dependencies). Architecture tests
+   enforce rules 1 and 2; data tests parse the real data files. CI runs the
+   suite on every push and pull request.
+4. **Clean front end, no unrequested features.** Keep the design clean and
+   minimal; add only what the user explicitly asked for. Design
+   improvements may be proposed on your own initiative, but implemented
+   only after the user approves them. If a request is unclear, ask for
+   clarification instead of guessing.
+5. **Phone and desktop.** Every front-end change must work and look good on
+   both a phone-sized and a desktop viewport; check both before pushing.
+
+## Layout
 
 ```
-index.html        עמוד המפה והפאנל
-graph.html        עמוד תרשים השתלשלות הדורות (רשת רב–תלמיד)
-src/config.js     הגדרות: מפת רקע, מרכז/זום, תקופות וצבעים, טווח שנים
-src/main.js       המפה, השכבות, הסינון, ציר הזמן והחלוניות
-src/graph.js      תרשים הדורות (SVG עצמי, בלי ספריות חיצוניות)
-src/style.css     עיצוב פאנל המפה (RTL, מותאם מובייל)
-src/graph.css     עיצוב תרשים הדורות
-data/             places / tenures / transitions כ־GeoJSON, periods.csv,
-                  cities.json (כרטיסי ערים), city-images.js, graph.json
-assets/cities/    אילוסטרציות הערים (webp)
-tools/            build_graph.py — בניית data/graph.json מטבלאות חבילת הנתונים
-vendor/           MapLibre GL + תוסף RTL לעברית (מקומי, בלי CDN)
+index.html          map page shell and panel (static Hebrew UI text)
+graph.html          teacher-student graph page (labels from src/ui/strings.js)
+AGENTS.md           permanent instructions for agents and contributors
+src/config.js       presentation config: basemap, center/zoom, period colors, year range
+src/main.js         presentation: map, layers, filters, timeline, search, popups, city card
+src/graph.js        presentation: teacher-student graph (DAG by default)
+src/graph.css       graph page styling
+src/ui/strings.js   Hebrew user-facing strings (the only Hebrew in src/)
+src/ui/active-list.js, src/ui/city-card.js, src/ui/html.js
+                    pure HTML builders, testable without a DOM
+src/style.css       panel styling (RTL, mobile-friendly)
+src/data/parse.js   parsers: raw GeoJSON/CSV/JSON -> normalized domain objects
+src/data/queries.js pure queries over domain objects (e.g. tenures in a window)
+src/data/groups.js  the three display period groups and their membership
+src/data/load.js    loads the raw files and returns the parsed dataset
+data/               places / tenures / transitions as GeoJSON, periods.csv,
+                    cities.json, graph.json (graph nodes and edges),
+                    city-images/ (one embedded illustration file per city,
+                    loaded only when that city card opens)
+tests/              node:test suites (architecture, data, latency budgets)
+vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
 ```
 
-## מה כבר עובד
+## What already works
 
-- שלוש שכבות: מקומות עם תוויות, חכמים פעילים (צבע לפי תקופה, גודל לפי `date_confidence`), וקשתות מעבר בין מרכזים.
-- מחוון ציר זמן ‎-60 עד 1040 + הפעלה אוטומטית; הסינון בביטויי `filter` של MapLibre.
-- מסנני תקופה, מתגי שכבות, רשימת פעילים בשנה הנבחרת (לחיצה ממקדת), חלוניות מידע בעברית עם הפניה לפסקה באגרת.
+- Three layers: places with labels, active sages (color by period group,
+  size by `dateConfidence`), and transition arcs between centers.
+- The seven raw periods collapse into three display groups: Tannaim,
+  Amoraim, and Savoraim and Geonim together. Exilarchs join the group of
+  their own years (see `src/data/groups.js`).
+- A timeline slider that drags a 100-year window across -60 to 1038, with
+  autoplay; filtering uses MapLibre `filter` expressions over properties
+  derived from domain objects.
+- A static vertical period-color legend on the side of the map, a
+  collapsible list of sages active in the selected window (closed by
+  default; click a sage to focus), Hebrew info popups referencing the
+  paragraph in the Iggeret, and a settings section holding the optional
+  toggles (period groups, transition arcs, place labels).
+- Sage and city search in one box on the map (touch-friendly result list;
+  selecting a sage flies to him, adjusts the year window, and opens his
+  popup; selecting a city opens its card).
+- City cards end with the city's sages across the generations, grouped by
+  period; clicking a sage opens his popup on the map.
+- Deep links: `?sage=<person id>&place=<place id>&year=<year>` opens the
+  map (and the graph) on that sage, city, and year. Links between the map
+  and the graph stay plain.
+- A teacher-student graph page (`graph.html`): clean DAG by default, one
+  period open, generation-band rows by yeshiva columns, edge styles by
+  link basis (explicit, derived, not clarified, next in the Iggeret list,
+  colleague pair, rivalry), touch search, and zoom.
 
-## נקודות הרחבה טבעיות
+## Configuration
 
-- **מפת רקע היסטורית**: החלף את `style` ב־`src/config.js` בסגנון וקטורי משלך או באריחים אחרים. מפת הרקע הנוכחית היא OpenFreeMap (חינמית, בלי מפתח API), ותוויות המקומות משתמשות ב־`text-font: ["Noto Sans Regular"]` כי זה הגופן ששרת ה־glyphs שלה מכיר — אם מחליפים מפת רקע, צריך להתאים את `text-font` ב־`src/main.js` לגופן של הספק החדש, אחרת התוויות בעברית לא יופיעו. תוסף ה־RTL בראש `src/main.js` נדרש לסדר אותיות נכון בעברית.
-- **קשתות מעוקלות**: `transitions.geojson` הוא קווים ישרים; לעקומות אפשר לחשב נקודות ביניים (למשל עם turf.js `bezierSpline`) לפני הוספת המקור.
-- **אשכולות (clustering)**: הוסף `cluster: true` למקור `tenures` כשמציגים טווח שנים רחב.
-- **חיפוש חכם**: הנתונים כבר בזיכרון (`state.tenures`); חיפוש לפי `name_he` + `flyTo` הוא תוספת קטנה.
-- **אי־ודאות ויזואלית**: `date_confidence` ו־`location_confidence` זמינים כמאפיינים — למשל שקיפות או הילה לפי רמת הוודאות.
-- **עדכון נתונים**: החלף את קבצי `data/` בגרסה חדשה מחבילת הנתונים; שמות המאפיינים הם החוזה.
+Every front-end default lives in one place: `src/config.js`. It holds the
+basemap and viewport, period-group colors, the timeline range and window
+size, and `CONFIG.defaults` — the initial state of everything the settings
+section can change (place labels on, transition arcs off, all period
+groups shown, active list collapsed). Change a default there, not in
+`main.js` or `index.html`. Data locations and schemas belong to
+`src/data/`; Hebrew UI text belongs to `src/ui/strings.js`.
 
-## הערות נתונים
+## Natural extension points
 
-שנים לועזיות (שלילי = לפנה"ס), קואורדינטות WGS84. התאריכים והמיקומים מקורבים — ראה README של חבילת הנתונים לפירוט רמות הוודאות והמגבלות. 261 חוליות, 21 מקומות, 67 מעברי מקום בשרשרת. גאוני פומבדיתא מהאיי בר דוד (~890) ואילך מופיעים בבגדאד (השיוך לפומבדיתא מוסדי); `source_paragraph` הוא אינדקס 0-based בתוך `text[0]` של קובץ האגרת, והתצוגה בגימטריה היא של אותו אינדקס עצמו (למשל אינדקס 90 מוצג פסקה צ׳, לא צ״א); ‎-1 = שם החוליה אינו נזכר בפסקה באגרת (בוסתנאי, שמואל בר חפני, עוקבא, ישעיה, חזקיה, אבין הקדמון, אידי בר אבין הקדמון, כהנא האמצעי, רחומי הקדמון); `generation_order` הוא סדר רשימה, לא בהכרח כרונולוגיה; `successor` הוא הבא ברשימת האגרת בלבד; רשימת ראשי הגולה חלקית (פערים 508–~645, ~675–730, ורוב 834–917 — עוקבא ממלא רק את סופו; ישעיה יריב מקביל לדוד בן זכאי; חזקיה ~1038–1040).
+- **Historical basemap**: replace `style` in `src/config.js` with your own
+  vector style or other tiles. Note: the current basemap is OpenFreeMap
+  (free, no API key), and place labels use
+  `text-font: ["Noto Sans Regular"]` because that is the font its glyph
+  server knows — if you switch basemaps, adapt `text-font` in `src/main.js`
+  to the new provider's font, or the Hebrew labels will not render. The RTL
+  plugin loaded at the top of `src/main.js` is required for correct Hebrew
+  letter order.
+- **Curved arcs**: transitions are straight lines in the data; for curves,
+  compute intermediate points (for example with turf.js `bezierSpline`) in
+  the data layer before the presentation layer builds the source.
+- **Clustering**: add `cluster: true` to the tenures source when showing a
+  wide year range.
+- **Visual uncertainty**: `dateConfidence` and `locationConfidence` are
+  available on domain objects — for example opacity or a halo by confidence
+  level.
+- **Updating data**: replace the files under `data/` with a new version from
+  the data package. If the raw schema changes, update `src/data/parse.js`
+  and its tests; the presentation layer should not need changes.
 
-## נתוני ערים ואילוסטרציות
+## Data notes
 
-לחיצה על מקום במפה (נקודה או תווית), או על שורת חכם ברשימת הפעילים, פותחת כרטיס עיר בפאנל: אילוסטרציה, תקופה, שנות אכלוס יהודי, שנות מרכז תורה, תקציר, עובדות מפתח, רמת ביטחון ומקורות.
+CE years (negative = BCE), WGS84 coordinates. Dates and locations are
+approximate — see the data package README for confidence levels and limits.
+261 links, 21 places, 67 place transitions in the chain, 517 graph edges. Geonim of
+Pumbedita from Hai bar David (~890) onward appear in Baghdad (the Pumbedita
+affiliation is institutional); the source-paragraph index is 0-based; the
+generation order is list order, not necessarily chronology; the list of
+Exilarchs is partial (gaps 508–730, 834–917).
 
-- `data/cities.json` — אובייקט לפי `place_id` לכל 21 המקומות: שם, תקופה, `jewish_presence` (אכלוס יהודי עם הסתייגויות), `torah_center_years`, תקציר, עובדות, `confidence`, הערת אי־ודאות, נתיב אילוסטרציה וכיתוב, ומקורות.
-- `assets/cities/*.webp` — 17 אילוסטרציות ל־16 מקומות (ירושלים בשני מראות: ~50 ו־~400 לספירה). חמשת המקומות הלא־מזוהים (אמוציא, בי חתים, רוב, שלחי, נרש) בלי תמונה, עם סימון אי־ודאות בכרטיס.
-- האילוסטרציות נוצרו מבריפים היסטוריים־ארכאולוגיים ונבדקו לאנכרוניזמים בולטים, אבל הן שחזורים משוערים — במיוחד ערי בבל (נהרדעא, פומבדיתא, סורא), שאין להן שרידים מזוהים של הישיבה. הכיתוב בכרטיס מציין זאת. אין להציגן כתיעוד מדויק.
-- שנות האכלוס היהודי ושנות מרכז התורה מקורבות ומסויגות בטקסט עצמו; טווח הכהונות הידועות צר לעיתים מחיי התורה בפועל.
+## City data and illustrations
 
+Clicking a place on the map (point or label), or a sage row in the active
+list, opens a city card in the panel: illustration, period, years of Jewish
+settlement, years as a Torah center, summary, key facts, confidence level,
+and sources.
 
-## רשת רב–תלמיד
-
-`graph.html` — תרשים השתלשלות של 261 החוליות. ברירת המחדל היא
-תרשים DAG נקי: תקופה אחת פתוחה (תנאים), **שורות דור** (`generation_band`,
-קבוצת 30 שנה לפי תחילת פעילות) × **עמודות ישיבה** (`yeshiva_he`), כך
-שישיבות מקבילות נראות זו לצד זו; צמתים גדולים עם שם החכם בפנים.
-בממשק הראשי רק חיפוש וכפתורי תקופה (כולל "הכול" — כל החוליות באותן
-שורות דור). שאר האפשרויות (הפריסות הישנות, קשרי "הבא ברשימת האגרת",
-מסנן שנה) נמצאות מאחורי כפתור "אפשרויות נוספות". לחיצה על חכם מדגישה
-רב ותלמידים ופותחת כרטיס פשוט (כולל עיר, ישיבה וביטחון שיוכה, והערות
-החוליה — ובהן אב־בן, שרשום בהערות בלבד בלי סוג קשר ובלי שכבה בגרף).
-בלי ספריות חיצוניות (SVG עצמי).
-
-קווי הקשרים: רב **מפורש במקור** — קו מלא עם חץ; רב/קודם
-**נגזר מסדר רשימה** — מקווקו עם חץ; **לא הוברר** — קו־נקודה עם חץ;
-**הבא ברשימת האגרת** (`successor`) — מנוקד בלי חץ, כבוי כברירת מחדל;
-**זוג בני־דור** — קו סגול מלא בלי חץ; **יריבות** (`rival`, ישעיה מול
-דוד בן זכאי) — אדום מקווקו בלי חץ. מראה המקום והבחנת המקור
-(אגרת/רמב״ם/סדר הדורות) ב־`basis`/`source`/`source_ref` בנתונים.
-
-הנתונים ב־`data/graph.json`, נבנים מטבלאות `../iggeret-data/`:
-
-```sh
-python3 tools/build_graph.py
-```
-
-קשרי אב–בן רשומים בהערות החוליות בלבד (19 זוגות: 16 ודאיים ו־3
-בספק מפורש במקור), בלי סוג קשר ובלי שכבה בגרף.
-
-
-## שלב א — קישור עמוק, חיפוש, כניסה לעיר
-
-- קישור עמוק באותה צורה במפה ובתרשים: `?sage=<person_id>&place=<place_id>&year=<שנה>`. הכתובת מתעדכנת בבחירת חכם/עיר/שנה. הקישורים בין המפה לתרשים פשוטים (בלי העברת הקשר).
-- חיפוש חכם או עיר בתיבה אחת בפאנל המפה, וחיפוש חכם בתרשים — רשימת תוצאות מותאמת מתחת לתיבה (עד 8, לחיצה/מגע בוחר), לא datalist.
-- כרטיס עיר כולל "רבני העיר לדורותיהם" לפי תקופות; לחיצה על חכם פותחת את כרטיסו.
-- איורי ערים נטענים לפי דרישה בלבד: `data/city-images/<place>.js` לכל עיר, רק בפתיחת כרטיסה. הקובץ הישן `data/city-images.js` נשאר לתאימות ואינו נטען בפתיחה.
+- `data/cities.json` — an object keyed by `place_id` for all 21 places:
+  name, period, Jewish presence (with caveats), Torah-center years, summary,
+  key facts, confidence, uncertainty note, illustration path and caption,
+  and sources.
+- Illustrations are embedded as data URIs, one file per city under
+  `data/city-images/`, loaded only when that city card opens: 17
+  illustrations for 16 places (Jerusalem in two views, ~50 and ~400 CE).
+  `data/city-images.js` is a superseded stub kept because snapshot pushes
+  cannot delete files.
+  The five unidentified places have no image and show an uncertainty marker
+  on the card instead.
+- The illustrations were generated from historical-archaeological briefs and
+  checked for obvious anachronisms, but they are conjectural reconstructions
+  — especially the Babylonian cities (Nehardea, Pumbedita, Sura), whose
+  yeshivas have no identified remains. The card caption says so. Do not
+  present them as accurate documentation.
+- Jewish-settlement and Torah-center years are approximate and caveated in
+  the text itself; tenure ranges in the dataset are sometimes narrower than
+  the actual span of Torah life.

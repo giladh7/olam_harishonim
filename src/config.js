@@ -1,27 +1,58 @@
-// הגדרות מרכזיות — כאן משנים צבעים, תקופות ומקורות נתונים.
-window.CONFIG = {
-  // מפת רקע: OpenFreeMap, חינמי ובלי מפתח API. סגנונות נוספים: liberty / bright.
+// Presentation configuration: the single place for every tunable
+// front-end setting. To change how the site looks or what it shows by
+// default, edit this file only — main.js reads everything from here.
+//
+// What does NOT belong here:
+// - data file locations and raw schemas (src/data/ owns those),
+// - period-group membership (src/data/groups.js),
+// - Hebrew UI text (src/ui/strings.js).
+
+export const CONFIG = {
+  // --- Map ---
+  // Basemap: OpenFreeMap, free and no API key. Other styles: liberty / bright.
   style: "https://tiles.openfreemap.org/styles/positron",
-  center: [40.5, 33.2], // בין ארץ ישראל לבבל
+  center: [40.5, 33.2], // between the Land of Israel and Babylonia
   zoom: 5.2,
-  data: {
-    places: "data/places.geojson",
-    tenures: "data/tenures.geojson",
-    transitions: "data/transitions.geojson",
-    cities: "data/cities.json",
+
+  // --- Period-group colors (the side legend and the map points) ---
+  groupColors: {
+    tannaim: "#b7791f",
+    amoraim: "#315f9e",
+    "savoraim-geonim": "#a03d63",
   },
-  // חייב להתאים ל־periods.csv בחבילת הנתונים
-  periods: [
-    { name_he: "תנאים", color: "#b7791f" },
-    { name_he: "אמוראי ארץ ישראל", color: "#2e7d6b" },
-    { name_he: "אמוראי בבל", color: "#315f9e" },
-    { name_he: "סבוראים", color: "#7a5aa6" },
-    { name_he: "ראשי גולה", color: "#8a4b2a" },
-    { name_he: "גאוני סורא", color: "#1f7a8c" },
-    { name_he: "גאוני פומבדיתא", color: "#a03d63" },
-  ],
+  fallbackGroupColor: "#666666",
+
+  // --- Timeline ---
   yearMin: -60,
-  yearMax: 1040,
-  playStepYears: 4, // שנים לכל פעימת הפעלה
+  yearMax: 1038,
+  // The slider drags a window of this many years, not a single year.
+  // The slider value is the window start.
+  windowSizeYears: 100,
+  defaultWindowStart: 150,
+  playStepYears: 5, // window years per autoplay tick
   playIntervalMs: 120,
+
+  // --- Search and selection ---
+  searchMaxResults: 8,
+  selectedZoom: 7,
+
+  // --- Graph page defaults ---
+  graph: {
+    layout: "dag", // clean DAG, one period open
+    showSuccessorEdges: false, // next-in-list edges off by default
+    showLabels: true, // sage names in the older layouts
+    yearMax: 1040,
+  },
+
+  // --- Defaults ---
+  // Initial state of everything the settings section can change.
+  // The settings UI starts from these values; changing a default here
+  // changes the site for every visitor.
+  defaults: {
+    showPlaceLabels: true, // place names on the map
+    showTransitionArcs: false, // arcs between successive centers
+    // Period groups shown on the map (ids from src/data/groups.js).
+    periodGroups: ["tannaim", "amoraim", "savoraim-geonim"],
+    activeListOpen: false, // active-sages list starts collapsed
+  },
 };

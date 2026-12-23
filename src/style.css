@@ -5,7 +5,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 #panel {
   position: fixed; top: 12px; inset-inline-start: 12px; width: 300px;
   max-height: calc(100vh - 24px); overflow-y: auto;
-  background: rgba(255,255,255,.95); border-radius: 12px;
+  background: rgba(255,255,255,.98); border-radius: 12px;
   box-shadow: 0 4px 24px rgba(0,0,0,.25); padding: 16px; z-index: 2;
 }
 #panel h1 { margin: 0; font-size: 20px; }
@@ -29,13 +29,12 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 #active-list li { padding: 5px 4px; border-bottom: 1px solid #eee; cursor: pointer; }
 #active-list li:hover { background: #f2f6fb; }
 #active-list .years { color: #888; font-size: 11px; }
-.note { font-size: 11px; color: #888; margin-top: 14px; }
 
 @media (max-width: 640px) {
   #panel { width: calc(100vw - 24px); max-height: 46vh; }
 }
 
-/* כרטיס עיר */
+/* City card */
 #city-card {
   position: relative; margin-top: 16px; padding-top: 4px;
   border-top: 2px solid #315f9e; font-size: 13px; line-height: 1.5;
@@ -57,26 +56,97 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 .city-sources { font-size: 11px; }
 .city-sources a { color: #315f9e; }
 
-/* חיפוש חכם או עיר */
+/* Bottom-left stack: settings card, legend, settings button.
+   Keeps the panel small, especially on phones. */
+#side-controls {
+  position: fixed; left: 12px; bottom: 34px; z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  direction: ltr; /* stack aligns to the left edge; cards stay RTL inside */
+}
+#side-controls > * { direction: rtl; }
+#settings { max-width: 230px; }
+#legend, #settings, #settings-toggle {
+  background: rgba(255,255,255,.92); border-radius: 12px;
+  box-shadow: 0 2px 14px rgba(0,0,0,.18);
+  padding: 10px 12px; font-size: 13px; color: #444;
+}
+#legend { display: flex; flex-direction: column; gap: 8px; }
+.legend-item { display: inline-flex; align-items: center; }
+.legend-item .dot { margin-inline-end: 4px; }
+
+/* Collapsible active-sages list, closed by default. */
+#active-toggle {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; margin-top: 14px; padding: 8px 2px;
+  background: none; border: 0; border-top: 1px solid #e3e8ef;
+  font-size: 14px; font-weight: 700; color: #222; cursor: pointer;
+  text-align: start;
+}
+#active-toggle .chevron { transition: transform .15s; color: #667; }
+#active-toggle.open .chevron { transform: rotate(180deg); }
+#active-list { max-height: 38vh; overflow-y: auto; }
+.years { white-space: nowrap; }
+
+#settings-toggle { border: 0; cursor: pointer; color: #334; }
+#settings label { font-size: 13px; }
+
+/* Timeline slider with a highlighted 100-year window band. The band
+   gradient itself is painted from JS (paintWindowBand in main.js). */
+#year {
+  -webkit-appearance: none; appearance: none;
+  height: 6px; border-radius: 3px; background: #d8dee6; cursor: pointer;
+}
+#year::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; border: 2px solid #315f9e;
+  box-shadow: 0 1px 4px rgba(0,0,0,.3);
+}
+#year::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 2px solid #315f9e;
+  box-shadow: 0 1px 4px rgba(0,0,0,.3);
+}
+
+#panel { overflow-x: hidden; }
+#city-card img { max-width: 100%; height: auto; }
+#city-card { overflow-wrap: break-word; }
+
+@media (max-width: 640px) {
+  /* Keep zoom controls clear of the full-width panel. */
+  .maplibregl-ctrl-top-left { top: auto; bottom: 210px; }
+  /* City card as a bottom sheet: map stays visible above it. */
+  #city-card {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 3;
+    max-height: 55vh; overflow-y: auto;
+    background: #fff; border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 24px rgba(0,0,0,.3);
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    margin-top: 0; border-top: 0;
+  }
+}
+
+/* Sage/city search: touch-friendly result list under the input. */
 .search-wrap { position: relative; margin: 2px 0 12px; }
 #search {
   width: 100%; padding: 8px 10px; font-size: 16px;
   border: 1px solid #d8d2c2; border-radius: 8px; background: #fff;
 }
 #search-results {
-  position: absolute; top: calc(100% + 4px); inset-inline: 0; z-index: 5;
+  position: absolute; inset-inline: 0; top: calc(100% + 4px); z-index: 5;
   background: #fff; border: 1px solid #d8d2c2; border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.18); max-height: 320px; overflow-y: auto;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18); overflow: hidden;
 }
-.search-result {
+#search-results button {
   display: block; width: 100%; text-align: start; font: inherit; font-size: 14px;
   background: none; border: 0; border-bottom: 1px solid #f0ece0;
   padding: 10px; cursor: pointer;
 }
-.search-result:last-child { border-bottom: 0; }
-.search-result:hover, .search-result:active { background: #f2f6fb; }
-.search-sub { color: #888; font-size: 12px; }
-/* רבני העיר לדורותיהם, מתוך כרטיס העיר */
+#search-results button:last-child { border-bottom: 0; }
+#search-results button:hover, #search-results button:focus { background: #f2f6fb; }
+#search-results .years { color: #888; font-size: 12px; }
+
+/* Sages of the city across the generations, at the city card bottom. */
 .city-sages { margin-top: 12px; border-top: 1px solid #e3ded2; padding-top: 8px; }
 .city-sages summary { cursor: pointer; font-weight: 700; color: #315f9e; padding: 4px 0; }
 .city-sages-period { margin: 12px 0 4px; font-size: 13px; color: #555; }

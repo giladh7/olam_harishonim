@@ -1,325 +1,345 @@
-/* שלד MapLibre למפת הדורות.
-   שלוש שכבות נתונים: places (נקודות), tenures (חכמים פעילים), transitions (קשתות מעבר).
-   הסינון לפי שנה ותקופה נעשה בביטויי filter של MapLibre — בלי לטעון נתונים מחדש. */
+// Presentation layer: MapLibre map, panel, timeline, popups, city card.
+//
+// This file consumes only normalized domain objects from the data layer
+// (src/data/). It never fetches or parses raw data files and never
+// references raw schema fields. Hebrew text comes from src/ui/strings.js
+// and from data values on the domain objects.
 
-// מספר פסקה בתצוגה עברית בגימטריה: 44 -> מ"ד, 15 -> ט"ו, 16 -> ט"ז
-function gematria(n) {
-  n = parseInt(n, 10);
-  if (!(n > 0)) return String(n);
-  const ones = "אבגדהוזחט", tens = "יכלמנסעפצ", hund = {100:"ק",200:"ר",300:"ש",400:"ת"};
-  let out = "";
-  while (n >= 400) { out += "ת"; n -= 400; }
-  if (n >= 100) { out += hund[Math.floor(n/100)*100]; n %= 100; }
-  if (n === 15) out += "טו";
-  else if (n === 16) out += "טז";
-  else {
-    if (n >= 10) { out += tens[Math.floor(n/10)-1]; n %= 10; }
-    if (n) out += ones[n-1];
-  }
-  return out.length === 1 ? out + "׳" : out.slice(0,-1) + '"' + out.slice(-1);
+import { CONFIG } from "./config.js?v=8";
+import { loadDataset, loadCityImage } from "./data/load.js?v=8";
+import { illustrationStems } from "./data/parse.js?v=8";
+import { PERIOD_GROUPS } from "./data/groups.js?v=8";
+import { tenuresInWindow, indexById, searchDataset, citySages } from "./data/queries.js?v=8";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=8";
+import { escapeHtml } from "./ui/html.js?v=8";
+import { activeListHtml } from "./ui/active-list.js?v=8";
+import { cityCardHtml } from "./ui/city-card.js?v=8";
+
+const state = {
+  windowStart: CONFIG.defaultWindowStart,
+  groupIds: new Set(CONFIG.defaults.periodGroups),
+  playing: false,
+  timer: null,
+  dataset: null,
+  selectedSageId: null,
+  selectedPlaceId: null,
+  popup: null,
+};
+
+// Deep link: ?sage=<person id>&place=<place id>&year=<year>. The same
+// form works on the graph page. Links between the two pages stay plain.
+const urlParams = new URLSearchParams(location.search);
+function syncUrl() {
+  const q = new URLSearchParams();
+  if (state.selectedSageId) q.set("sage", state.selectedSageId);
+  if (state.selectedPlaceId) q.set("place", state.selectedPlaceId);
+  q.set("year", state.windowStart);
+  history.replaceState(null, "", "?" + q.toString());
+}
+function clampWindowStart(year) {
+  return Math.max(CONFIG.yearMin,
+    Math.min(CONFIG.yearMax - CONFIG.windowSizeYears, year));
 }
 
-(async function () {
-  const cfg = window.CONFIG;
-  const params = new URLSearchParams(location.search);
-  const state = {
-    year: Math.max(cfg.yearMin, Math.min(cfg.yearMax, parseInt(params.get("year"), 10) || 200)),
-    selectedSage: null,
-    selectedPlace: null,
-    popup: null,
-    periods: new Set(cfg.periods.map((p) => p.name_he)),
-    playing: false,
-    timer: null,
-    tenures: [],
-    cities: {},
+function groupColor(groupId) {
+  return CONFIG.groupColors[groupId] || CONFIG.fallbackGroupColor;
+}
+
+function windowEnd() {
+  return state.windowStart + CONFIG.windowSizeYears;
+}
+
+// MapLibre sources are derived from domain objects. Feature properties stay
+// minimal and English-named: ids for lookups, plus the fields the filter
+// and label expressions need. Full objects are looked up by id on click.
+function placesSource(places) {
+  return {
+    type: "FeatureCollection",
+    features: places.map((place) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: place.coordinates },
+      properties: { placeId: place.id, nameHe: place.nameHe },
+    })),
   };
+}
 
-  // קישור עמוק: ?sage=person_id&place=place_id&year=YYYY — אותה צורה במפה ובתרשים
-  function syncUrl() {
-    const q = new URLSearchParams();
-    if (state.selectedSage) q.set("sage", state.selectedSage);
-    if (state.selectedPlace) q.set("place", state.selectedPlace);
-    q.set("year", state.year);
-    history.replaceState(null, "", "?" + q.toString());
-  }
-  const normName = (s) => String(s || "").replace(/[״׳"'`]/g, "").replace(/\s+/g, " ").trim();
+function tenuresSource(tenures) {
+  return {
+    type: "FeatureCollection",
+    features: tenures.map((tenure) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: tenure.coordinates },
+      properties: {
+        tenureId: tenure.id,
+        groupId: tenure.groupId,
+        startYear: tenure.startYear,
+        endYear: tenure.endYear,
+        dateConfidence: tenure.dateConfidence,
+      },
+    })),
+  };
+}
 
-  // תוויות בעברית/ערבית דורשות תוסף RTL (בגרסאות MapLibre שלפני 6.9)
+function transitionsSource(transitions) {
+  return {
+    type: "FeatureCollection",
+    features: transitions.map((transition) => ({
+      type: "Feature",
+      geometry: { type: "LineString", coordinates: transition.coordinates },
+      properties: {
+        transitionId: transition.id,
+        groupId: transition.groupId,
+        fromStartYear: transition.fromStartYear,
+        toEndYear: transition.toEndYear,
+      },
+    })),
+  };
+}
+
+async function init() {
+  // Hebrew/Arabic labels require the RTL text plugin (MapLibre before 6.9).
+  // It is vendored in the project (vendor/) so Hebrew rendering does not
+  // depend on an external CDN. Wait for it before creating the map,
+  // otherwise labels are shaped in reverse.
   try {
     if (maplibregl.getRTLTextPluginStatus?.() === "unavailable") {
-      // ממתינים שהתוסף ייטען לפני יצירת המפה, אחרת התוויות נוצרות הפוכות
-      // התוסף נמצא בתוך הפרויקט (vendor/) — העברית לא תלויה בשרת חיצוני (CDN)
       await maplibregl.setRTLTextPlugin("vendor/mapbox-gl-rtl-text.js", false);
     }
   } catch (e) { console.warn("RTL text plugin failed to load", e); }
 
   const map = new maplibregl.Map({
     container: "map",
-    style: cfg.style,
-    center: cfg.center,
-    zoom: cfg.zoom,
+    style: CONFIG.style,
+    center: CONFIG.center,
+    zoom: CONFIG.zoom,
   });
   map.addControl(new maplibregl.NavigationControl(), "top-left");
   map.addControl(new maplibregl.ScaleControl(), "bottom-left");
 
-  const periodColor = [
-    "match", ["get", "period_he"],
-    ...cfg.periods.flatMap((p) => [p.name_he, p.color]),
-    "#666666",
-  ];
+  const datasetPromise = loadDataset();
 
-  function yearFilter() {
-    return ["all",
-      ["<=", ["get", "year_start_ce"], state.year],
-      [">=", ["get", "year_end_ce"], state.year],
+  function groupColorExpression() {
+    return [
+      "match", ["get", "groupId"],
+      ...PERIOD_GROUPS.flatMap((group) => [group.id, groupColor(group.id)]),
+      CONFIG.fallbackGroupColor,
     ];
   }
-  function periodFilter() {
-    return ["in", ["get", "period_he"], ["literal", [...state.periods]]];
+
+  // A tenure shows when it overlaps the selected year window.
+  function windowFilter() {
+    return ["all",
+      ["<=", ["get", "startYear"], windowEnd()],
+      [">=", ["get", "endYear"], state.windowStart],
+    ];
+  }
+  function groupFilter() {
+    return ["in", ["get", "groupId"], ["literal", [...state.groupIds]]];
   }
   function applyFilters() {
-    if (!map.getLayer("tenures")) return;
-    map.setFilter("tenures", ["all", yearFilter(), periodFilter()]);
-    // מעבר מוצג כשהשנה בתוך חלון המעבר (מהתחלת הקודם ועד סוף הממשיך)
-    if (map.getLayer("transitions")) map.setFilter("transitions", ["all",
-      ["<=", ["get", "from_year_start_ce"], state.year],
-      [">=", ["get", "to_year_end_ce"], state.year],
-      periodFilter(),
-    ]);
     renderActiveList();
-  }
-  function escHtml(t) {
-    return String(t ?? "").replace(/[&<>"']/g, (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
-
-  function fmtYear(y) {
-    return y < 0 ? `${-y} לפנה״ס` : `שנת ${y}`;
+    if (!map.getLayer("tenures")) return;
+    map.setFilter("tenures", ["all", windowFilter(), groupFilter()]);
+    // A transition shows when its span overlaps the selected window.
+    map.setFilter("transitions", ["all",
+      ["<=", ["get", "fromStartYear"], windowEnd()],
+      [">=", ["get", "toEndYear"], state.windowStart],
+      groupFilter(),
+    ]);
   }
 
   function renderActiveList() {
-    const active = state.tenures
-      .filter((f) => {
-        const p = f.properties;
-        return p.year_start_ce <= state.year && p.year_end_ce >= state.year
-          && state.periods.has(p.period_he);
-      })
-      .sort((a, b) => a.properties.generation_order - b.properties.generation_order);
-    document.getElementById("year-label").textContent = fmtYear(state.year);
-    document.getElementById("active-label").textContent =
-      `${active.length} חכמים פעילים`;
-    document.getElementById("active-list").innerHTML = active.map((f) => {
-      const p = f.properties;
-      const color = cfg.periods.find((x) => x.name_he === p.period_he)?.color || "#666";
-      return `<li data-lon="${escHtml(f.geometry.coordinates[0])}" data-lat="${escHtml(f.geometry.coordinates[1])}" data-place="${escHtml(p.place_id || "")}" data-sage="${escHtml(p.person_id || "")}">
-        <span class="dot" style="background:${escHtml(color)}"></span>
-        <b>${escHtml(p.name_he)}</b> · ${escHtml(p.role_he)} · ${escHtml(p.place_he)}
-        <span class="years">${escHtml(p.year_start_ce)}–${escHtml(p.year_end_ce)}</span></li>`;
-    }).join("");
+    if (!state.dataset) return;
+    const active = tenuresInWindow(
+      state.dataset.tenures, state.windowStart, windowEnd(), state.groupIds);
+    document.getElementById("year-label").textContent =
+      formatYearRange(state.windowStart, windowEnd());
+    document.getElementById("active-label").textContent = activeCountLabel(active.length);
+    document.getElementById("active-toggle-label").textContent = activeCountLabel(active.length);
+    document.getElementById("active-list").innerHTML = activeListHtml(active, groupColor);
     document.querySelectorAll("#active-list li").forEach((li) => {
       li.addEventListener("click", () => selectSage(li.dataset.sage, true));
     });
   }
 
-
-  // --- כרטיס עיר: אילוסטרציה + פרטים מ־data/cities.json ---
-  function esc(t) {
-    return String(t ?? "").replace(/[&<>"']/g, (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
-  const imageLoads = {};
-  function loadCityImage(key) {
-    // איור עיר נטען רק כשפותחים את כרטיס העיר, ורק האיור של אותה עיר
-    if ((window.CITY_IMAGES || {})[key]) return Promise.resolve(window.CITY_IMAGES[key]);
-    if (!imageLoads[key]) imageLoads[key] = new Promise((resolve) => {
-      const s = document.createElement("script");
-      s.src = "data/city-images/" + key + ".js";
-      s.onload = () => resolve((window.CITY_IMAGES || {})[key] || "");
-      s.onerror = () => resolve("");
-      document.head.appendChild(s);
-    });
-    return imageLoads[key];
-  }
-  function citySagesHtml(placeId) {
-    const sages = state.tenures.map((f) => f.properties)
-      .filter((p) => p.place_id === placeId)
-      .sort((a, b) => a.year_start_ce - b.year_start_ce || a.generation_order - b.generation_order);
-    if (!sages.length) return "";
-    let html = "", last = null;
-    for (const p of sages) {
-      if (p.period_he !== last) { html += `<h3 class="city-sages-period">${esc(p.period_he)}</h3>`; last = p.period_he; }
-      const color = cfg.periods.find((x) => x.name_he === p.period_he)?.color || "#666";
-      html += `<button type="button" class="city-sage" data-sage="${esc(p.person_id)}">
-        <span class="dot" style="background:${esc(color)}"></span><b>${esc(p.name_he)}</b>
-        <span class="years">${esc(p.year_start_ce)}–${esc(p.year_end_ce)}</span><br>
-        <span class="city-sage-role">${esc(p.role_he || "")}</span></button>`;
-    }
-    return `<details class="city-sages"><summary>רבני העיר לדורותיהם (${sages.length})</summary>${html}</details>`;
-  }
-  function openCityCard(placeId) {
-    const c = state.cities[placeId];
-    const el = document.getElementById("city-card");
-    if (!c || !el) return;
-    state.selectedPlace = placeId;
-    const imgs = c.illustration == null ? []
-      : Array.isArray(c.illustration) ? c.illustration : [c.illustration];
-    const caps = Array.isArray(c.illustration_caption_he)
-      ? c.illustration_caption_he : [c.illustration_caption_he || ""];
-    const confHe = { high: "ביטחון גבוה", medium: "ביטחון בינוני", low: "ביטחון נמוך" }[c.confidence] || "";
-    el.innerHTML = `
-      <button id="city-close" type="button" aria-label="סגור כרטיס עיר">✕</button>
-      <h2>${esc(c.name_he)}</h2>
-      <div class="city-period">${esc(c.period_label || "")}</div>
-      ${imgs.map((src, i) => `<figure><img data-city-img="${esc(src.split("/").pop().replace(/\.[^.]+$/, ""))}" alt="אילוסטרציה של ${esc(c.name_he)}" loading="lazy" hidden />
-        <figcaption>${esc(caps[i] || "")}</figcaption></figure>`).join("")}
-      ${imgs.length === 0 ? `<p class="city-noimg">אין אילוסטרציה — המקום לא מזוהה בוודאות.</p>` : ""}
-      <dl>
-        <dt>אכלוס יהודי</dt><dd>${esc(c.jewish_presence || "")}</dd>
-        <dt>מרכז תורה</dt><dd>${esc(c.torah_center_years || "")}</dd>
-      </dl>
-      <p>${esc(c.summary_he || "")}</p>
-      <ul>${(c.key_facts || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-      <p class="city-uncertainty">${esc(confHe)}${c.uncertainty_note ? " · " + esc(c.uncertainty_note) : ""}</p>
-      ${(c.sources || []).length ? `<p class="city-sources">מקורות: ${c.sources.map((u, i) =>
-        `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ")}</p>` : ""}
-      ${citySagesHtml(placeId)}`;
-    el.hidden = false;
-    el.querySelectorAll("img[data-city-img]").forEach((img) => {
-      loadCityImage(img.dataset.cityImg).then((src) => {
-        if (src && state.selectedPlace === placeId) { img.src = src; img.hidden = false; }
+  const cityImageCache = new Map();
+  function ensureCityImages(city) {
+    // Each illustration loads only when its own city card opens.
+    return Promise.all(illustrationStems(city).map((stem) => {
+      if (!cityImageCache.has(stem)) {
+        cityImageCache.set(stem, loadCityImage(stem)
+          .catch((error) => {
+            console.warn("city image failed to load", error);
+            return "";
+          }));
+      }
+      return cityImageCache.get(stem).then((src) => {
+        const image = city.illustrations.find(
+          (candidate) => candidate.path.includes(stem));
+        if (src && image) image.src = src;
       });
-    });
-    el.querySelectorAll(".city-sage").forEach((b) =>
-      b.addEventListener("click", () => selectSage(b.dataset.sage, true)));
+    }));
+  }
+
+  async function openCityCard(placeId) {
+    const city = state.dataset?.cities[placeId];
+    const el = document.getElementById("city-card");
+    if (!city || !el) return;
+    state.selectedPlaceId = placeId;
+    await ensureCityImages(city);
+    if (state.selectedPlaceId !== placeId) return;
+    el.innerHTML = cityCardHtml(
+      city, citySages(state.dataset.tenures, placeId), groupColor);
+    el.hidden = false;
     el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    el.querySelectorAll(".city-sage").forEach((button) =>
+      button.addEventListener("click", () => selectSage(button.dataset.sage, true)));
     document.getElementById("city-close").addEventListener("click", () => {
-      el.hidden = true; state.selectedPlace = null; syncUrl();
+      el.hidden = true;
+      if (state.selectedPlaceId === placeId) state.selectedPlaceId = null;
+      syncUrl();
     });
     syncUrl();
   }
 
-  function sagePopup(p, lngLat) {
+  function sagePopup(tenure) {
     if (state.popup) state.popup.remove();
+    const source = tenure.sourceParagraph >= 0 && tenure.sourceParagraphHe
+      ? iggeretSourceLabel(tenure.sourceParagraphHe)
+      : STRINGS.notFromIggeret;
     state.popup = new maplibregl.Popup({ offset: 10 })
-      .setLngLat(lngLat)
-      .setHTML(`<div dir="rtl"><b>${escHtml(p.name_he)}</b><br>
-        ${escHtml(p.period_he)} · ${escHtml(p.role_he)}<br>${escHtml(p.place_he)}, ${escHtml(p.year_start_ce)}–${escHtml(p.year_end_ce)}<br>
-        <small>${escHtml(p.notes || "")}</small><br>
-        <small>${+p.source_paragraph >= 0 ? `מקור: אגרת רב שרירא, פסקה ${escHtml(p.source_paragraph_he || gematria(p.source_paragraph))}` : "מקור: לא מהאגרת (ראה הערה)"}</small></div>`)
+      .setLngLat(tenure.coordinates)
+      .setHTML(`<div dir="rtl"><b>${escapeHtml(tenure.nameHe)}</b><br>
+        ${escapeHtml(tenure.periodLabelHe)} · ${escapeHtml(tenure.roleHe)}<br>${escapeHtml(tenure.placeLabelHe)}, ${tenure.startYear}–${tenure.endYear}<br>
+        <small>${escapeHtml(tenure.notes || "")}</small><br>
+        <small>${escapeHtml(source)}</small></div>`)
       .addTo(map);
     state.popup.on("close", () => {
-      if (state.selectedSage === p.person_id) { state.selectedSage = null; syncUrl(); }
+      if (state.selectedSageId === tenure.personId) {
+        state.selectedSageId = null;
+        syncUrl();
+      }
     });
   }
+
   function selectSage(personId, fly = false) {
-    const f = state.tenures.find((x) => x.properties.person_id === personId);
-    if (!f) return false;
-    const p = f.properties;
-    state.selectedSage = personId;
-    state.selectedPlace = p.place_id || null;
-    if (state.year < p.year_start_ce || state.year > p.year_end_ce) {
-      state.year = Math.max(cfg.yearMin, Math.min(cfg.yearMax, p.year_start_ce));
-      document.getElementById("year").value = state.year;
+    const tenure = state.dataset?.tenures.find((t) => t.personId === personId);
+    if (!tenure) return false;
+    state.selectedSageId = personId;
+    state.selectedPlaceId = tenure.placeId || null;
+    if (tenure.startYear < state.windowStart
+        || tenure.endYear > state.windowStart + CONFIG.windowSizeYears) {
+      state.windowStart = clampWindowStart(tenure.startYear);
+      yearInput.value = state.windowStart;
+      paintWindowBand();
     }
-    if (!state.periods.has(p.period_he)) {
-      state.periods.add(p.period_he);
-      document.querySelectorAll("#periods input").forEach((cb) => {
-        if (cb.value === p.period_he) cb.checked = true;
+    if (!state.groupIds.has(tenure.groupId)) {
+      state.groupIds.add(tenure.groupId);
+      document.querySelectorAll("#settings-periods input").forEach((cb) => {
+        if (cb.value === tenure.groupId) cb.checked = true;
       });
     }
     applyFilters();
-    if (fly) map.flyTo({ center: f.geometry.coordinates, zoom: Math.max(map.getZoom(), 7) });
-    sagePopup(p, f.geometry.coordinates);
+    if (fly) {
+      map.flyTo({
+        center: tenure.coordinates,
+        zoom: Math.max(map.getZoom(), CONFIG.selectedZoom),
+      });
+    }
+    sagePopup(tenure);
     syncUrl();
     return true;
   }
-  function goToPlace(placeId, fly = true) {
-    const f = state.tenures.find((x) => x.properties.place_id === placeId);
-    state.selectedSage = null;
-    if (fly && f) map.flyTo({ center: f.geometry.coordinates, zoom: Math.max(map.getZoom(), 7) });
+
+  function goToPlace(placeId) {
+    const tenure = state.dataset.tenures.find((t) => t.placeId === placeId);
+    state.selectedSageId = null;
+    if (tenure) {
+      map.flyTo({
+        center: tenure.coordinates,
+        zoom: Math.max(map.getZoom(), CONFIG.selectedZoom),
+      });
+    }
     openCityCard(placeId);
   }
+
+  // Touch-friendly search: typing shows a result list under the input;
+  // tapping a result selects it. (A datalist does not work reliably on
+  // phones, especially in in-app browsers.)
   function buildSearch() {
-    // רשימת תוצאות מותאמת (לא datalist — לא אמין במגע בטלפון):
-    // הקלדה מציגה עד 8 תוצאות מתחת לתיבה, לחיצה/מגע בוחר.
     const input = document.getElementById("search");
-    const box = document.getElementById("search-results");
-    const items = [];
-    state.tenures.map((f) => f.properties)
-      .sort((a, b) => a.name_he.localeCompare(b.name_he, "he"))
-      .forEach((p) => items.push({
-        name: p.name_he,
-        sub: `${p.place_he}, ${p.year_start_ce}–${p.year_end_ce}`,
-        action: () => selectSage(p.person_id, true),
-      }));
-    Object.entries(state.cities)
-      .sort((a, b) => a[1].name_he.localeCompare(b[1].name_he, "he"))
-      .forEach(([id, c]) => items.push({
-        name: c.name_he, sub: "עיר", action: () => goToPlace(id),
-      }));
-    const matches = (q) => items
-      .map((it) => {
-        const n = normName(it.name);
-        const rank = n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : -1;
-        return { it, rank };
-      })
-      .filter((x) => x.rank >= 0)
-      .sort((a, b) => a.rank - b.rank || a.it.name.localeCompare(b.it.name, "he"))
-      .slice(0, 8)
-      .map((x) => x.it);
-    const hide = () => { box.hidden = true; box.innerHTML = ""; };
-    const choose = (it) => { input.value = it.name; hide(); input.blur(); it.action(); };
-    const render = () => {
-      const q = normName(input.value);
-      if (!q) { hide(); return; }
-      const found = matches(q);
-      if (!found.length) { hide(); return; }
-      box.innerHTML = "";
-      found.forEach((it) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "search-result";
-        b.setAttribute("role", "option");
-        b.innerHTML = `<b>${escHtml(it.name)}</b> <span class="search-sub">${escHtml(it.sub)}</span>`;
-        b.addEventListener("pointerdown", (e) => { e.preventDefault(); choose(it); });
-        box.appendChild(b);
-      });
-      box.hidden = false;
+    const results = document.getElementById("search-results");
+    if (!input || !results) return;
+    let current = [];
+    const hide = () => { results.hidden = true; };
+    const choose = (result) => {
+      hide();
+      input.blur();
+      if (!result) return;
+      if (result.kind === "sage") selectSage(result.tenure.personId, true);
+      else goToPlace(result.city.placeId);
     };
-    input.addEventListener("input", render);
-    input.addEventListener("focus", render);
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        const found = matches(normName(input.value));
-        if (found.length) { e.preventDefault(); choose(found[0]); }
-      } else if (e.key === "Escape") hide();
+    input.addEventListener("input", () => {
+      current = searchDataset(state.dataset, input.value, CONFIG.searchMaxResults);
+      if (!current.length) { hide(); return; }
+      results.innerHTML = current.map((result, i) => result.kind === "sage"
+        ? `<button type="button" role="option" data-i="${i}"><b>${escapeHtml(result.tenure.nameHe)}</b> · ${escapeHtml(result.tenure.placeLabelHe)} <span class="years">${result.tenure.startYear}–${result.tenure.endYear}</span></button>`
+        : `<button type="button" role="option" data-i="${i}"><b>${escapeHtml(result.city.nameHe)}</b></button>`).join("");
+      results.hidden = false;
+      results.querySelectorAll("button").forEach((button) =>
+        button.addEventListener("pointerdown", (event) => {
+          event.preventDefault();
+          choose(current[+button.dataset.i]);
+        }));
     });
-    document.addEventListener("pointerdown", (e) => {
-      if (!box.hidden && !e.target.closest(".search-wrap")) hide();
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") choose(current[0]);
+      if (event.key === "Escape") hide();
     });
+    input.addEventListener("blur", () => setTimeout(hide, 150));
   }
 
+  datasetPromise.then((dataset) => {
+    state.dataset = dataset;
+    const yearParam = parseInt(urlParams.get("year"), 10);
+    if (!Number.isNaN(yearParam)) {
+      state.windowStart = clampWindowStart(yearParam);
+      yearInput.value = state.windowStart;
+      paintWindowBand();
+    }
+    renderActiveList();
+    buildSearch();
+    const sageParam = urlParams.get("sage");
+    const placeParam = urlParams.get("place");
+    if (sageParam && selectSage(sageParam, true)) { /* sage opened */ }
+    else if (placeParam && dataset.cities[placeParam]) goToPlace(placeParam);
+    else syncUrl();
+  }).catch((error) => console.warn("dataset failed to load", error));
+
   map.on("load", async () => {
-    const tenures = await (await fetch(cfg.data.tenures)).json();
-    state.tenures = tenures.features;
-    try { state.cities = await (await fetch(cfg.data.cities)).json(); }
-    catch (e) { console.warn("cities.json failed to load", e); }
+    const dataset = await datasetPromise;
+    state.dataset = dataset;
+    const tenuresById = indexById(dataset.tenures);
+    const placesById = indexById(dataset.places);
+    const colorExpression = groupColorExpression();
 
-    map.addSource("places", { type: "geojson", data: cfg.data.places });
-    map.addSource("tenures", { type: "geojson", data: tenures });
-    map.addSource("transitions", { type: "geojson", data: cfg.data.transitions });
+    map.addSource("places", { type: "geojson", data: placesSource(dataset.places) });
+    map.addSource("tenures", { type: "geojson", data: tenuresSource(dataset.tenures) });
+    map.addSource("transitions", { type: "geojson", data: transitionsSource(dataset.transitions) });
 
-    // קשתות מעבר בין מרכזים (מתחת לנקודות)
+    // Transition arcs between centers (below the points).
     map.addLayer({
       id: "transitions", type: "line", source: "transitions",
+      layout: { visibility: CONFIG.defaults.showTransitionArcs ? "visible" : "none" },
       paint: {
-        "line-color": periodColor, "line-width": 1.6,
+        "line-color": colorExpression, "line-width": 1.6,
         "line-opacity": 0.55, "line-dasharray": [2, 1.5],
       },
     });
-    // מקומות: נקודה קבועה + תווית
+    // Places: fixed point plus label.
     map.addLayer({
       id: "places", type: "circle", source: "places",
+      layout: { visibility: CONFIG.defaults.showPlaceLabels ? "visible" : "none" },
       paint: {
         "circle-radius": 3, "circle-color": "#ffffff",
         "circle-stroke-color": "#444444", "circle-stroke-width": 1.2,
@@ -328,35 +348,40 @@ function gematria(n) {
     map.addLayer({
       id: "place-labels", type: "symbol", source: "places",
       layout: {
-        "text-field": ["get", "name_he"], "text-size": 13,
-        // חייב להיות גופן ששרת ה־glyphs של מפת הרקע מכיר (OpenFreeMap: Noto Sans),
-        // אחרת התוויות לא נטענות. ברירת המחדל של MapLibre היא Open Sans.
+        visibility: CONFIG.defaults.showPlaceLabels ? "visible" : "none",
+        "text-field": ["get", "nameHe"], "text-size": 13,
+        // Must be a font the basemap glyph server knows (OpenFreeMap:
+        // Noto Sans), otherwise labels do not load. MapLibre's default
+        // is Open Sans.
         "text-font": ["Noto Sans Regular"],
         "text-offset": [0, 1.1], "text-anchor": "top",
       },
       paint: { "text-halo-color": "#ffffff", "text-halo-width": 1.4 },
     });
-    // חכמים פעילים בשנה הנבחרת; גודל לפי ודאות תארוך (דוגמה לעיצוב לפי מאפיין)
+    // Sages active in the selected year; size by dating confidence.
     map.addLayer({
       id: "tenures", type: "circle", source: "tenures",
       paint: {
-        "circle-radius": ["match", ["get", "date_confidence"],
+        "circle-radius": ["match", ["get", "dateConfidence"],
           "high", 7, "medium", 6, 5],
-        "circle-color": periodColor,
+        "circle-color": colorExpression,
         "circle-opacity": 0.9,
         "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.4,
       },
     });
 
-    // חלוניות מידע
-    map.on("click", "tenures", (e) => selectSage(e.features[0].properties.person_id));
+    map.on("click", "tenures", (e) => {
+      const tenure = tenuresById.get(e.features[0].properties.tenureId);
+      if (tenure) selectSage(tenure.personId);
+    });
     const onPlaceClick = (e) => {
-      const p = e.features[0].properties;
-      if (state.cities[p.place_id]) { state.selectedSage = null; openCityCard(p.place_id); return; }
+      const place = placesById.get(e.features[0].properties.placeId);
+      if (!place) return;
+      if (state.dataset.cities[place.id]) { openCityCard(place.id); return; }
       new maplibregl.Popup({ offset: 10 })
         .setLngLat(e.lngLat)
-        .setHTML(`<div dir="rtl"><b>${escHtml(p.name_he)}</b> (${escHtml(p.name_en)})<br>
-          ${escHtml(p.modern_name)}<br><small>${escHtml(p.identification_note)}</small></div>`)
+        .setHTML(`<div dir="rtl"><b>${escapeHtml(place.nameHe)}</b> (${escapeHtml(place.nameEn)})<br>
+          ${escapeHtml(place.modernName)}<br><small>${escapeHtml(place.identificationNote)}</small></div>`)
         .addTo(map);
     };
     map.on("click", "places", onPlaceClick);
@@ -365,63 +390,105 @@ function gematria(n) {
       map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
       map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
     }
+
     applyFilters();
-    buildSearch();
-    // קישור עמוק: חכם קודם לעיר; שנה כבר נקראה מהכתובת
-    const sageParam = params.get("sage"), placeParam = params.get("place");
-    if (sageParam && selectSage(sageParam, true)) { /* נפתח החכם */ }
-    else if (placeParam && state.cities[placeParam]) goToPlace(placeParam);
-    else syncUrl();
   });
 
-  // --- בקרות ---
+  // Controls. The slider drags a year window; its value is the window start.
   const yearInput = document.getElementById("year");
-  yearInput.value = state.year;
+  yearInput.min = CONFIG.yearMin;
+  yearInput.max = CONFIG.yearMax - CONFIG.windowSizeYears;
+  yearInput.value = state.windowStart;
+  function paintWindowBand() {
+    const span = CONFIG.yearMax - CONFIG.yearMin;
+    const startPct = ((state.windowStart - CONFIG.yearMin) / span) * 100;
+    const widthPct = (CONFIG.windowSizeYears / span) * 100;
+    // The page is RTL, so the track runs right (earliest) to left (latest).
+    yearInput.style.background =
+      `linear-gradient(to left, #d8dee6 ${startPct}%, #315f9e ${startPct}%, ` +
+      `#315f9e ${startPct + widthPct}%, #d8dee6 ${startPct + widthPct}%)`;
+  }
+  paintWindowBand();
   let yearSyncTimer = null;
   yearInput.addEventListener("input", () => {
-    state.year = +yearInput.value;
+    state.windowStart = +yearInput.value;
+    paintWindowBand();
     applyFilters();
     clearTimeout(yearSyncTimer);
     yearSyncTimer = setTimeout(syncUrl, 400);
   });
 
-  const periodsEl = document.getElementById("periods");
-  periodsEl.innerHTML = cfg.periods.map((p) =>
-    `<label><input type="checkbox" value="${escHtml(p.name_he)}" checked />
-      <span class="dot" style="background:${escHtml(p.color)}"></span>${escHtml(p.name_he)}</label>`).join("");
-  periodsEl.addEventListener("change", (e) => {
-    e.target.checked ? state.periods.add(e.target.value)
-                     : state.periods.delete(e.target.value);
-    applyFilters();
+  // Static legend: group colors stay, but there is no period toggle.
+  function renderLegend() {
+    document.getElementById("legend").innerHTML = PERIOD_GROUPS.map((group) =>
+      `<span class="legend-item"><span class="dot" style="background:${groupColor(group.id)}"></span>${escapeHtml(STRINGS.periodGroups[group.id])}</span>`).join("");
+  }
+  renderLegend();
+
+  const activeToggle = document.getElementById("active-toggle");
+  activeToggle.addEventListener("click", () => {
+    const list = document.getElementById("active-list");
+    const expanded = list.hidden;
+    list.hidden = !expanded;
+    activeToggle.setAttribute("aria-expanded", String(expanded));
+    activeToggle.classList.toggle("open", expanded);
   });
 
-  const setVis = (layer, on) => {
-    if (map.getLayer(layer)) map.setLayoutProperty(layer, "visibility", on ? "visible" : "none");
-  };
-  document.getElementById("toggle-transitions").addEventListener("change", (e) =>
-    setVis("transitions", e.target.checked));
-  document.getElementById("toggle-places").addEventListener("change", (e) => {
-    setVis("places", e.target.checked);
-    setVis("place-labels", e.target.checked);
+  // Settings section: everything removed from the main panel lives here,
+  // starting from CONFIG.defaults.
+  const settingsToggle = document.getElementById("settings-toggle");
+  settingsToggle.addEventListener("click", () => {
+    const section = document.getElementById("settings");
+    section.hidden = !section.hidden;
+    settingsToggle.setAttribute("aria-expanded", String(!section.hidden));
   });
+  document.getElementById("settings-periods").innerHTML = PERIOD_GROUPS.map((group) =>
+    `<label><input type="checkbox" value="${escapeHtml(group.id)}"
+      ${state.groupIds.has(group.id) ? "checked" : ""} />
+      <span class="dot" style="background:${groupColor(group.id)}"></span>${escapeHtml(STRINGS.periodGroups[group.id])}</label>`).join("");
+  document.getElementById("settings-periods").addEventListener("change", (e) => {
+    e.target.checked ? state.groupIds.add(e.target.value)
+                     : state.groupIds.delete(e.target.value);
+    applyFilters();
+  });
+  const transitionsToggle = document.getElementById("toggle-transitions");
+  transitionsToggle.checked = CONFIG.defaults.showTransitionArcs;
+  transitionsToggle.addEventListener("change", (e) => {
+    if (map.getLayer("transitions")) {
+      map.setLayoutProperty("transitions", "visibility",
+        e.target.checked ? "visible" : "none");
+    }
+  });
+  const placesToggle = document.getElementById("toggle-places");
+  placesToggle.checked = CONFIG.defaults.showPlaceLabels;
+  placesToggle.addEventListener("change", (e) => {
+    const v = e.target.checked ? "visible" : "none";
+    if (map.getLayer("places")) map.setLayoutProperty("places", "visibility", v);
+    if (map.getLayer("place-labels")) map.setLayoutProperty("place-labels", "visibility", v);
+  });
+  if (CONFIG.defaults.activeListOpen) activeToggle.click();
 
   const playBtn = document.getElementById("play");
   playBtn.addEventListener("click", () => {
     state.playing = !state.playing;
     playBtn.textContent = state.playing ? "⏸" : "▶";
+    const maxWindowStart = CONFIG.yearMax - CONFIG.windowSizeYears;
     if (state.playing) {
-      if (state.year >= cfg.yearMax) state.year = cfg.yearMin;
+      if (state.windowStart >= maxWindowStart) state.windowStart = CONFIG.yearMin;
       state.timer = setInterval(() => {
-        state.year += cfg.playStepYears;
-        if (state.year >= cfg.yearMax) {
-          state.year = cfg.yearMax;
+        state.windowStart += CONFIG.playStepYears;
+        if (state.windowStart >= maxWindowStart) {
+          state.windowStart = maxWindowStart;
           playBtn.click();
         }
-        yearInput.value = state.year;
+        yearInput.value = state.windowStart;
+        paintWindowBand();
         applyFilters();
-      }, cfg.playIntervalMs);
+      }, CONFIG.playIntervalMs);
     } else {
       clearInterval(state.timer);
     }
   });
-})();
+}
+
+init();

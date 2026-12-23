@@ -1,0 +1,65 @@
+// Data layer: pure queries over normalized domain objects.
+// No DOM, no MapLibre, no fetching — same inputs, same outputs.
+
+// Tenures overlapping a year window [windowStart, windowEnd], restricted to
+// the selected period groups, in generation order. A tenure counts when
+// any part of it falls inside the window.
+export function tenuresInWindow(tenures, windowStart, windowEnd, groupIds) {
+  const selected = groupIds instanceof Set ? groupIds : new Set(groupIds);
+  return tenures
+    .filter((tenure) =>
+      tenure.startYear <= windowEnd && tenure.endYear >= windowStart
+      && selected.has(tenure.groupId))
+    .sort((a, b) => a.generationOrder - b.generationOrder);
+}
+
+// Tenures active in a single year: a one-year window.
+export function activeTenures(tenures, year, groupIds) {
+  return tenuresInWindow(tenures, year, year, groupIds);
+}
+
+// Search text normalization: ignore quote marks and extra spaces, so a
+// name typed with or without gershayim still matches.
+export function normalizeSearchText(text) {
+  return String(text || "").replace(/[\u05F3\u05F4"'`]/g, "").replace(/\s+/g, " ").trim();
+}
+
+// Sage and city search over the parsed dataset. Exact and prefix matches
+// rank before substring matches; sages keep generation order within a
+// rank, so duplicates stay distinguishable by place and years in the UI.
+export function searchDataset(dataset, query, maxResults = 8) {
+  const q = normalizeSearchText(query);
+  if (!q) return [];
+  const rank = (nameHe) => {
+    const name = normalizeSearchText(nameHe);
+    if (name === q) return 0;
+    if (name.startsWith(q)) return 1;
+    if (name.includes(q)) return 2;
+    return -1;
+  };
+  const sages = dataset.tenures
+    .map((tenure) => ({ kind: "sage", tenure, rank: rank(tenure.nameHe) }))
+    .filter((result) => result.rank >= 0)
+    .sort((a, b) => a.rank - b.rank
+      || a.tenure.generationOrder - b.tenure.generationOrder);
+  const cities = Object.values(dataset.cities)
+    .map((city) => ({ kind: "city", city, rank: rank(city.nameHe) }))
+    .filter((result) => result.rank >= 0)
+    .sort((a, b) => a.rank - b.rank);
+  return [...sages, ...cities]
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, maxResults)
+    .map(({ rank: _rank, ...result }) => result);
+}
+
+// Every sage of one city, in chronological order, for the city card.
+export function citySages(tenures, placeId) {
+  return tenures
+    .filter((tenure) => tenure.placeId === placeId)
+    .sort((a, b) => a.startYear - b.startYear
+      || a.generationOrder - b.generationOrder);
+}
+
+export function indexById(items) {
+  return new Map(items.map((item) => [item.id, item]));
+}

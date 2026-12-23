@@ -3,71 +3,69 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>השתלשלות הדורות — מפת הדורות</title>
-  <link href="src/graph.css" rel="stylesheet" />
+  <!-- Title and every label below are filled from src/ui/strings.js by
+       src/graph.js; this file carries no Hebrew (AGENTS.md rule 1). -->
+  <title></title>
+  <link href="src/graph.css?v=8" rel="stylesheet" />
 </head>
 <body>
   <header id="topbar">
     <div class="title-row">
-      <h1>השתלשלות הדורות</h1>
-      <span class="sub">רב ← תלמיד לפי אגרת רב שרירא גאון · <a id="map-link" href="index.html">למפה</a></span>
+      <h1 id="graph-heading"></h1>
+      <span class="sub"><span id="graph-subtitle"></span><a id="map-link" href="index.html"></a></span>
       <div class="spacer"></div>
       <div class="search-wrap">
-        <input id="search" type="search" placeholder="חיפוש חכם…" autocomplete="off" aria-label="חיפוש חכם" />
+        <input id="search" type="search" autocomplete="off" />
         <div id="search-results" role="listbox" hidden></div>
       </div>
-      <button id="advanced-toggle" aria-expanded="false">אפשרויות נוספות</button>
+      <button id="advanced-toggle" aria-expanded="false"></button>
     </div>
-    <nav id="period-chips" aria-label="בחירת תקופה"></nav>
+    <nav id="period-chips"></nav>
   </header>
 
   <aside id="advanced" hidden>
-    <h2>פריסה</h2>
+    <h2 id="layout-heading"></h2>
     <label><input type="radio" name="layout" value="dag" checked />
-      תרשים דורות (DAG)</label>
+      <span id="layout-dag-label"></span></label>
     <label><input type="radio" name="layout" value="generations" />
-      סדר דורות (שורות)</label>
+      <span id="layout-generations-label"></span></label>
     <label><input type="radio" name="layout" value="spaced" />
-      מרווחת לפי תקופה</label>
+      <span id="layout-spaced-label"></span></label>
     <label><input type="radio" name="layout" value="global" />
-      ציר זמן גלובלי</label>
+      <span id="layout-global-label"></span></label>
 
-    <h2>קשרים</h2>
-    <label><span class="swatch explicit"></span> רב מפורש במקור (קו מלא, חץ)</label>
-    <label><span class="swatch derived"></span> רב/קודם נגזר מסדר רשימה (מקווקו, חץ)</label>
-    <label><span class="swatch undecided"></span> רב/קודם לא הוברר (קו־נקודה, חץ)</label>
+    <h2 id="edges-heading"></h2>
+    <label><span class="swatch explicit"></span> <span id="legend-explicit"></span></label>
+    <label><span class="swatch derived"></span> <span id="legend-derived"></span></label>
+    <label><span class="swatch undecided"></span> <span id="legend-undecided"></span></label>
     <label><input type="checkbox" id="toggle-successor" />
-      <span class="swatch successor"></span> הבא ברשימת האגרת (מנוקד, בלי חץ)</label>
-    <label><span class="swatch colleague"></span> זוג בני־דור (שמעיה–אבטליון, הלל–שמאי)</label>
-    <label><span class="swatch rival"></span> יריב מקביל (ישעיה מול דוד בן זכאי)</label>
-    <label><input type="checkbox" id="toggle-labels" checked /> שמות כל החכמים (בפריסות הישנות)</label>
+      <span class="swatch successor"></span> <span id="legend-successor"></span></label>
+    <label><span class="swatch colleague"></span> <span id="legend-colleague"></span></label>
+    <label><span class="swatch rival"></span> <span id="legend-rival"></span></label>
+    <label><input type="checkbox" id="toggle-labels" checked /> <span id="toggle-labels-label"></span></label>
 
-    <h2>תקופות (בפריסות הישנות)</h2>
+    <h2 id="periods-heading"></h2>
     <div id="periods"></div>
 
-    <h2>עד שנה</h2>
+    <h2 id="until-year-heading"></h2>
     <div id="year-label">1040</div>
     <input id="year" type="range" min="-60" max="1040" step="1" value="1040" />
-    <div class="ticks"><span>60 לפנה״ס</span><span>500</span><span>1040</span></div>
+    <div class="ticks"><span id="year-tick-min"></span><span>500</span><span>1040</span></div>
 
-    <p class="note"><strong>שימו לב:</strong> שורות התרשים הן שורות דור והעמודות הן ישיבות,
-      כך שישיבות מקבילות נראות זו לצד זו. קשר רב מפורש במקור (אגרת / רמב״ם / סדר הדורות,
-      מראה המקום בנתונים) מצויר בקו מלא עם חץ; קשר נגזר מסדר רשימה במקווקו עם חץ;
-      קשר שלא הוברר בקו־נקודה עם חץ. "הבא ברשימת האגרת" (מנוקד, בלי חץ, כבוי כברירת מחדל)
-      הוא הבא ברשימה בלבד, לא בהכרח יורש בתפקיד ולא בהכרח תלמיד.</p>
-    <p class="note">גרירה להזזה, כפתורי +/− או גלגלת/צביטה לזום, "התאם" לכל התרשים, לחיצה על חכם לפרטים.</p>
+    <p class="note"><strong id="note-strong"></strong><span id="note-body"></span></p>
+    <p class="note" id="note-controls"></p>
   </aside>
 
   <main id="stage">
-    <svg id="graph" role="img" aria-label="תרשים השתלשלות הדורות"></svg>
-    <div id="zoom-controls" role="group" aria-label="זום">
-      <button id="zoom-in" type="button" aria-label="זום אין" title="זום אין (+)">+</button>
-      <button id="zoom-out" type="button" aria-label="זום אאוט" title="זום אאוט (−)">−</button>
-      <button id="zoom-fit" type="button" aria-label="התאם למסך" title="התאם למסך (0)">התאם</button>
+    <svg id="graph" role="img"></svg>
+    <div id="zoom-controls" role="group">
+      <button id="zoom-in" type="button">+</button>
+      <button id="zoom-out" type="button">−</button>
+      <button id="zoom-fit" type="button"></button>
     </div>
     <section id="card" hidden></section>
   </main>
 
-  <script src="src/graph.js"></script>
+  <script type="module" src="src/graph.js?v=8"></script>
 </body>
 </html>

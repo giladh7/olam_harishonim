@@ -39,9 +39,9 @@ export const CONFIG = {
   // around the sage marks the place; clicks within sageHitRadius
   // pixels of the center select the sage, clicks out to
   // placeHitRadius select the place. Sized for phone taps.
-  placeRingRadius: 11,
-  sageHitRadius: 10,
-  placeHitRadius: 18,
+  placeRingRadius: 10,
+  sageHitRadius: 9,
+  placeHitRadius: 15,
 
   // --- Graph page defaults ---
   graph: {

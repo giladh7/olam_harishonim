@@ -5,16 +5,16 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=12";
-import { loadDataset, loadCityImage } from "./data/load.js?v=12";
-import { illustrationStems } from "./data/parse.js?v=12";
-import { PERIOD_GROUPS } from "./data/groups.js?v=12";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId } from "./data/queries.js?v=12";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=12";
-import { escapeHtml } from "./ui/html.js?v=12";
-import { activeListHtml } from "./ui/active-list.js?v=12";
-import { cityCardHtml } from "./ui/city-card.js?v=12";
-import { chooseMapHit } from "./ui/hit-test.js?v=12";
+import { CONFIG } from "./config.js?v=13";
+import { loadDataset, loadCityImage } from "./data/load.js?v=13";
+import { illustrationStems } from "./data/parse.js?v=13";
+import { PERIOD_GROUPS } from "./data/groups.js?v=13";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId } from "./data/queries.js?v=13";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=13";
+import { escapeHtml } from "./ui/html.js?v=13";
+import { activeListHtml } from "./ui/active-list.js?v=13";
+import { cityCardHtml } from "./ui/city-card.js?v=13";
+import { chooseMapHit } from "./ui/hit-test.js?v=13";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,

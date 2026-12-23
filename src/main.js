@@ -5,15 +5,15 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=8";
-import { loadDataset, loadCityImage } from "./data/load.js?v=8";
-import { illustrationStems } from "./data/parse.js?v=8";
-import { PERIOD_GROUPS } from "./data/groups.js?v=8";
-import { tenuresInWindow, indexById, searchDataset, citySages } from "./data/queries.js?v=8";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=8";
-import { escapeHtml } from "./ui/html.js?v=8";
-import { activeListHtml } from "./ui/active-list.js?v=8";
-import { cityCardHtml } from "./ui/city-card.js?v=8";
+import { CONFIG } from "./config.js?v=9";
+import { loadDataset, loadCityImage } from "./data/load.js?v=9";
+import { illustrationStems } from "./data/parse.js?v=9";
+import { PERIOD_GROUPS } from "./data/groups.js?v=9";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId } from "./data/queries.js?v=9";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel } from "./ui/strings.js?v=9";
+import { escapeHtml } from "./ui/html.js?v=9";
+import { activeListHtml } from "./ui/active-list.js?v=9";
+import { cityCardHtml } from "./ui/city-card.js?v=9";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -26,13 +26,14 @@ const state = {
   popup: null,
 };
 
-// Deep link: ?sage=<person id>&place=<place id>&year=<year>. The same
+// Deep link: ?sage=<readable slug>&place=<place slug>&year=<year>.
+// Legacy person_XX_YYY / place_ ids still resolve. The same
 // form works on the graph page. Links between the two pages stay plain.
 const urlParams = new URLSearchParams(location.search);
 function syncUrl() {
   const q = new URLSearchParams();
   if (state.selectedSageId) q.set("sage", state.selectedSageId);
-  if (state.selectedPlaceId) q.set("place", state.selectedPlaceId);
+  if (state.selectedPlaceId) q.set("place", state.selectedPlaceId.replace(/^place_/, ""));
   q.set("year", state.windowStart);
   history.replaceState(null, "", "?" + q.toString());
 }
@@ -72,8 +73,8 @@ function tenuresSource(tenures) {
       properties: {
         tenureId: tenure.id,
         groupId: tenure.groupId,
-        startYear: tenure.startYear,
-        endYear: tenure.endYear,
+        startYear: tenure.placementStartYear,
+        endYear: tenure.placementEndYear,
         dateConfidence: tenure.dateConfidence,
       },
     })),
@@ -210,26 +211,26 @@ async function init() {
     state.popup = new maplibregl.Popup({ offset: 10 })
       .setLngLat(tenure.coordinates)
       .setHTML(`<div dir="rtl"><b>${escapeHtml(tenure.nameHe)}</b><br>
-        ${escapeHtml(tenure.periodLabelHe)} · ${escapeHtml(tenure.roleHe)}<br>${escapeHtml(tenure.placeLabelHe)}, ${tenure.startYear}–${tenure.endYear}<br>
+        ${escapeHtml(tenure.periodLabelHe)} · ${escapeHtml(tenure.roleHe)}<br>${escapeHtml(tenure.placeLabelHe)}, ${escapeHtml(formatYearRange(tenure.startYear, tenure.endYear))}<br>
         <small>${escapeHtml(tenure.notes || "")}</small><br>
         <small>${escapeHtml(source)}</small></div>`)
       .addTo(map);
     state.popup.on("close", () => {
-      if (state.selectedSageId === tenure.personId) {
+      if (state.selectedSageId === tenure.slug) {
         state.selectedSageId = null;
         syncUrl();
       }
     });
   }
 
-  function selectSage(personId, fly = false) {
-    const tenure = state.dataset?.tenures.find((t) => t.personId === personId);
+  function selectSage(key, fly = false) {
+    const tenure = state.dataset ? resolveSage(state.dataset.tenures, key) : null;
     if (!tenure) return false;
-    state.selectedSageId = personId;
+    state.selectedSageId = tenure.slug || tenure.personId;
     state.selectedPlaceId = tenure.placeId || null;
-    if (tenure.startYear < state.windowStart
-        || tenure.endYear > state.windowStart + CONFIG.windowSizeYears) {
-      state.windowStart = clampWindowStart(tenure.startYear);
+    if (tenure.placementStartYear < state.windowStart
+        || tenure.placementEndYear > state.windowStart + CONFIG.windowSizeYears) {
+      state.windowStart = clampWindowStart(tenure.placementStartYear);
       yearInput.value = state.windowStart;
       paintWindowBand();
     }
@@ -283,7 +284,7 @@ async function init() {
       current = searchDataset(state.dataset, input.value, CONFIG.searchMaxResults);
       if (!current.length) { hide(); return; }
       results.innerHTML = current.map((result, i) => result.kind === "sage"
-        ? `<button type="button" role="option" data-i="${i}"><b>${escapeHtml(result.tenure.nameHe)}</b> · ${escapeHtml(result.tenure.placeLabelHe)} <span class="years">${result.tenure.startYear}–${result.tenure.endYear}</span></button>`
+        ? `<button type="button" role="option" data-i="${i}"><b>${escapeHtml(result.tenure.nameHe)}</b> · ${escapeHtml(result.tenure.placeLabelHe)} <span class="years">${escapeHtml(formatYearRange(result.tenure.startYear, result.tenure.endYear))}</span></button>`
         : `<button type="button" role="option" data-i="${i}"><b>${escapeHtml(result.city.nameHe)}</b></button>`).join("");
       results.hidden = false;
       results.querySelectorAll("button").forEach((button) =>
@@ -312,7 +313,7 @@ async function init() {
     const sageParam = urlParams.get("sage");
     const placeParam = urlParams.get("place");
     if (sageParam && selectSage(sageParam, true)) { /* sage opened */ }
-    else if (placeParam && dataset.cities[placeParam]) goToPlace(placeParam);
+    else if (placeParam && resolvePlaceId(dataset, placeParam)) goToPlace(resolvePlaceId(dataset, placeParam));
     else syncUrl();
   }).catch((error) => console.warn("dataset failed to load", error));
 

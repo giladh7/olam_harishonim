@@ -8,7 +8,8 @@ export function tenuresInWindow(tenures, windowStart, windowEnd, groupIds) {
   const selected = groupIds instanceof Set ? groupIds : new Set(groupIds);
   return tenures
     .filter((tenure) =>
-      tenure.startYear <= windowEnd && tenure.endYear >= windowStart
+      (tenure.placementStartYear ?? tenure.startYear) <= windowEnd
+      && (tenure.placementEndYear ?? tenure.endYear) >= windowStart
       && selected.has(tenure.groupId))
     .sort((a, b) => a.generationOrder - b.generationOrder);
 }
@@ -56,10 +57,27 @@ export function searchDataset(dataset, query, maxResults = 8) {
 export function citySages(tenures, placeId) {
   return tenures
     .filter((tenure) => tenure.placeId === placeId)
-    .sort((a, b) => a.startYear - b.startYear
+    .sort((a, b) => (a.placementStartYear ?? a.startYear) - (b.placementStartYear ?? b.startYear)
       || a.generationOrder - b.generationOrder);
 }
 
 export function indexById(items) {
   return new Map(items.map((item) => [item.id, item]));
+}
+
+// Deep-link resolution: a sage is addressed by its readable slug; the
+// legacy person_XX_YYY id and the raw tenure id keep working forever.
+export function resolveSage(tenures, key) {
+  if (!key) return null;
+  return tenures.find((t) => t.slug === key || t.personId === key
+    || t.id === key) || null;
+}
+
+// Places already have readable ids (place_pumbedita); the bare slug
+// (pumbedita) resolves too.
+export function resolvePlaceId(dataset, key) {
+  if (!key) return null;
+  if (dataset.cities[key]) return key;
+  const withPrefix = `place_${key}`;
+  return dataset.cities[withPrefix] ? withPrefix : null;
 }

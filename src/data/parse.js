@@ -8,7 +8,7 @@
 //
 // No DOM, no window, no MapLibre: pure functions, testable under Node.
 
-import { groupIdForPeriod } from "./groups.js?v=8";
+import { groupIdForPeriod } from "./groups.js?v=9";
 
 function requireFeatures(geojson, label) {
   if (!geojson || !Array.isArray(geojson.features)) {
@@ -68,11 +68,13 @@ export function parseTenures(geojson, periods) {
     return {
       id: p.tenure_id,
       personId: p.person_id,
+      slug: p.slug || "",
       nameHe: p.name_he,
       nameEn: p.name_en,
       periodId: periodIdFor(periodsByLabel, p.period_he, p.tenure_id),
       groupId: groupIdForPeriod(
-        periodIdFor(periodsByLabel, p.period_he, p.tenure_id), p.year_mid_ce),
+        periodIdFor(periodsByLabel, p.period_he, p.tenure_id),
+        p.year_mid_ce ?? ((p.placement_year_start_ce + p.placement_year_end_ce) / 2)),
       periodLabelHe: p.period_he,
       generationOrder: p.generation_order,
       roleHe: p.role_he,
@@ -80,9 +82,11 @@ export function parseTenures(geojson, periods) {
       placeLabelHe: p.place_he,
       placeLabelEn: p.place_en,
       regionHe: p.region_he,
-      startYear: p.year_start_ce,
-      endYear: p.year_end_ce,
-      midYear: p.year_mid_ce,
+      startYear: p.year_start_ce ?? null,
+      endYear: p.year_end_ce ?? null,
+      midYear: p.year_mid_ce ?? null,
+      placementStartYear: p.placement_year_start_ce ?? p.year_start_ce ?? null,
+      placementEndYear: p.placement_year_end_ce ?? p.year_end_ce ?? null,
       dateConfidence: p.date_confidence,
       locationConfidence: p.location_confidence,
       yearsSource: p.years_source,
@@ -205,6 +209,7 @@ export function parseGraph(raw) {
   return {
     nodes: raw.nodes.map((n) => ({
       id: n.id,
+      slug: n.slug || "",
       nameHe: n.name,
       periodId: n.period_id,
       periodLabelHe: n.period,
@@ -213,9 +218,11 @@ export function parseGraph(raw) {
       placeHe: n.place,
       placeId: n.place_id,
       roleHe: n.role,
-      startYear: n.year_start,
-      endYear: n.year_end,
-      midYear: n.year_mid,
+      startYear: n.year_start ?? null,
+      endYear: n.year_end ?? null,
+      midYear: n.year_mid ?? null,
+      placementStartYear: n.placement_year_start ?? n.year_start ?? null,
+      placementEndYear: n.placement_year_end ?? n.year_end ?? null,
       generationOrder: n.generation_order,
       dateConfidence: n.date_confidence,
       yeshivaHe: n.yeshiva || "",

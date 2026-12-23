@@ -65,6 +65,7 @@ body { display: flex; flex-direction: column; background: #faf7f0; color: #26221
 .swatch.undecided { border-top: none; height: 3px; background: repeating-linear-gradient(to left, #8d8271 0 9px, transparent 9px 12px, #8d8271 12px 14px, transparent 14px 17px); }
 .swatch.rival { border-top: 3px dashed #b3402a; }
 .swatch.colleague { border-top: 3px solid #7a5aa6; }
+.swatch.transmission { border-top: 3px dashed #4a7a6a; }
 #year { width: 100%; }
 #year-label { font-weight: 700; font-size: 18px; }
 .ticks { display: flex; justify-content: space-between; font-size: 11px; color: #8a7f68; }
@@ -131,6 +132,7 @@ body { display: flex; flex-direction: column; background: #faf7f0; color: #26221
 .edge.teacher.undecided { stroke-dasharray: 9 3 2 3; opacity: 0.5; }
 .edge.successor { stroke: #b0a58e; stroke-width: 1.2; stroke-dasharray: 1.5 5; stroke-linecap: round; opacity: 0.6; }
 .edge.colleague { stroke: #7a5aa6; stroke-width: 1.6; opacity: 0.85; }
+.edge.transmission { stroke: #4a7a6a; stroke-width: 1.4; stroke-dasharray: 12 4; opacity: 0.75; }
 .edge.rival { stroke: #b3402a; stroke-width: 2.2; stroke-dasharray: 8 5; opacity: 0.9; }
 .col-label { font-size: 17px; font-weight: 700; fill: #453e30; }
 .col-sep { stroke: #e7ddc8; stroke-width: 1; }

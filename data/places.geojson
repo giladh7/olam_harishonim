@@ -78,7 +78,7 @@
         "modern_name": "גליל (אזור)",
         "identification_note": "שיוך אזורי כללי, לא עיר מסוימת",
         "location_confidence": "low",
-        "tenure_count": 46
+        "tenure_count": 68
       }
     },
     {
@@ -118,7 +118,7 @@
         "modern_name": "לוד",
         "identification_note": "זיהוי ודאי",
         "location_confidence": "high",
-        "tenure_count": 3
+        "tenure_count": 4
       }
     },
     {
@@ -138,7 +138,7 @@
         "modern_name": "ציפורי",
         "identification_note": "זיהוי ודאי",
         "location_confidence": "high",
-        "tenure_count": 7
+        "tenure_count": 9
       }
     },
     {
@@ -298,7 +298,7 @@
         "modern_name": "אזור אנבאר/פלוג'ה על הפרת",
         "identification_note": "זיהוי שנוי במחלוקת; מיקום מקורב על הפרת באזור אנבאר־פלוג'ה, בחפיפת זיהוי אפשרית עם פומבדיתא/פירוז שאבור",
         "location_confidence": "low",
-        "tenure_count": 11
+        "tenure_count": 13
       }
     },
     {
@@ -358,7 +358,7 @@
         "modern_name": "פלוג'ה",
         "identification_note": "זיהוי פלוג'ה מקובל במחקר (ביטחון מיקום בינוני), אף שהאתר המדויק לא נחפר והפרטים שנויים במחלוקת; המיקום מקורב באזור פלוג'ה, בחפיפת זיהוי אפשרית עם נהרדעא/פירוז שאבור באזור אנבאר־פלוג'ה. גאוני פומבדיתא מהאיי בר דוד (~890) ואילך פעלו בבגדאד",
         "location_confidence": "medium",
-        "tenure_count": 69
+        "tenure_count": 70
       }
     },
     {

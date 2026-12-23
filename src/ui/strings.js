@@ -47,7 +47,8 @@ export const STRINGS = {
     legendDerived: "רב/קודם נגזר מסדר רשימה (מקווקו, חץ)",
     legendUndecided: "רב/קודם לא הוברר (קו־נקודה, חץ)",
     legendSuccessor: "הבא ברשימת האגרת (מנוקד, בלי חץ)",
-    legendColleague: "זוג בני־דור (שמעיה–אבטליון, הלל–שמאי)",
+    legendTransmission: "מסירת שמועות / שאלה (לא רב מובהק, קו מנוקד־ארוך, חץ)",
+    legendColleague: "חברותא / בני־דור (קו סגול, בלי חץ)",
     legendRival: "יריב מקביל (ישעיה מול דוד בן זכאי)",
     toggleLabels: "שמות כל החכמים (בפריסות הישנות)",
     periodsHeading: "תקופות (בפריסות הישנות)",
@@ -73,7 +74,9 @@ export const STRINGS = {
     cardNotFromIggeret: "מקור: לא מהאגרת (ראה הערה)",
     cardTeachers: "רב/קודם: ",
     cardStudents: "תלמידים/ממשיכים: ",
-    cardColleague: "בן־זוג: ",
+    cardColleague: "חברותא / בני־דור: ",
+    cardTransmissionFrom: "מסר / שאל מ־: ",
+    cardTransmissionTo: "מסרו / שאלו ממנו: ",
     cardRival: "יריב מקביל: ",
     listSeparator: "، ",
     // Bare confidence levels for the sage card (the map uses the fuller
@@ -99,6 +102,9 @@ export function formatYear(year) {
 }
 
 export function formatYearRange(startYear, endYear) {
+  if (startYear == null && endYear == null) return "שנים: לא ידועה";
+  if (startYear == null) return `נפטר ${endYear < 0 ? `${-endYear} לפנה״ס` : endYear}`;
+  if (endYear == null) return `משנת ${startYear < 0 ? `${-startYear} לפנה״ס` : startYear}`;
   const start = startYear < 0 ? `${-startYear} לפנה״ס` : `${startYear}`;
   const end = endYear < 0 ? `${-endYear} לפנה״ס` : `${endYear}`;
   return `${start}–${end}`;
@@ -123,6 +129,7 @@ export function citySagesLabel(count) {
 // Graph page year label: a plain year number, with a BCE suffix for
 // negative years (unlike formatYear above, which prefixes positive years).
 export function formatGraphYear(year) {
+  if (year == null) return "לא ידועה";
   return year < 0 ? `${-year} לפנה״ס` : `${year}`;
 }
 

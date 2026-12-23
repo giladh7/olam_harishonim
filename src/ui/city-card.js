@@ -2,8 +2,8 @@
 // Kept separate from main.js so rendering can be tested (and timed)
 // without a DOM or a map. Event wiring stays in main.js.
 
-import { escapeHtml } from "./html.js?v=8";
-import { STRINGS, illustrationAlt, citySagesLabel } from "./strings.js?v=8";
+import { escapeHtml } from "./html.js?v=9";
+import { STRINGS, illustrationAlt, citySagesLabel, formatYearRange } from "./strings.js?v=9";
 
 // Sages of the city across the generations, grouped by period. Buttons
 // carry the person id; event wiring stays in main.js.
@@ -17,7 +17,7 @@ function citySagesHtml(sages, colorForGroup) {
     }
     html += `<button type="button" class="city-sage" data-sage="${escapeHtml(sage.personId)}">
         <span class="dot" style="background:${escapeHtml(colorForGroup(sage.groupId))}"></span><b>${escapeHtml(sage.nameHe)}</b>
-        <span class="years">${sage.startYear}–${sage.endYear}</span><br>
+        <span class="years">${escapeHtml(formatYearRange(sage.startYear, sage.endYear))}</span><br>
         <span class="city-sage-role">${escapeHtml(sage.roleHe || "")}</span></button>`;
   }
   return `<details class="city-sages"><summary>${escapeHtml(citySagesLabel(sages.length))}</summary>${html}</details>`;

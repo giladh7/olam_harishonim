@@ -40,6 +40,8 @@ export const CONFIG = {
   graph: {
     layout: "dag", // clean DAG, one period open
     showSuccessorEdges: false, // next-in-list edges off by default
+    showTransmissionEdges: false, // transmission (shmuot) edges off by default
+    showColleagueEdges: false, // colleague (chavruta) edges off by default
     showLabels: true, // sage names in the older layouts
     yearMax: 1040,
   },

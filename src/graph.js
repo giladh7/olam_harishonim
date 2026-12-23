@@ -2,17 +2,18 @@
 // open, generation-band rows x yeshiva columns, and large labeled pills.
 // Edge styles: explicit teacher = solid with arrow, derived from list
 // order = dashed with arrow, not clarified = dash-dot with arrow,
-// next-in-list = dotted without arrow and off by default, colleague pair =
-// purple, rival = red dashed. Legacy layouts live behind the advanced
+// next-in-list = dotted without arrow and off by default, transmission
+// (shmuot) = long-dashed teal with arrow and off by default, colleague
+// (chavruta) = purple without arrow and off by default, rival = red dashed. Legacy layouts live behind the advanced
 // options toggle. Hand-rolled SVG, no external libraries.
 //
 // Presentation layer only (AGENTS.md rules 1-2): Hebrew UI text comes from
 // src/ui/strings.js, and data arrives as normalized domain objects from
 // the data layer (loadGraph). No fetching or raw schema fields here.
 
-import { STRINGS, formatGraphYear, gematriaLabel } from "./ui/strings.js?v=8";
-import { loadGraph } from "./data/load.js?v=8";
-import { CONFIG } from "./config.js?v=8";
+import { STRINGS, formatGraphYear, gematriaLabel } from "./ui/strings.js?v=9";
+import { loadGraph } from "./data/load.js?v=9";
+import { CONFIG } from "./config.js?v=9";
 
 const G = STRINGS.graph;
 
@@ -38,6 +39,7 @@ function applyStaticStrings() {
   setText("legend-derived", G.legendDerived);
   setText("legend-undecided", G.legendUndecided);
   setText("legend-successor", G.legendSuccessor);
+  setText("legend-transmission", G.legendTransmission);
   setText("legend-colleague", G.legendColleague);
   setText("legend-rival", G.legendRival);
   setText("toggle-labels-label", G.toggleLabels);
@@ -89,6 +91,8 @@ const urlParams = new URLSearchParams(location.search);
 const state = {
   layout: CONFIG.graph.layout, scope: null, // scope: a periodId or "all"
   successor: CONFIG.graph.showSuccessorEdges,
+  transmission: CONFIG.graph.showTransmissionEdges,
+  colleague: CONFIG.graph.showColleagueEdges,
   labels: CONFIG.graph.showLabels,
   year: Math.max(CONFIG.yearMin, Math.min(CONFIG.graph.yearMax,
     parseInt(urlParams.get("year"), 10) || CONFIG.graph.yearMax)),
@@ -103,11 +107,14 @@ loadGraph().then(data => {
   buildControls(); layout(); draw(); fitView();
   // Deep link: ?sage=&place=&year=, same shape as on the map page.
   const sageParam = urlParams.get("sage"), placeParam = urlParams.get("place");
-  if (placeParam && nodes.some(n => n.placeId === placeParam)) placeFilter = placeParam;
-  if (sageParam && byId.has(sageParam)) {
-    const n = byId.get(sageParam);
-    if (state.year < n.startYear) { state.year = n.startYear; syncYearInput(); }
-    select(sageParam, true);
+  const placeId = placeParam && nodes.some(n => n.placeId === placeParam) ? placeParam
+    : placeParam && nodes.some(n => n.placeId === `place_${placeParam}`) ? `place_${placeParam}` : null;
+  if (placeId) placeFilter = placeId;
+  // Deep link by readable slug; legacy person_XX_YYY ids still resolve.
+  const sageNode = sageParam ? nodes.find(n => n.slug === sageParam || n.id === sageParam) : null;
+  if (sageNode) {
+    if (state.year < sageNode.placementStartYear) { state.year = sageNode.placementStartYear; syncYearInput(); }
+    select(sageNode.id, true);
   } else if (placeFilter) {
     state.scope = "all";
     document.querySelectorAll("#period-chips .chip").forEach(c =>
@@ -211,8 +218,8 @@ function layoutGenerations() {
   periods.forEach((p, li) => {
     const lane = nodes.filter(n => n.periodId === p.id)
       .sort((a, b) => a.generationOrder - b.generationOrder);
-    p.yearMin = Math.min(...lane.map(n => n.startYear));
-    p.yearMax = Math.max(...lane.map(n => n.endYear));
+    p.yearMin = Math.min(...lane.map(n => n.placementStartYear));
+    p.yearMax = Math.max(...lane.map(n => n.placementEndYear));
     const rows = [];
     for (let i = 0; i < lane.length; i += PER_ROW) rows.push(lane.slice(i, i + PER_ROW));
     const h = HEADER + rows.length * ROW_H + 18;
@@ -259,17 +266,17 @@ function layoutLanes(spaced) {
   nodes.forEach(n => lanes.get(n.periodId).push(n));
   periods.forEach((p, li) => {
     const lane = lanes.get(p.id).sort((a, b) => a.midYear - b.midYear || a.generationOrder - b.generationOrder);
-    p.yearMin = Math.min(...lane.map(n => n.startYear));
-    p.yearMax = Math.max(...lane.map(n => n.endYear));
+    p.yearMin = Math.min(...lane.map(n => n.placementStartYear));
+    p.yearMax = Math.max(...lane.map(n => n.placementEndYear));
     const rowsEndX = [];
     lane.forEach((n, i) => {
       if (spaced) {
         const t = p.yearMax > p.yearMin
-          ? (n.midYear - p.yearMin) / (p.yearMax - p.yearMin) : 0.5;
+          ? (((n.placementStartYear + n.placementEndYear) / 2) - p.yearMin) / (p.yearMax - p.yearMin) : 0.5;
         const rank = lane.length > 1 ? i / (lane.length - 1) : 0.5;
         n.x = LEFT + (0.35 * t + 0.65 * rank) * (W - LEFT - RIGHT);
       } else {
-        n.x = xFor(n.midYear);
+        n.x = xFor(((n.placementStartYear + n.placementEndYear) / 2));
       }
       n.r = 5 + Math.min(9, n.degree * 1.1);
       let row = rowsEndX.findIndex(end => n.x - end > 34);
@@ -290,7 +297,7 @@ function layoutLanes(spaced) {
 /* ================= Deep link and context ================= */
 function syncUrl() {
   const q = new URLSearchParams();
-  if (selected) q.set("sage", selected);
+  if (selected) q.set("sage", byId.get(selected)?.slug || selected);
   const place = selected ? byId.get(selected)?.placeId : placeFilter;
   if (place) q.set("place", place);
   q.set("year", state.year);
@@ -314,7 +321,7 @@ function buildControls() {
   const searchBox = document.getElementById("search-results");
   const searchItems = nodes.slice()
     .sort((a, b) => a.nameHe.localeCompare(b.nameHe, "he"))
-    .map(n => ({ nameHe: n.nameHe, sub: `${n.placeHe}, ${n.startYear}–${n.endYear}`, id: n.id }));
+    .map(n => ({ nameHe: n.nameHe, sub: `${n.placeHe}, ${n.startYear == null && n.endYear == null ? formatGraphYear(null) : `${formatGraphYear(n.startYear)}–${formatGraphYear(n.endYear)}`}`, id: n.id }));
   const searchMatches = q => searchItems
     .map(it => {
       const n = normName(it.nameHe);
@@ -395,7 +402,8 @@ function buildControls() {
     box.appendChild(label);
   });
   const bind = (id, key) => document.getElementById(id).addEventListener("change", e => { state[key] = e.target.checked; draw(); });
-  bind("toggle-successor", "successor"); bind("toggle-labels", "labels");
+  bind("toggle-successor", "successor"); bind("toggle-transmission", "transmission");
+  bind("toggle-colleague", "colleague"); bind("toggle-labels", "labels");
   document.querySelectorAll('input[name="layout"]').forEach(r =>
     r.addEventListener("change", e => {
       if (!e.target.checked) return;
@@ -410,10 +418,12 @@ function buildControls() {
   });
 }
 
-const visibleNode = n => n.startYear <= state.year && (state.layout === "dag"
+const visibleNode = n => n.placementStartYear <= state.year && (state.layout === "dag"
   ? (state.scope === "all" || n.periodId === state.scope)
   : state.periods.has(n.periodId));
 const visibleEdge = e => (e.type !== "successor" || state.successor)
+  && (e.type !== "transmission" || state.transmission)
+  && (e.type !== "colleague_pair" || state.colleague)
   && visibleNode(byId.get(e.fromId)) && visibleNode(byId.get(e.toId));
 
 function neighbors(id) {
@@ -441,6 +451,7 @@ function arrowDefs() {
 
 function edgeClass(e) {
   if (e.type === "successor") return "successor";
+  if (e.type === "transmission") return "transmission";
   if (e.type === "colleague_pair") return "colleague";
   if (e.type === "rival") return "rival";
   if (e.basis === "explicit") return "teacher explicit";
@@ -470,7 +481,7 @@ function drawDag() {
     svg.appendChild(el("path", {
       d: `M${a.x},${y1} C${a.x},${my} ${b.x},${my} ${b.x},${y2}`,
       class: "edge " + edgeClass(e) + (hl ? " hl" : (near ? " dim" : "")),
-      "marker-end": e.type === "predecessor_or_teacher" ? `url(#${hl ? "arrHl" : "arr"})` : "",
+      "marker-end": (e.type === "predecessor_or_teacher" || e.type === "transmission") ? `url(#${hl ? "arrHl" : "arr"})` : "",
     }));
   });
   nodes.forEach(n => {
@@ -528,7 +539,7 @@ function drawLanes() {
     svg.appendChild(el("path", {
       d,
       class: "edge " + edgeClass(e) + (hl ? " hl" : (near ? " dim" : "")),
-      "marker-end": e.type === "predecessor_or_teacher" ? `url(#${hl ? "arrHl" : "arr"})` : "",
+      "marker-end": (e.type === "predecessor_or_teacher" || e.type === "transmission") ? `url(#${hl ? "arrHl" : "arr"})` : "",
     }));
   });
   nodes.forEach(n => {
@@ -573,6 +584,8 @@ function select(id, center = false) {
   const students = edges.filter(e => e.fromId === id && e.type === "predecessor_or_teacher").map(e => byId.get(e.toId));
   const colleagues = edges.filter(e => e.type === "colleague_pair" && (e.fromId === id || e.toId === id))
     .map(e => byId.get(e.fromId === id ? e.toId : e.fromId));
+  const transFrom = edges.filter(e => e.type === "transmission" && e.toId === id).map(e => byId.get(e.fromId));
+  const transTo = edges.filter(e => e.type === "transmission" && e.fromId === id).map(e => byId.get(e.toId));
   const rivals = edges.filter(e => e.type === "rival" && (e.fromId === id || e.toId === id))
     .map(e => byId.get(e.fromId === id ? e.toId : e.fromId));
   const links = list => list.length
@@ -587,10 +600,10 @@ function select(id, center = false) {
     <button class="close" aria-label="${esc(G.cardClose)}">×</button>
     <h3>${esc(n.nameHe)}</h3>
     <div class="meta">${esc(n.periodLabelHe)} · ${esc(n.placeHe)}${n.yeshivaHe ? "<br/>" + esc(G.cardYeshiva) + esc(n.yeshivaHe) + (confHe ? " (" + esc(G.cardYeshivaConfidence) + esc(confHe) + ")" : "") : ""}<br/>
-    ${n.roleHe ? esc(n.roleHe) + " · " : ""}${formatGraphYear(n.startYear)}–${formatGraphYear(n.endYear)}<br/>
+    ${n.roleHe ? esc(n.roleHe) + " · " : ""}${n.startYear == null && n.endYear == null ? formatGraphYear(null) : `${formatGraphYear(n.startYear)}–${formatGraphYear(n.endYear)}`}<br/>
     ${+n.sourceParagraph >= 0 ? esc(G.cardParagraph) + esc(n.sourceParagraphHe || gematriaLabel(n.sourceParagraph)) : esc(G.cardNotFromIggeret)}</div>
     <div class="rel">${esc(G.cardTeachers)}${links(teachers)}<br/>
-    ${esc(G.cardStudents)}${links(students)}${colleagues.length ? `<br/>${esc(G.cardColleague)}${links(colleagues)}` : ""}${rivals.length ? `<br/>${esc(G.cardRival)}${links(rivals)}` : ""}</div>
+    ${esc(G.cardStudents)}${links(students)}${colleagues.length ? `<br/>${esc(G.cardColleague)}${links(colleagues)}` : ""}${transFrom.length ? `<br/>${esc(G.cardTransmissionFrom)}${links(transFrom)}` : ""}${transTo.length ? `<br/>${esc(G.cardTransmissionTo)}${links(transTo)}` : ""}${rivals.length ? `<br/>${esc(G.cardRival)}${links(rivals)}` : ""}</div>
     ${n.notes ? `<div class="notes">${esc(n.notes)}</div>` : ""}`;
   card.querySelector(".close").addEventListener("click", () => { selected = null; card.hidden = true; draw(); syncUrl(); });
   card.querySelectorAll("button.link").forEach(b =>

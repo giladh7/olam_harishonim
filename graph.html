@@ -6,7 +6,7 @@
   <!-- Title and every label below are filled from src/ui/strings.js by
        src/graph.js; this file carries no Hebrew (AGENTS.md rule 1). -->
   <title></title>
-  <link href="src/graph.css?v=8" rel="stylesheet" />
+  <link href="src/graph.css?v=9" rel="stylesheet" />
 </head>
 <body>
   <header id="topbar">
@@ -40,7 +40,10 @@
     <label><span class="swatch undecided"></span> <span id="legend-undecided"></span></label>
     <label><input type="checkbox" id="toggle-successor" />
       <span class="swatch successor"></span> <span id="legend-successor"></span></label>
-    <label><span class="swatch colleague"></span> <span id="legend-colleague"></span></label>
+    <label><input type="checkbox" id="toggle-transmission" />
+      <span class="swatch transmission"></span> <span id="legend-transmission"></span></label>
+    <label><input type="checkbox" id="toggle-colleague" />
+      <span class="swatch colleague"></span> <span id="legend-colleague"></span></label>
     <label><span class="swatch rival"></span> <span id="legend-rival"></span></label>
     <label><input type="checkbox" id="toggle-labels" checked /> <span id="toggle-labels-label"></span></label>
 
@@ -66,6 +69,6 @@
     <section id="card" hidden></section>
   </main>
 
-  <script type="module" src="src/graph.js?v=8"></script>
+  <script type="module" src="src/graph.js?v=9"></script>
 </body>
 </html>

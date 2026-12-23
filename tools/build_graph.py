@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build data/graph.json for graph.html from ../iggeret-data tables.
 Run from the project root:  python3 tools/build_graph.py
-Nodes = tenures (261 links); edges = relationships.csv (successor = next in
-the Iggeret list / predecessor_or_teacher / colleague_pair / rival).
+Nodes = tenures; edges = relationships.csv (successor = next in
+the Iggeret list / predecessor_or_teacher / transmission /
+colleague_pair / rival). Unknown years stay null; placement years
+(band window) are carried separately and never displayed as fact.
 Each teacher edge carries basis (explicit / derived_list_order / undecided),
 source (iggeret / rambam / seder_hadorot) and source_ref; each node
 carries yeshiva_he, yeshiva_confidence and generation_band so the DAG
@@ -27,6 +29,7 @@ for t in tenures:
     pid = t["person_id"]; per = periods[t["period_id"]]
     nodes.append({
         "id": pid,
+        "slug": people[pid].get("slug",""),
         "name": people[pid]["name_he"],
         "period_id": t["period_id"],
         "period": t["period_he"],
@@ -35,9 +38,11 @@ for t in tenures:
         "place": t["place_he"],
         "place_id": t.get("place_id", ""),
         "role": t["role_he"],
-        "year_start": int(float(t["year_start_ce"])),
-        "year_end": int(float(t["year_end_ce"])),
-        "year_mid": float(t["year_mid_ce"]),
+        "year_start": int(float(t["year_start_ce"])) if t["year_start_ce"] else None,
+        "year_end": int(float(t["year_end_ce"])) if t["year_end_ce"] else None,
+        "year_mid": float(t["year_mid_ce"]) if t["year_mid_ce"] else None,
+        "placement_year_start": int(float(t["placement_year_start_ce"])) if t.get("placement_year_start_ce") else None,
+        "placement_year_end": int(float(t["placement_year_end_ce"])) if t.get("placement_year_end_ce") else None,
         "generation_order": int(t["generation_order"]),
         "date_confidence": t["date_confidence"],
         "yeshiva": t.get("yeshiva_he",""),

@@ -81,9 +81,13 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 #active-list { max-height: 38vh; overflow-y: auto; }
 .years { white-space: nowrap; }
 
-/* Compact layer toggles in one row. */
-.layers-row { display: flex; gap: 14px; margin-top: 10px; }
-.layers-row label { display: inline-block; padding: 0; font-size: 13px; }
+/* Settings section, collapsed by default. */
+#settings-toggle {
+  margin-top: 10px; padding: 6px 2px; background: none; border: 0;
+  font-size: 13px; color: #556; cursor: pointer;
+}
+#settings { padding: 4px 2px 8px; }
+#settings label { font-size: 13px; }
 
 /* Timeline slider with a highlighted 100-year window band. The band
    gradient itself is painted from JS (paintWindowBand in main.js). */

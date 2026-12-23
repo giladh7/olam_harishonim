@@ -77,10 +77,21 @@ vendor/             MapLibre GL + Hebrew RTL plugin (local, no CDN)
 - A timeline slider that drags a 100-year window across -60 to 1038, with
   autoplay; filtering uses MapLibre `filter` expressions over properties
   derived from domain objects.
-- A static period-color legend, compact layer toggles, a collapsible list
-  of sages active in the selected window (closed by default; click a sage
-  to focus), and Hebrew info popups referencing the paragraph in the
-  Iggeret.
+- A static vertical period-color legend on the side of the map, a
+  collapsible list of sages active in the selected window (closed by
+  default; click a sage to focus), Hebrew info popups referencing the
+  paragraph in the Iggeret, and a settings section holding the optional
+  toggles (period groups, transition arcs, place labels).
+
+## Configuration
+
+Every front-end default lives in one place: `src/config.js`. It holds the
+basemap and viewport, period-group colors, the timeline range and window
+size, and `CONFIG.defaults` — the initial state of everything the settings
+section can change (place labels on, transition arcs off, all period
+groups shown, active list collapsed). Change a default there, not in
+`main.js` or `index.html`. Data locations and schemas belong to
+`src/data/`; Hebrew UI text belongs to `src/ui/strings.js`.
 
 ## Natural extension points
 

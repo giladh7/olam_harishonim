@@ -89,6 +89,9 @@ Consequences:
 - Do not edit vendored files in `vendor/`; they are third-party code with
   their own licenses.
 - Keep the GoatCounter analytics script in `index.html`.
+- All front-end configuration and defaults live in `src/config.js` only.
+  Do not hard-code a default (visibility, colors, timeline, initial
+  toggles) in `main.js`, `index.html`, or CSS; read it from `CONFIG`.
 - Before pushing, run `npm test`, serve the site locally
   (`python3 -m http.server 8000`), and check that the map, timeline,
   filters, active list, popups, and city cards still work — on both a

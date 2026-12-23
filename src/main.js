@@ -17,7 +17,7 @@ import { cityCardHtml } from "./ui/city-card.js";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
-  groupIds: new Set(PERIOD_GROUPS.map((group) => group.id)),
+  groupIds: new Set(CONFIG.defaults.periodGroups),
   playing: false,
   timer: null,
   dataset: null,
@@ -119,6 +119,7 @@ async function init() {
     return ["in", ["get", "groupId"], ["literal", [...state.groupIds]]];
   }
   function applyFilters() {
+    renderActiveList();
     if (!map.getLayer("tenures")) return;
     map.setFilter("tenures", ["all", windowFilter(), groupFilter()]);
     // A transition shows when its span overlaps the selected window.
@@ -127,10 +128,10 @@ async function init() {
       [">=", ["get", "toEndYear"], state.windowStart],
       groupFilter(),
     ]);
-    renderActiveList();
   }
 
   function renderActiveList() {
+    if (!state.dataset) return;
     const active = tenuresInWindow(
       state.dataset.tenures, state.windowStart, windowEnd(), state.groupIds);
     document.getElementById("year-label").textContent =
@@ -169,6 +170,11 @@ async function init() {
     document.getElementById("city-close").addEventListener("click", () => { el.hidden = true; });
   }
 
+  datasetPromise.then((dataset) => {
+    state.dataset = dataset;
+    renderActiveList();
+  }).catch((error) => console.warn("dataset failed to load", error));
+
   map.on("load", async () => {
     const dataset = await datasetPromise;
     state.dataset = dataset;
@@ -183,6 +189,7 @@ async function init() {
     // Transition arcs between centers (below the points).
     map.addLayer({
       id: "transitions", type: "line", source: "transitions",
+      layout: { visibility: CONFIG.defaults.showTransitionArcs ? "visible" : "none" },
       paint: {
         "line-color": colorExpression, "line-width": 1.6,
         "line-opacity": 0.55, "line-dasharray": [2, 1.5],
@@ -191,6 +198,7 @@ async function init() {
     // Places: fixed point plus label.
     map.addLayer({
       id: "places", type: "circle", source: "places",
+      layout: { visibility: CONFIG.defaults.showPlaceLabels ? "visible" : "none" },
       paint: {
         "circle-radius": 3, "circle-color": "#ffffff",
         "circle-stroke-color": "#444444", "circle-stroke-width": 1.2,
@@ -199,6 +207,7 @@ async function init() {
     map.addLayer({
       id: "place-labels", type: "symbol", source: "places",
       layout: {
+        visibility: CONFIG.defaults.showPlaceLabels ? "visible" : "none",
         "text-field": ["get", "nameHe"], "text-size": 13,
         // Must be a font the basemap glyph server knows (OpenFreeMap:
         // Noto Sans), otherwise labels do not load. MapLibre's default
@@ -288,14 +297,39 @@ async function init() {
     activeToggle.classList.toggle("open", expanded);
   });
 
-  document.getElementById("toggle-transitions").addEventListener("change", (e) =>
-    map.setLayoutProperty("transitions", "visibility",
-      e.target.checked ? "visible" : "none"));
-  document.getElementById("toggle-places").addEventListener("change", (e) => {
-    const v = e.target.checked ? "visible" : "none";
-    map.setLayoutProperty("places", "visibility", v);
-    map.setLayoutProperty("place-labels", "visibility", v);
+  // Settings section: everything removed from the main panel lives here,
+  // starting from CONFIG.defaults.
+  const settingsToggle = document.getElementById("settings-toggle");
+  settingsToggle.addEventListener("click", () => {
+    const section = document.getElementById("settings");
+    section.hidden = !section.hidden;
+    settingsToggle.setAttribute("aria-expanded", String(!section.hidden));
   });
+  document.getElementById("settings-periods").innerHTML = PERIOD_GROUPS.map((group) =>
+    `<label><input type="checkbox" value="${escapeHtml(group.id)}"
+      ${state.groupIds.has(group.id) ? "checked" : ""} />
+      <span class="dot" style="background:${groupColor(group.id)}"></span>${escapeHtml(STRINGS.periodGroups[group.id])}</label>`).join("");
+  document.getElementById("settings-periods").addEventListener("change", (e) => {
+    e.target.checked ? state.groupIds.add(e.target.value)
+                     : state.groupIds.delete(e.target.value);
+    applyFilters();
+  });
+  const transitionsToggle = document.getElementById("toggle-transitions");
+  transitionsToggle.checked = CONFIG.defaults.showTransitionArcs;
+  transitionsToggle.addEventListener("change", (e) => {
+    if (map.getLayer("transitions")) {
+      map.setLayoutProperty("transitions", "visibility",
+        e.target.checked ? "visible" : "none");
+    }
+  });
+  const placesToggle = document.getElementById("toggle-places");
+  placesToggle.checked = CONFIG.defaults.showPlaceLabels;
+  placesToggle.addEventListener("change", (e) => {
+    const v = e.target.checked ? "visible" : "none";
+    if (map.getLayer("places")) map.setLayoutProperty("places", "visibility", v);
+    if (map.getLayer("place-labels")) map.setLayoutProperty("place-labels", "visibility", v);
+  });
+  if (CONFIG.defaults.activeListOpen) activeToggle.click();
 
   const playBtn = document.getElementById("play");
   playBtn.addEventListener("click", () => {

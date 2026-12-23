@@ -1,0 +1,23 @@
+// Configuration contract: defaults live in src/config.js and stay valid.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+import { CONFIG } from "../src/config.js";
+import { PERIOD_GROUPS } from "../src/data/groups.js";
+
+test("defaults match the agreed site behavior", () => {
+  assert.equal(CONFIG.defaults.showPlaceLabels, true);
+  assert.equal(CONFIG.defaults.showTransitionArcs, false);
+  assert.equal(CONFIG.defaults.activeListOpen, false);
+  assert.deepEqual(CONFIG.defaults.periodGroups,
+    PERIOD_GROUPS.map((group) => group.id));
+});
+
+test("every period group has a color and a valid default window", () => {
+  for (const group of PERIOD_GROUPS) {
+    assert.match(CONFIG.groupColors[group.id], /^#[0-9a-f]{6}$/i);
+  }
+  assert.ok(CONFIG.defaultWindowStart >= CONFIG.yearMin);
+  assert.ok(CONFIG.defaultWindowStart + CONFIG.windowSizeYears <= CONFIG.yearMax);
+});

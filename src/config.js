@@ -16,15 +16,15 @@ export const CONFIG = {
   // printed historical atlas rather than a modern street map.
   style: "https://tiles.openfreemap.org/styles/positron",
   basemapColors: {
-    land: "#e9e7e0", // pale grey-white, relief shows outside territories
-    water: "#2f9fd8", // strong sea blue
-    waterway: "#5db3dd",
-    green: "#d8dcc8", // pale grey-green
+    land: "#ece0c4", // warm sand
+    water: "#a8c8dd", // soft sea blue
+    waterway: "#9dbfd4",
+    green: "#cfd8b4", // pale olive for parks and woods
     boundaryOpacity: 0.22, // modern borders stay faint
     labelOpacity: 0.55, // basemap labels stay in the background
     labelHalo: "rgba(246,238,220,0.8)",
     reliefOpacity: ["interpolate", ["linear"], ["zoom"],
-      3, 0.95, 5.2, 0.85, 7, 0.55, 8.5, 0.25],
+      3, 0.8, 5.2, 0.62, 7, 0.35, 8.5, 0.12],
   },
   center: [40.5, 33.2], // between the Land of Israel and Babylonia
   zoom: 5.2,
@@ -104,27 +104,27 @@ export const CONFIG = {
   regionLabelSize: ["interpolate", ["linear"], ["zoom"], 4.5, 13, 6, 17],
   regionLabelOpacity: ["interpolate", ["linear"], ["zoom"],
     6.8, 0.55, 8.5, 0.18],
-  regionLabelColor: "#4a3826",
+  regionLabelColor: "#5a4632",
 
   // --- Schematic territory layer ---
-  // Pale flat fills, like a printed historical atlas, under every
-  // other layer so dark city, sage, and territory lettering stays
-  // clearly readable over them in daylight. The polity name sits
-  // large and quiet inside its territory at low zoom and fades as
-  // the reader zooms in; a tiny anchor dot remains, and the hit
-  // area stays comfortable for phone taps.
-  polityFillOpacity: 0.78, // pale atlas fill; relief still hints through
-  polityOutlineColor: "#7a6a52", // one quiet border line between neighbors
+  // Deep muted semi-transparent fills, like a printed historical
+  // atlas, under every other layer so cities and sages stay
+  // readable. The polity name sits large and quiet inside its
+  // territory at low zoom and fades as the reader zooms in; a tiny
+  // anchor dot remains, and the hit area stays comfortable for
+  // phone taps. Dark lettering with a strong pale halo keeps
+  // names readable over the deeper fills.
+  polityFillOpacity: 0.36,
   polityOutlineOpacity: 0.55,
   polityMarkerRadius: 2.5,
   polityHitRadius: 16,
   polityLabelSize: ["interpolate", ["linear"], ["zoom"],
-    3.5, 14, 5.2, 23, 7, 18],
+    3.5, 12, 5.2, 18, 7, 16],
   polityLabelOpacity: ["interpolate", ["linear"], ["zoom"],
-    6.5, 0.92, 8.5, 0.3],
-  polityLabelColor: "#24231f",
+    6.5, 0.82, 8.5, 0.25],
+  polityLabelColor: "#171512",
   polityLabelHalo: "rgba(255,250,235,0.8)",
-  placeLabelColor: "#33291d",
+  placeLabelColor: "#211a12",
   placeLabelHalo: "rgba(255,250,235,0.95)",
 
   // --- Graph page defaults ---

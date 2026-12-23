@@ -5,17 +5,17 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=23";
-import { loadDataset, loadCityImage } from "./data/load.js?v=23";
-import { illustrationStems } from "./data/parse.js?v=23";
-import { PERIOD_GROUPS } from "./data/groups.js?v=23";
-import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=23";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=23";
-import { escapeHtml } from "./ui/html.js?v=23";
-import { activeListHtml } from "./ui/active-list.js?v=23";
-import { cityCardHtml } from "./ui/city-card.js?v=23";
-import { chooseMapHit } from "./ui/hit-test.js?v=23";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=23";
+import { CONFIG } from "./config.js?v=24";
+import { loadDataset, loadCityImage } from "./data/load.js?v=24";
+import { illustrationStems } from "./data/parse.js?v=24";
+import { PERIOD_GROUPS } from "./data/groups.js?v=24";
+import { tenuresInWindow, indexById, searchDataset, citySages, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=24";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, activeSagesAtPlaceLabel } from "./ui/strings.js?v=24";
+import { escapeHtml } from "./ui/html.js?v=24";
+import { activeListHtml } from "./ui/active-list.js?v=24";
+import { cityCardHtml } from "./ui/city-card.js?v=24";
+import { chooseMapHit } from "./ui/hit-test.js?v=24";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=24";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -451,8 +451,8 @@ async function init() {
           maxzoom: 9,
           paint: {
             "raster-opacity": colors.reliefOpacity,
-            "raster-saturation": -0.85, // grey-white relief
-            "raster-contrast": 0.08,
+            "raster-saturation": -0.18, // warm relief
+            "raster-contrast": -0.06,
             "raster-fade-duration": 300,
           },
         }, map.getLayer("park") ? "park" : undefined);
@@ -486,8 +486,9 @@ async function init() {
     map.addSource("rivers", { type: "geojson", data: riversSource(dataset.geography) });
     map.addSource("regions", { type: "geojson", data: regionsSource(dataset.geography) });
 
-    // Schematic territories first, under every other layer: pale fill
-    // so dark lettering stays readable, one quiet border line.
+    // Schematic territories first, under every other layer: soft
+    // deep muted fill, dashed outline in the polity color to
+    // signal approximate borders.
     const polityVisibility = state.showPolities ? "visible" : "none";
     map.addLayer({
       id: "polities", type: "fill", source: "polities",
@@ -502,9 +503,10 @@ async function init() {
       id: "polity-outlines", type: "line", source: "polities",
       layout: { visibility: polityVisibility },
       paint: {
-        "line-color": CONFIG.polityOutlineColor, "line-width": 1.2,
+        "line-color": ["get", "color"], "line-width": 1.4,
         "line-opacity": CONFIG.polityOutlineOpacity,
-              },
+        "line-dasharray": [4, 2],
+      },
     });
 
     // Mesopotamia geography over the territories, under the cities:
@@ -589,7 +591,7 @@ async function init() {
         "text-field": ["get", "labelHe"],
         "text-font": ["Noto Sans Bold"],
         "text-size": CONFIG.polityLabelSize,
-        "text-letter-spacing": 0.18, // large, spaced territory names
+        "text-letter-spacing": 0.04,
         "text-anchor": "center",
         "text-offset": [0, -1.1],
         "text-allow-overlap": false,

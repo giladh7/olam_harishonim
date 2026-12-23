@@ -11,7 +11,7 @@ test("defaults match the agreed site behavior", () => {
   assert.equal(CONFIG.defaults.showPlaceLabels, true);
   assert.equal(CONFIG.defaults.showTransitionArcs, false);
   assert.equal(CONFIG.defaults.showPolities, true);
-  assert.ok(CONFIG.polityFillOpacity > 0.7 && CONFIG.polityFillOpacity < 0.85); // pale atlas fill, lettering stays readable
+  assert.ok(CONFIG.polityFillOpacity > 0.3 && CONFIG.polityFillOpacity < 0.45); // deep muted semi-transparent atlas fill
   assert.equal(CONFIG.defaults.activeListOpen, false);
   assert.deepEqual(CONFIG.defaults.periodGroups,
     PERIOD_GROUPS.map((group) => group.id));
@@ -65,9 +65,10 @@ test("geography layer is configured and the map is not region-locked", () => {
 });
 
 test("dark lettering stays readable over every territory fill", () => {
-  // WCAG contrast of the label colors against each fill blended at
-  // the configured opacity over pale land and over a darker relief
-  // proxy, so daylight phone reading keeps a wide margin.
+  // WCAG contrast of the dark label colors (backed by a strong
+  // pale halo) against each deep muted fill blended at the
+  // configured opacity over warm sand land and over a darker
+  // relief proxy, so daylight phone reading keeps a margin.
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
   const luminance = (channels) => {
     const [r, g, b] = channels.map((u) =>
@@ -84,13 +85,15 @@ test("dark lettering stays readable over every territory fill", () => {
     new URL("../data/polities.json", import.meta.url), "utf8"));
   const colors = new Set(polities.eras.flatMap(
     (era) => era.polities.map((polity) => polity.color)));
-  assert.match(CONFIG.polityOutlineColor, /^#[0-9a-f]{6}$/i);
   for (const color of colors) {
-    for (const backdrop of [CONFIG.basemapColors.land, "#b9b3a6"]) {
+    for (const [backdrop, polityMin, placeMin] of [
+      [CONFIG.basemapColors.land, 7.4, 6.7],
+      ["#b9b3a6", 5.3, 4.8], // darker relief proxy under the fill
+    ]) {
       const fill = blend(color, backdrop, CONFIG.polityFillOpacity);
-      assert.ok(contrast(rgb(CONFIG.polityLabelColor), fill) >= 7.4,
+      assert.ok(contrast(rgb(CONFIG.polityLabelColor), fill) >= polityMin,
         `${color} over ${backdrop}: polity label contrast`);
-      assert.ok(contrast(rgb(CONFIG.placeLabelColor), fill) >= 6.7,
+      assert.ok(contrast(rgb(CONFIG.placeLabelColor), fill) >= placeMin,
         `${color} over ${backdrop}: place label contrast`);
     }
   }

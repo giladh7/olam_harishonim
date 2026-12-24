@@ -143,6 +143,11 @@ referenced by any loading or presentation code, and
 
 ## Warning
 
-This candidate list is not approved for publication. Do not load it in
-the app, expose it in the UI, or treat any row as a verified link
-without the stage-0 normalization and per-row source checks above.
+This candidate list is not approved for publication. The live map and
+graph never load it. The only exception is the separate simulation
+page (rishonim-simulation.html), which is labeled in its interface as
+a simulation for review with candidate data under source checking; it
+shows core candidates for 1038-1492 on a world map with sample years
+and example teacher links, and changes no live data. Do not treat any
+row as a verified link without the stage-0 normalization and per-row
+source checks above.

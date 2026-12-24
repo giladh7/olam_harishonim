@@ -168,3 +168,25 @@ export function gematriaLabel(n) {
   }
   return out.length === 1 ? out + "׳" : out.slice(0, -1) + '"' + out.slice(-1);
 }
+
+// Rishonim simulation page (rishonim-simulation.html). The page file
+// carries no Hebrew; every label is filled from here.
+export const SIM_STRINGS = {
+  title: "סימולציה — תקופת הראשונים",
+  heading: "תקופת הראשונים — סימולציה",
+  banner: "סימולציה לבדיקה בלבד · נתוני מועמדים בבקרת מקורות, לא גרסה מאושרת",
+  sub: "מרכזי תורה וחכמי ליבה, 1038–1492 · לחיצה על מרכז מציגה את חכמיו בשנה הנבחרת",
+  yearLabel: "שנה",
+  centersLabel: "מרכזים פעילים",
+  sagesLabel: "חכמי ליבה",
+  linksLabel: "קשרי רב–תלמיד לדוגמה",
+  legendCenter: "מרכז תורה פעיל בשנה הנבחרת",
+  legendLink: "קשר רב–תלמיד בין מרכזים (לדוגמה)",
+  legendNote: "גודל הסמן גדל בשקט עם מספר החכמים, בלי מספר על הסמן. שנים מקורבות; חכם מוצג משנות פעילותו המשוערות.",
+  mapLink: "למפת הדורות",
+  loading: "טוען סימולציה…",
+  loadError: "שגיאה בטעינת נתוני הסימולציה — יש להריץ שרת מקומי.",
+  centerSages: "חכמים במרכז בשנה הנבחרת",
+  works: "חיבורים",
+  source: "מקור",
+};

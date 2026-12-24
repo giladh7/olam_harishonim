@@ -1,7 +1,8 @@
 // Data layer: loading. Fetches the raw files and hands them to the parsers.
 // The presentation layer asks for a parsed dataset and never sees raw files.
 
-import { parseDataset, parseGraph, parseCityImageScript } from "./parse.js?v=27";
+import { parseDataset, parseGraph, parseCityImageScript } from "./parse.js?v=28";
+import { parseRishonimSimulation } from "./rishonim.js?v=28";
 
 export const DATA_URLS = {
   periods: "data/periods.csv",
@@ -48,4 +49,14 @@ export async function loadCityImage(stem, { fetchFn = fetch } = {}) {
 
 export async function loadGraph({ url = DATA_URLS.graph, fetchFn = fetch } = {}) {
   return parseGraph(await fetchFn(url).then((res) => res.json()));
+}
+
+// Simulation page only: unapproved Rishonim candidates plus centers.
+// The live map and graph never call this.
+export async function loadRishonimSimulation({ fetchFn = fetch } = {}) {
+  const [candidates, centers] = await Promise.all([
+    fetchFn("data/rishonim-candidates.json").then((res) => res.json()),
+    fetchFn("data/rishonim-centers.json").then((res) => res.json()),
+  ]);
+  return parseRishonimSimulation(candidates, centers);
 }

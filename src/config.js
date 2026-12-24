@@ -155,6 +155,20 @@ export const CONFIG = {
     yearMax: 1040,
   },
 
+  // --- Rishonim simulation page defaults ---
+  // Separate simulation page only; the live map never reads these.
+  simulation: {
+    yearMin: 1038,
+    yearMax: 1492,
+    defaultYear: 1150,
+    sampleYears: [1050, 1150, 1250, 1350, 1450],
+    center: [18, 38], // Mediterranean world, Spain to Babylonia
+    zoom: 3.4,
+    markerColor: "#8a4a2b",
+    markerStroke: "#fff8ea",
+    linkColor: "#2f5d7a",
+  },
+
   // --- Defaults ---
   // Initial state of everything the settings section can change.
   // The settings UI starts from these values; changing a default here

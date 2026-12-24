@@ -1,0 +1,727 @@
+[
+ {
+  "id": "cordoba",
+  "name_he": "קורדובה",
+  "lon": -4.78,
+  "lat": 37.88,
+  "aliases": [
+   "Cordoba",
+   "קורדובה"
+  ]
+ },
+ {
+  "id": "granada",
+  "name_he": "גרנדה",
+  "lon": -3.6,
+  "lat": 37.18,
+  "aliases": [
+   "Granada",
+   "גרנדה"
+  ]
+ },
+ {
+  "id": "lucena",
+  "name_he": "לוצנה",
+  "lon": -4.48,
+  "lat": 37.41,
+  "aliases": [
+   "Lucena",
+   "לוצנה",
+   "אליסנה"
+  ]
+ },
+ {
+  "id": "seville",
+  "name_he": "סביליה",
+  "lon": -5.99,
+  "lat": 37.39,
+  "aliases": [
+   "Seville",
+   "סביליה"
+  ]
+ },
+ {
+  "id": "malaga",
+  "name_he": "מלאגה",
+  "lon": -4.42,
+  "lat": 36.72,
+  "aliases": [
+   "Malaga",
+   "מלאגה"
+  ]
+ },
+ {
+  "id": "saragossa",
+  "name_he": "סרגוסה",
+  "lon": -0.88,
+  "lat": 41.65,
+  "aliases": [
+   "Saragossa",
+   "Zaragoza",
+   "סרגוסה"
+  ]
+ },
+ {
+  "id": "toledo",
+  "name_he": "טולדו",
+  "lon": -4.02,
+  "lat": 39.86,
+  "aliases": [
+   "Toledo",
+   "טולדו",
+   "טוליטולה"
+  ]
+ },
+ {
+  "id": "barcelona",
+  "name_he": "ברצלונה",
+  "lon": 2.17,
+  "lat": 41.39,
+  "aliases": [
+   "Barcelona",
+   "ברצלונה"
+  ]
+ },
+ {
+  "id": "girona",
+  "name_he": "גירונה",
+  "lon": 2.82,
+  "lat": 41.98,
+  "aliases": [
+   "Girona",
+   "Gerona",
+   "גירונה"
+  ]
+ },
+ {
+  "id": "tudela",
+  "name_he": "טודלה",
+  "lon": -1.61,
+  "lat": 42.06,
+  "aliases": [
+   "Tudela",
+   "טודלה"
+  ]
+ },
+ {
+  "id": "valencia",
+  "name_he": "ולנסיה",
+  "lon": -0.38,
+  "lat": 39.47,
+  "aliases": [
+   "Valencia",
+   "ולנסיה"
+  ]
+ },
+ {
+  "id": "majorca",
+  "name_he": "מיורקה",
+  "lon": 2.65,
+  "lat": 39.57,
+  "aliases": [
+   "Majorca",
+   "Mallorca",
+   "מיורקה"
+  ]
+ },
+ {
+  "id": "lisbon",
+  "name_he": "ליסבון",
+  "lon": -9.14,
+  "lat": 38.72,
+  "aliases": [
+   "Lisbon",
+   "ליסבון"
+  ]
+ },
+ {
+  "id": "denia",
+  "name_he": "דניה",
+  "lon": 0.11,
+  "lat": 38.84,
+  "aliases": [
+   "Denia",
+   "דניה"
+  ]
+ },
+ {
+  "id": "zamora",
+  "name_he": "סמורה",
+  "lon": -5.74,
+  "lat": 41.5,
+  "aliases": [
+   "Zamora",
+   "סמורה"
+  ]
+ },
+ {
+  "id": "narbonne",
+  "name_he": "נרבונה",
+  "lon": 3.0,
+  "lat": 43.18,
+  "aliases": [
+   "Narbonne",
+   "נרבונה"
+  ]
+ },
+ {
+  "id": "lunel",
+  "name_he": "לוניל",
+  "lon": 4.13,
+  "lat": 43.68,
+  "aliases": [
+   "Lunel",
+   "לוניל"
+  ]
+ },
+ {
+  "id": "montpellier",
+  "name_he": "מונפלייה",
+  "lon": 3.88,
+  "lat": 43.61,
+  "aliases": [
+   "Montpellier",
+   "מונפלייה"
+  ]
+ },
+ {
+  "id": "posquieres",
+  "name_he": "פוזקייר",
+  "lon": 4.19,
+  "lat": 43.75,
+  "aliases": [
+   "Posquieres",
+   "פוזקייר",
+   "Vauvert"
+  ]
+ },
+ {
+  "id": "marseille",
+  "name_he": "מרסיי",
+  "lon": 5.37,
+  "lat": 43.3,
+  "aliases": [
+   "Marseille",
+   "מרסיי"
+  ]
+ },
+ {
+  "id": "nimes",
+  "name_he": "נים",
+  "lon": 4.36,
+  "lat": 43.84,
+  "aliases": [
+   "Nimes",
+   "נים"
+  ]
+ },
+ {
+  "id": "troyes",
+  "name_he": "טרואה",
+  "lon": 4.07,
+  "lat": 48.3,
+  "aliases": [
+   "Troyes",
+   "טרואה"
+  ]
+ },
+ {
+  "id": "rameru",
+  "name_he": "רמרו",
+  "lon": 4.3,
+  "lat": 48.15,
+  "aliases": [
+   "Rameru",
+   "רמרו",
+   "Ramerupt"
+  ]
+ },
+ {
+  "id": "paris",
+  "name_he": "פאריס",
+  "lon": 2.35,
+  "lat": 48.86,
+  "aliases": [
+   "Paris",
+   "פאריס",
+   "פריז"
+  ]
+ },
+ {
+  "id": "dampierre",
+  "name_he": "דמפייר",
+  "lon": 5.02,
+  "lat": 48.39,
+  "aliases": [
+   "Dampierre",
+   "דמפייר"
+  ]
+ },
+ {
+  "id": "orleans",
+  "name_he": "אורליאן",
+  "lon": 1.91,
+  "lat": 47.9,
+  "aliases": [
+   "Orleans",
+   "אורליאן"
+  ]
+ },
+ {
+  "id": "corbeil",
+  "name_he": "קורביי",
+  "lon": 2.48,
+  "lat": 48.61,
+  "aliases": [
+   "Corbeil",
+   "קורביי"
+  ]
+ },
+ {
+  "id": "mainz",
+  "name_he": "מגנצא",
+  "lon": 8.27,
+  "lat": 50.0,
+  "aliases": [
+   "Mainz",
+   "מגנצא",
+   "מיינץ"
+  ]
+ },
+ {
+  "id": "worms",
+  "name_he": "וורמייזא",
+  "lon": 8.35,
+  "lat": 49.63,
+  "aliases": [
+   "Worms",
+   "וורמייזא"
+  ]
+ },
+ {
+  "id": "speyer",
+  "name_he": "שפיירא",
+  "lon": 8.43,
+  "lat": 49.32,
+  "aliases": [
+   "Speyer",
+   "שפיירא"
+  ]
+ },
+ {
+  "id": "cologne",
+  "name_he": "קלן",
+  "lon": 6.96,
+  "lat": 50.94,
+  "aliases": [
+   "Cologne",
+   "קלן"
+  ]
+ },
+ {
+  "id": "bonn",
+  "name_he": "בון",
+  "lon": 7.1,
+  "lat": 50.74,
+  "aliases": [
+   "Bonn",
+   "בון"
+  ]
+ },
+ {
+  "id": "regensburg",
+  "name_he": "רגנסבורג",
+  "lon": 12.1,
+  "lat": 49.02,
+  "aliases": [
+   "Regensburg",
+   "רגנסבורג"
+  ]
+ },
+ {
+  "id": "wuerzburg",
+  "name_he": "וירצבורג",
+  "lon": 9.93,
+  "lat": 49.79,
+  "aliases": [
+   "Wuerzburg",
+   "Wurzburg",
+   "וירצבורג"
+  ]
+ },
+ {
+  "id": "vienna",
+  "name_he": "וינה",
+  "lon": 16.37,
+  "lat": 48.21,
+  "aliases": [
+   "Vienna",
+   "וינה"
+  ]
+ },
+ {
+  "id": "prague",
+  "name_he": "פראג",
+  "lon": 14.42,
+  "lat": 50.08,
+  "aliases": [
+   "Prague",
+   "פראג"
+  ]
+ },
+ {
+  "id": "nuremberg",
+  "name_he": "נירנברג",
+  "lon": 11.08,
+  "lat": 49.45,
+  "aliases": [
+   "Nuremberg",
+   "נירנברג"
+  ]
+ },
+ {
+  "id": "wiener-neustadt",
+  "name_he": "וינר נוישטט",
+  "lon": 16.24,
+  "lat": 47.81,
+  "aliases": [
+   "Wiener Neustadt",
+   "וינר נוישטט"
+  ]
+ },
+ {
+  "id": "augsburg",
+  "name_he": "אאוגסבורג",
+  "lon": 10.9,
+  "lat": 48.37,
+  "aliases": [
+   "Augsburg",
+   "אאוגסבורג"
+  ]
+ },
+ {
+  "id": "rothenburg",
+  "name_he": "רוטנבורג",
+  "lon": 10.18,
+  "lat": 49.38,
+  "aliases": [
+   "Rothenburg",
+   "רוטנבורג"
+  ]
+ },
+ {
+  "id": "erfurt",
+  "name_he": "ארפורט",
+  "lon": 11.03,
+  "lat": 50.98,
+  "aliases": [
+   "Erfurt",
+   "ארפורט"
+  ]
+ },
+ {
+  "id": "metz",
+  "name_he": "מץ",
+  "lon": 6.18,
+  "lat": 49.12,
+  "aliases": [
+   "Metz",
+   "מץ"
+  ]
+ },
+ {
+  "id": "london",
+  "name_he": "לונדון",
+  "lon": -0.13,
+  "lat": 51.51,
+  "aliases": [
+   "London",
+   "לונדון"
+  ]
+ },
+ {
+  "id": "rome",
+  "name_he": "רומא",
+  "lon": 12.5,
+  "lat": 41.89,
+  "aliases": [
+   "Rome",
+   "רומא"
+  ]
+ },
+ {
+  "id": "bari",
+  "name_he": "בארי",
+  "lon": 16.87,
+  "lat": 41.12,
+  "aliases": [
+   "Bari",
+   "בארי"
+  ]
+ },
+ {
+  "id": "otranto",
+  "name_he": "אוטרנטו",
+  "lon": 18.49,
+  "lat": 40.15,
+  "aliases": [
+   "Otranto",
+   "אוטרנטו"
+  ]
+ },
+ {
+  "id": "salerno",
+  "name_he": "סלרנו",
+  "lon": 14.77,
+  "lat": 40.68,
+  "aliases": [
+   "Salerno",
+   "סלרנו"
+  ]
+ },
+ {
+  "id": "naples",
+  "name_he": "נאפולי",
+  "lon": 14.27,
+  "lat": 40.85,
+  "aliases": [
+   "Naples",
+   "נאפולי",
+   "Naples court"
+  ]
+ },
+ {
+  "id": "bologna",
+  "name_he": "בולוניה",
+  "lon": 11.34,
+  "lat": 44.49,
+  "aliases": [
+   "Bologna",
+   "בולוניה"
+  ]
+ },
+ {
+  "id": "padua",
+  "name_he": "פדובה",
+  "lon": 11.88,
+  "lat": 45.41,
+  "aliases": [
+   "Padua",
+   "פדובה"
+  ]
+ },
+ {
+  "id": "venice",
+  "name_he": "ונציה",
+  "lon": 12.34,
+  "lat": 45.44,
+  "aliases": [
+   "Venice",
+   "ונציה"
+  ]
+ },
+ {
+  "id": "mantua",
+  "name_he": "מנטובה",
+  "lon": 10.79,
+  "lat": 45.16,
+  "aliases": [
+   "Mantua",
+   "מנטובה"
+  ]
+ },
+ {
+  "id": "palermo",
+  "name_he": "פלרמו",
+  "lon": 13.36,
+  "lat": 38.12,
+  "aliases": [
+   "Palermo",
+   "פלרמו"
+  ]
+ },
+ {
+  "id": "lucca",
+  "name_he": "לוקה",
+  "lon": 10.51,
+  "lat": 43.84,
+  "aliases": [
+   "Lucca",
+   "לוקה"
+  ]
+ },
+ {
+  "id": "constantinople",
+  "name_he": "קונסטנטינופול",
+  "lon": 28.98,
+  "lat": 41.01,
+  "aliases": [
+   "Constantinople",
+   "קונסטנטינופול",
+   "איסטנבול"
+  ]
+ },
+ {
+  "id": "candia",
+  "name_he": "קנדיה",
+  "lon": 25.18,
+  "lat": 35.34,
+  "aliases": [
+   "Candia",
+   "קנדיה",
+   "כרתים"
+  ]
+ },
+ {
+  "id": "corfu",
+  "name_he": "קורפו",
+  "lon": 19.92,
+  "lat": 39.62,
+  "aliases": [
+   "Corfu",
+   "קורפו"
+  ]
+ },
+ {
+  "id": "jerusalem",
+  "name_he": "ירושלים",
+  "lon": 35.21,
+  "lat": 31.77,
+  "aliases": [
+   "Jerusalem",
+   "ירושלים"
+  ]
+ },
+ {
+  "id": "acre",
+  "name_he": "עכו",
+  "lon": 35.08,
+  "lat": 32.93,
+  "aliases": [
+   "Acre",
+   "עכו"
+  ]
+ },
+ {
+  "id": "safed",
+  "name_he": "צפת",
+  "lon": 35.5,
+  "lat": 32.97,
+  "aliases": [
+   "Safed",
+   "צפת"
+  ]
+ },
+ {
+  "id": "damascus",
+  "name_he": "דמשק",
+  "lon": 36.29,
+  "lat": 33.51,
+  "aliases": [
+   "Damascus",
+   "דמשק"
+  ]
+ },
+ {
+  "id": "aleppo",
+  "name_he": "חלב",
+  "lon": 37.16,
+  "lat": 36.2,
+  "aliases": [
+   "Aleppo",
+   "חלב"
+  ]
+ },
+ {
+  "id": "baghdad",
+  "name_he": "בגדאד",
+  "lon": 44.37,
+  "lat": 33.31,
+  "aliases": [
+   "Baghdad",
+   "בגדאד"
+  ]
+ },
+ {
+  "id": "fustat",
+  "name_he": "פוסטאט",
+  "lon": 31.23,
+  "lat": 30.01,
+  "aliases": [
+   "Fustat",
+   "פוסטאט",
+   "קהיר",
+   "Cairo"
+  ]
+ },
+ {
+  "id": "alexandria",
+  "name_he": "אלכסנדריה",
+  "lon": 29.92,
+  "lat": 31.2,
+  "aliases": [
+   "Alexandria",
+   "אלכסנדריה"
+  ]
+ },
+ {
+  "id": "kairouan",
+  "name_he": "קירואן",
+  "lon": 10.1,
+  "lat": 35.68,
+  "aliases": [
+   "Kairouan",
+   "קירואן"
+  ]
+ },
+ {
+  "id": "fez",
+  "name_he": "פאס",
+  "lon": -5.0,
+  "lat": 34.03,
+  "aliases": [
+   "Fez",
+   "פאס"
+  ]
+ },
+ {
+  "id": "algiers",
+  "name_he": "אלג'יר",
+  "lon": 3.06,
+  "lat": 36.75,
+  "aliases": [
+   "Algiers",
+   "אלג'יר"
+  ]
+ },
+ {
+  "id": "tunis",
+  "name_he": "תוניס",
+  "lon": 10.18,
+  "lat": 36.8,
+  "aliases": [
+   "Tunis",
+   "תוניס"
+  ]
+ },
+ {
+  "id": "sanaa",
+  "name_he": "צנעא",
+  "lon": 44.21,
+  "lat": 15.35,
+  "aliases": [
+   "Sanaa",
+   "צנעא"
+  ]
+ },
+ {
+  "id": "aden",
+  "name_he": "עדן",
+  "lon": 45.03,
+  "lat": 12.79,
+  "aliases": [
+   "Aden",
+   "עדן"
+  ]
+ }
+]

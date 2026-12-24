@@ -89,14 +89,20 @@ test("rishonim preparation does not change the live links or periods", () => {
   assert.equal(periodRows.length, 8, "periods.csv: header plus 7 periods");
 });
 
-test("rishonim candidates are not referenced by loading or presentation code", () => {
+test("rishonim candidates feed only the simulation, never the live pages", () => {
+  // The separate simulation page may load the unapproved candidate
+  // list through the data layer; the live map and graph must not.
+  const allowed = new Set(["src/data/load.js", "src/data/rishonim.js"]);
   const codeFiles = [
     ...walk(join(root, "src")),
     "index.html",
     "graph.html",
   ];
   for (const relPath of codeFiles) {
+    if (allowed.has(relPath)) continue;
     assert.ok(!read(relPath).includes("rishonim-candidates"),
       `${relPath} must not reference the unapproved candidate list`);
   }
+  assert.doesNotMatch(read("src/main.js"), /rishonim/);
+  assert.doesNotMatch(read("src/graph.js"), /rishonim/);
 });

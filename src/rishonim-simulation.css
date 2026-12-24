@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
+#map { position: fixed; inset: 0; }
+#panel {
+  position: fixed; top: 12px; inset-inline-start: 12px; width: 320px;
+  max-height: calc(100vh - 24px); overflow-y: auto;
+  background: rgba(252,248,238,.97); border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.25); padding: 14px 16px; z-index: 2;
+}
+#banner {
+  background: #8a4a2b; color: #fff8ea; border-radius: 8px;
+  padding: 7px 10px; font-size: 13px; font-weight: 700; text-align: center;
+}
+#panel h1 { margin: 10px 0 0; font-size: 20px; }
+.sub { margin: 4px 0 10px; color: #555; font-size: 13px; line-height: 1.45; }
+.year-row { display: flex; justify-content: space-between; align-items: baseline; }
+#year-value { font-size: 22px; }
+#year { width: 100%; margin-top: 6px; }
+#sample-years { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+#sample-years button {
+  border: 1px solid #c9b48a; background: #fff8ea; border-radius: 999px;
+  padding: 5px 12px; font-size: 14px; cursor: pointer;
+}
+#sample-years button.active { background: #8a4a2b; color: #fff8ea; border-color: #8a4a2b; }
+#counts { font-size: 14px; color: #333; margin: 12px 0 0; }
+#center-card { margin-top: 14px; border-top: 2px solid #8a4a2b; padding-top: 8px; font-size: 14px; }
+#center-card h2 { margin: 0 0 6px; font-size: 18px; }
+#center-card ul { margin: 0; padding-inline-start: 18px; line-height: 1.55; }
+#center-card .meta { color: #666; font-size: 12px; }
+#legend { margin-top: 14px; font-size: 13px; color: #444; line-height: 1.6; }
+#legend .dot {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  background: #8a4a2b; border: 2px solid #fff8ea; margin-inline-end: 6px;
+  box-shadow: 0 0 0 1px #c9b48a; vertical-align: middle;
+}
+#legend .line {
+  display: inline-block; width: 22px; border-top: 2px dashed #2f5d7a;
+  margin-inline-end: 6px; vertical-align: middle;
+}
+@media (max-width: 640px) {
+  #panel { width: calc(100vw - 24px); max-height: 52vh; }
+}

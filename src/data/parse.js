@@ -8,8 +8,8 @@
 //
 // No DOM, no window, no MapLibre: pure functions, testable under Node.
 
-import { groupIdForPeriod } from "./groups.js?v=31";
-import { parseRishonimLayer } from "./rishonim.js?v=31";
+import { groupIdForPeriod } from "./groups.js?v=32";
+import { parseRishonimLayer } from "./rishonim.js?v=32";
 
 function requireFeatures(geojson, label) {
   if (!geojson || !Array.isArray(geojson.features)) {

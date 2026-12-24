@@ -370,3 +370,13 @@ test("mesopotamia geography: both rivers and ancient region names", () => {
     ["aram-naharaim", "assyria", "babylonia"]);
   assert.ok(geography.noteHe.length > 20);
 });
+
+test("Rishonim candidates are active in the 1150-1250 window", () => {
+  const groups = new Set(PERIOD_GROUPS.map((group) => group.id));
+  const active = tenuresInWindow(dataset.tenures, 1150, 1250, groups);
+  const candidates = active.filter((tenure) => tenure.candidate);
+  assert.ok(candidates.length >= 50,
+    `expected many Rishonim candidates, got ${candidates.length}`);
+  const places = new Set(candidates.map((tenure) => tenure.placeId));
+  assert.ok(places.size >= 20, `expected many centers, got ${places.size}`);
+});

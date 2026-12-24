@@ -102,3 +102,20 @@ test("dark lettering stays readable over every territory fill", () => {
     }
   }
 });
+
+test("timeline reaches the Rishonim centuries, static slider included", () => {
+  // Regression: the static slider max stayed at 938 (window ending
+  // 1038) while the config already allowed 1492, so a cached or
+  // not-yet-scripted page could never show the Rishonim layer.
+  assert.equal(CONFIG.yearMax, 1492);
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const slider = html.match(/<input id="year"[^>]*max="(-?\d+)"/);
+  assert.ok(slider, "year slider present");
+  assert.equal(Number(slider[1]), CONFIG.yearMax - CONFIG.windowSizeYears);
+  assert.ok(html.includes("1492"), "1492 tick label present");
+  // A deep link year=1150 must not be clamped back to the Geonim.
+  const clamp = (year) => Math.max(CONFIG.yearMin,
+    Math.min(CONFIG.yearMax - CONFIG.windowSizeYears, year));
+  assert.equal(clamp(1150), 1150);
+  assert.equal(clamp(1492), CONFIG.yearMax - CONFIG.windowSizeYears);
+});

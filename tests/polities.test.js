@@ -166,6 +166,21 @@ test("no polity fill covers the sea", () => {
     persianGulf: [51.5, 26.8],
     blackSea: [35.0, 43.0],
     caspianSea: [51.0, 40.0],
+    // Straits and gulfs named in the geography pass: borders are
+    // clipped to the Natural Earth coastline by coordinates, so
+    // these waters must stay uncolored in every era.
+    bosphorus: [29.05, 41.15],
+    dardanelles: [26.4, 40.15],
+    seaOfMarmara: [28.2, 40.75],
+    northAegean: [24.5, 40.2],
+    ionianSea: [20.0, 38.0],
+    adriaticSea: [18.0, 42.0],
+    westBlackSea: [28.5, 43.5],
+    southCaspian: [50.8, 37.2],
+    gulfOfSuez: [32.9, 28.9],
+    gulfOfAqaba: [34.95, 28.9],
+    headOfPersianGulf: [48.9, 29.9],
+    gulfOfOman: [57.0, 25.5],
   };
   for (const era of data.eras) {
     for (const polity of era.polities) {

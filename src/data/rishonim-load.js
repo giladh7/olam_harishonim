@@ -4,7 +4,7 @@
 // serve a stale module graph, and a missing named export would
 // blank the whole page before any text is filled in.
 
-import { parseRishonimSimulation } from "./rishonim.js?v=32";
+import { parseRishonimSimulation } from "./rishonim.js?v=33";
 
 export const SIMULATION_LOAD_TIMEOUT_MS = 8000;
 

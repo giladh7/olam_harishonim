@@ -56,3 +56,26 @@ test("simulation page is labeled and separate from the live pages", () => {
   const strings = read("src/ui/strings.js");
   assert.match(strings, /SIM_STRINGS/);
 });
+
+test("simulation page never renders blank when modules are stale", () => {
+  const page = read("rishonim-simulation.html");
+  // Static fallback text is visible even if no script runs.
+  assert.match(page, /Simulation for review only/);
+  assert.match(page, /Loading simulation/);
+  assert.match(page, /id="fallback-list"/);
+  const script = read("src/rishonim-simulation.js");
+  // No static named imports from shared modules that a preview host
+  // may serve stale without the simulation exports.
+  assert.doesNotMatch(script, /^import .*from "\.\/config\.js/m);
+  assert.doesNotMatch(script, /^import .*from "\.\/ui\/strings\.js/m);
+  assert.doesNotMatch(script, /^import .*from "\.\/data\/load\.js/m);
+  // Shared config is optional, and a missing map falls back to a list.
+  assert.match(script, /await import\("\.\/config\.js/);
+  assert.match(script, /renderFallbackList/);
+  assert.match(script, /map unavailable, showing list fallback/);
+  // Hebrew UI strings ship as data values in their own new file.
+  const strings = JSON.parse(read("data/rishonim-simulation-strings.json"));
+  for (const key of ["banner", "heading", "loading", "loadError", "fallbackList"]) {
+    assert.ok(strings[key], key);
+  }
+});

@@ -5,26 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rishonim simulation</title>
   <link href="vendor/maplibre-gl.css" rel="stylesheet" />
-  <link href="src/rishonim-simulation.css?v=28" rel="stylesheet" />
+  <link href="src/rishonim-simulation.css?v=29" rel="stylesheet" />
 </head>
 <body>
   <div id="map"></div>
   <aside id="panel">
-    <div id="banner"></div>
-    <h1 id="heading"></h1>
-    <p class="sub" id="sub"></p>
+    <div id="banner">Simulation for review only</div>
+    <h1 id="heading">Rishonim simulation</h1>
+    <p class="sub" id="sub">Loading centers and sages, 1038-1492.</p>
     <div class="year-row">
-      <span id="year-label"></span>
+      <span id="year-label">Year</span>
       <strong id="year-value"></strong>
     </div>
     <input id="year" type="range" step="1" />
     <div id="sample-years"></div>
-    <p id="counts"></p>
+    <p id="counts">Loading simulation...</p>
     <section id="center-card" hidden></section>
+    <section id="fallback-list" hidden></section>
     <section id="legend"></section>
-    <p class="sub"><a href="index.html" id="map-link"></a></p>
+    <p class="sub"><a href="index.html" id="map-link">Generations map</a></p>
+    <noscript><p class="sub">This simulation needs JavaScript.</p></noscript>
   </aside>
   <script src="vendor/maplibre-gl.js"></script>
-  <script type="module" src="src/rishonim-simulation.js?v=28"></script>
+  <script type="module" src="src/rishonim-simulation.js?v=29"></script>
 </body>
 </html>

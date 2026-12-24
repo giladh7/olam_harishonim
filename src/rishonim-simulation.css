@@ -40,3 +40,6 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 @media (max-width: 640px) {
   #panel { width: calc(100vw - 24px); max-height: 52vh; }
 }
+#fallback-list { margin-top: 14px; border-top: 2px solid #8a4a2b; padding-top: 8px; font-size: 14px; }
+#fallback-list ul { margin: 0; padding-inline-start: 18px; line-height: 1.55; }
+#fallback-list .meta { color: #666; font-size: 12px; }

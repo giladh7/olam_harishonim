@@ -92,7 +92,7 @@ test("rishonim preparation does not change the live links or periods", () => {
 test("rishonim candidates feed only the simulation, never the live pages", () => {
   // The separate simulation page may load the unapproved candidate
   // list through the data layer; the live map and graph must not.
-  const allowed = new Set(["src/data/load.js", "src/data/rishonim.js"]);
+  const allowed = new Set(["src/data/load.js", "src/data/rishonim.js", "src/data/rishonim-load.js"]);
   const codeFiles = [
     ...walk(join(root, "src")),
     "index.html",

@@ -1,8 +1,8 @@
 // Data layer: loading. Fetches the raw files and hands them to the parsers.
 // The presentation layer asks for a parsed dataset and never sees raw files.
 
-import { parseDataset, parseGraph, parseCityImageScript } from "./parse.js?v=28";
-import { parseRishonimSimulation } from "./rishonim.js?v=28";
+import { parseDataset, parseGraph, parseCityImageScript } from "./parse.js?v=29";
+import { parseRishonimSimulation } from "./rishonim.js?v=29";
 
 export const DATA_URLS = {
   periods: "data/periods.csv",

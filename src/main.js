@@ -5,18 +5,18 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=33";
-import { loadDataset, loadCityImage } from "./data/load.js?v=33";
-import { illustrationStems } from "./data/parse.js?v=33";
-import { PERIOD_GROUPS } from "./data/groups.js?v=33";
-import { tenuresInWindow, indexById, searchDataset, citySages, citySagesInWindow, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=33";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, citySagesInWindowLabel } from "./ui/strings.js?v=33";
-import { escapeHtml } from "./ui/html.js?v=33";
-import { activeListHtml } from "./ui/active-list.js?v=33";
-import { cityCardHtml } from "./ui/city-card.js?v=33";
-import { chooseMapHit } from "./ui/hit-test.js?v=33";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=33";
-import { createCityClickTracker } from "./ui/city-click.js?v=33";
+import { CONFIG } from "./config.js?v=34";
+import { loadDataset, loadCityImage } from "./data/load.js?v=34";
+import { illustrationStems } from "./data/parse.js?v=34";
+import { PERIOD_GROUPS } from "./data/groups.js?v=34";
+import { tenuresInWindow, indexById, searchDataset, citySages, citySagesInWindow, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=34";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, citySagesInWindowLabel } from "./ui/strings.js?v=34";
+import { escapeHtml } from "./ui/html.js?v=34";
+import { activeListHtml } from "./ui/active-list.js?v=34";
+import { cityCardHtml } from "./ui/city-card.js?v=34";
+import { chooseMapHit } from "./ui/hit-test.js?v=34";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=34";
+import { createCityClickTracker } from "./ui/city-click.js?v=34";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -95,12 +95,18 @@ function clustersSource(clusters) {
   };
 }
 
+function ringArea(ring) {
+  return Math.abs(ring.reduce((sum, point, i) => {
+    const next = ring[(i + 1) % ring.length];
+    return sum + point[0] * next[1] - next[0] * point[1];
+  }, 0)) / 2;
+}
+
 function polityArea(polity) {
-  return polity.rings.reduce((total, ring) => total + Math.abs(
-    ring.reduce((sum, point, i) => {
-      const next = ring[(i + 1) % ring.length];
-      return sum + point[0] * next[1] - next[0] * point[1];
-    }, 0)), 0);
+  // Exterior area minus holes (enclaves and gulfs).
+  return polity.polygons.reduce((total, polygon) => total
+    + ringArea(polygon[0])
+    - polygon.slice(1).reduce((sum, hole) => sum + ringArea(hole), 0), 0);
 }
 
 function politiesSource(era) {
@@ -108,10 +114,10 @@ function politiesSource(era) {
     type: "FeatureCollection",
     features: (era?.polities || []).map((polity) => ({
       type: "Feature",
-      // One ring per landmass: mainland plus islands, never a
-      // colour bridge across the sea.
-      geometry: { type: "MultiPolygon",
-        coordinates: polity.rings.map((ring) => [ring]) },
+      // One polygon per landmass: mainland plus islands, with
+      // holes for enclaves and gulfs, never a colour bridge
+      // across the sea.
+      geometry: { type: "MultiPolygon", coordinates: polity.polygons },
       properties: {
         polityId: polity.id, color: polity.color,
         sortKey: -polityArea(polity),

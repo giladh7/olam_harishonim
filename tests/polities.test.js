@@ -13,9 +13,18 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const data = JSON.parse(readFileSync(join(root, "data/polities.json"), "utf8"));
+for (const era of data.eras) {
+  for (const polity of era.polities) {
+    polity.polygon = data.geometries[polity.geometry];
+  }
+}
 
-// Each polity is one or more closed rings (mainland plus islands).
-const ringsOf = (polity) => polity.polygon.map((ring) => ring.slice(0, -1));
+// Each polity is one or more polygons (mainland plus islands);
+// each polygon is an exterior ring plus any hole rings.
+const ringsOf = (polity) => polity.polygon.map((polygon) => polygon[0].slice(0, -1));
+const holesOf = (polity) => polity.polygon.flatMap(
+  (polygon) => polygon.slice(1).map((ring) => ring.slice(0, -1)));
+const allRingsOf = (polity) => [...ringsOf(polity), ...holesOf(polity)];
 const cross = (a, b, c) =>
   (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
 
@@ -38,6 +47,11 @@ function pointInRing([x, y], ring) {
       && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
   }
   return inside;
+}
+
+function pointInPolity(point, polity) {
+  return polity.polygon.some((polygon) => pointInRing(point, polygon[0].slice(0, -1))
+    && !polygon.slice(1).some((hole) => pointInRing(point, hole.slice(0, -1))));
 }
 
 function segmentsCross(a, b, c, d) {
@@ -120,13 +134,26 @@ function clipByTriangle(subject, triangle) {
   return output;
 }
 
-function overlapArea(ringA, ringB) {
+function ringOverlapArea(ringA, ringB) {
   let area = 0;
   for (const triangle of triangulate(ringB)) {
     const clipped = clipByTriangle(ringA, triangle);
     if (clipped.length >= 3) area += Math.abs(signedArea(clipped));
   }
   return area;
+}
+
+function overlapArea(polityA, polityB) {
+  let area = 0;
+  for (const ringA of ringsOf(polityA)) {
+    for (const ringB of ringsOf(polityB)) area += ringOverlapArea(ringA, ringB);
+    for (const holeB of holesOf(polityB)) area -= ringOverlapArea(ringA, holeB);
+  }
+  for (const holeA of holesOf(polityA)) {
+    for (const ringB of ringsOf(polityB)) area -= ringOverlapArea(holeA, ringB);
+    for (const holeB of holesOf(polityB)) area += ringOverlapArea(holeA, holeB);
+  }
+  return Math.max(0, area);
 }
 
 test("polity eras cover the timeline with no gaps", () => {
@@ -141,12 +168,12 @@ test("polity eras cover the timeline with no gaps", () => {
 test("polity polygons are simple rings with the marker inside", () => {
   for (const era of data.eras) {
     for (const polity of era.polities) {
-      const rings = ringsOf(polity);
+      const rings = allRingsOf(polity);
       for (const ring of rings) {
         assert.ok(!selfIntersects(ring),
           `${era.start_year} ${polity.id}: ring must not self-intersect`);
       }
-      assert.ok(rings.some((ring) => pointInRing(polity.marker, ring)),
+      assert.ok(pointInPolity(polity.marker, polity),
         `${era.start_year} ${polity.id}: marker must sit inside its territory`);
     }
   }
@@ -175,7 +202,7 @@ test("no polity fill covers the sea", () => {
     northAegean: [24.5, 40.2],
     ionianSea: [20.0, 38.0],
     adriaticSea: [18.0, 42.0],
-    westBlackSea: [28.5, 43.5],
+    westBlackSea: [29.6, 43.5],
     southCaspian: [50.8, 37.2],
     gulfOfSuez: [32.9, 28.9],
     gulfOfAqaba: [34.95, 28.9],
@@ -185,7 +212,7 @@ test("no polity fill covers the sea", () => {
   for (const era of data.eras) {
     for (const polity of era.polities) {
       for (const [name, point] of Object.entries(seaPoints)) {
-        assert.ok(!ringsOf(polity).some((ring) => pointInRing(point, ring)),
+        assert.ok(!pointInPolity(point, polity),
           `${era.start_year} ${polity.id} must not cover ${name}`);
       }
     }
@@ -204,7 +231,7 @@ test("no long straight border runs", () => {
           const a = ring[i];
           const b = ring[(i + 1) % ring.length];
           const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-          assert.ok(length <= 1.6,
+          assert.ok(length <= 0.8,
             `${era.start_year} ${polity.id}: segment ${a} -> ${b} `
             + `is ${length.toFixed(2)} degrees`);
         }
@@ -220,12 +247,7 @@ test("no two polity fills overlap in any era", () => {
     const polities = era.polities;
     for (let i = 0; i < polities.length; i++) {
       for (let j = i + 1; j < polities.length; j++) {
-        let area = 0;
-        for (const ringA of ringsOf(polities[i])) {
-          for (const ringB of ringsOf(polities[j])) {
-            area += overlapArea(ringA, ringB);
-          }
-        }
+        const area = overlapArea(polities[i], polities[j]);
         assert.ok(area < 1e-4,
           `${era.start_year}: ${polities[i].id} overlaps ${polities[j].id} `
           + `by ${area.toFixed(6)} square degrees`);
@@ -257,10 +279,95 @@ test("anchor cities fall in the right polity", () => {
     assert.ok(era, `era for ${year}`);
     for (const [city, polityId] of Object.entries(expected)) {
       const owners = era.polities
-        .filter((polity) => ringsOf(polity)
-          .some((ring) => pointInRing(points[city], ring)))
+        .filter((polity) => pointInPolity(points[city], polity))
         .map((polity) => polity.id);
       assert.deepEqual(owners, [polityId], `${city} in ${year}`);
+    }
+  }
+});
+
+test("coastal borders coincide with the coastline", () => {
+  // Points just inland of the real coastline. If a schematic border
+  // stopped short of the shore, these would fall in an uncolored
+  // land strip; the coastal extension plus coastline clip must
+  // color them in every era.
+  const coastalLand = {
+    gaza: [34.45, 31.5], jaffa: [34.78, 32.05], haifa: [35.06, 32.82],
+    beirut: [35.6, 33.9], latakia: [35.95, 35.52],
+    antalya: [30.75, 36.9], mersin: [34.65, 36.82],
+    cyprusSouth: [33.05, 34.68], cyprusNorth: [33.35, 35.32],
+    nileDelta: [30.2, 31.2], alexandria: [29.95, 31.22],
+  };
+  for (const era of data.eras) {
+    for (const [name, point] of Object.entries(coastalLand)) {
+      // Cyprus and the south Anatolian coast leave the layer in the
+      // conquest eras; the Levant and Egypt coasts never do.
+      const always = ["gaza", "jaffa", "haifa", "beirut", "latakia",
+        "nileDelta", "alexandria"].includes(name);
+      if (!always && era.start_year >= 614) continue;
+      assert.ok(era.polities.some((polity) => pointInPolity(point, polity)),
+        `${era.start_year}: coastal land at ${name} must be colored`);
+    }
+  }
+});
+
+test("Cyprus keeps its island shape", () => {
+  const era = data.eras.find((candidate) => candidate.start_year <= 0
+    && 0 <= candidate.end_year);
+  const rome = era.polities.find((polity) => polity.id === "rome");
+  const cyprus = ringsOf(rome).find((ring) => pointInRing([33.0, 35.0], ring));
+  assert.ok(cyprus, "a Cyprus ring exists");
+  const xs = cyprus.map((point) => point[0]);
+  const ys = cyprus.map((point) => point[1]);
+  assert.ok(Math.min(...xs) < 32.6 && Math.max(...xs) > 34.2,
+    "Cyprus spans west to east");
+  assert.ok(Math.min(...ys) < 34.75 && Math.max(...ys) > 35.55,
+    "Cyprus spans south to north");
+  assert.ok(Math.abs(signedArea(cyprus)) > 0.5, "Cyprus area is island-sized");
+  assert.ok(cyprus.length >= 25, "Cyprus coast is detailed, not a blob");
+});
+
+test("desert client states are geographic wedges, not ellipses", () => {
+  const wedgeIds = ["nabataea", "ghassanid", "lakhmid", "armenia",
+    "hamdanid", "mirdasid"];
+  for (const era of data.eras) {
+    for (const polity of era.polities) {
+      if (!wedgeIds.includes(polity.id)) continue;
+      const ring = ringsOf(polity)[0];
+      const xs = ring.map((point) => point[0]);
+      const ys = ring.map((point) => point[1]);
+      const bboxArea = (Math.max(...xs) - Math.min(...xs))
+        * (Math.max(...ys) - Math.min(...ys));
+      const ratio = Math.abs(signedArea(ring)) / bboxArea;
+      assert.ok(ring.length >= 15,
+        `${era.start_year} ${polity.id}: detailed border, got ${ring.length} points`);
+      assert.ok(ratio < 0.74,
+        `${era.start_year} ${polity.id}: wedge ratio ${ratio.toFixed(2)} reads as an ellipse`);
+    }
+  }
+});
+
+test("no long collinear border chains", () => {
+  // Four or more nearly collinear vertices spanning over 1.2 degrees
+  // read as a straight frame edge even when each segment is short.
+  for (const era of data.eras) {
+    for (const polity of era.polities) {
+      for (const ring of allRingsOf(polity)) {
+        const n = ring.length;
+        for (let i = 0; i < n; i++) {
+          const a = ring[i];
+          const b = ring[(i + 1) % n];
+          const c = ring[(i + 2) % n];
+          const d = ring[(i + 3) % n];
+          const turn = (p, q, r) => Math.abs(cross(p, q, r))
+            / (Math.hypot(q[0] - p[0], q[1] - p[1])
+              * Math.hypot(r[0] - q[0], r[1] - q[1]) || 1);
+          const span = Math.hypot(d[0] - a[0], d[1] - a[1]);
+          assert.ok(!(turn(a, b, c) < 0.02 && turn(b, c, d) < 0.02
+            && span > 1.2),
+          `${era.start_year} ${polity.id}: collinear chain at ${a}`);
+        }
+      }
     }
   }
 });

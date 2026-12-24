@@ -8,8 +8,8 @@
 //
 // No DOM, no window, no MapLibre: pure functions, testable under Node.
 
-import { groupIdForPeriod } from "./groups.js?v=33";
-import { parseRishonimLayer } from "./rishonim.js?v=33";
+import { groupIdForPeriod } from "./groups.js?v=34";
+import { parseRishonimLayer } from "./rishonim.js?v=34";
 
 function requireFeatures(geojson, label) {
   if (!geojson || !Array.isArray(geojson.features)) {
@@ -167,8 +167,10 @@ export function parseCities(citiesJson, cityImages = {}) {
 // Schematic ruling polities between the Land of Israel and Babylonia,
 // by era. Polygons are deliberately coarse orientation shapes, not
 // surveyed borders; the note travels with the data so the UI can say so.
- // Each polity carries one or more rings (mainland plus islands such
- // as Cyprus), clipped to the coastline so no fill covers the sea.
+// Each polity carries one or more polygons (mainland plus islands
+// such as Cyprus; each polygon is an exterior ring plus any holes
+// for enclaves and gulfs), clipped to the coastline so no fill
+// covers the sea and coastal borders coincide with the coastline.
 export function parsePolities(raw) {
   if (!raw || !Array.isArray(raw.eras)) return { noteHe: "", sourceHe: "", eras: [] };
   return {
@@ -186,7 +188,7 @@ export function parsePolities(raw) {
         summaryHe: polity.summary_he,
         color: polity.color,
         marker: polity.marker,
-        rings: polity.polygon,
+        polygons: (raw.geometries || {})[polity.geometry] || [],
       })),
     })).sort((a, b) => a.startYear - b.startYear),
   };

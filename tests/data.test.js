@@ -320,12 +320,14 @@ test("schematic polities cover the whole timeline without gaps", () => {
     for (const polity of era.polities) {
       assert.match(polity.color, /^#[0-9a-f]{6}$/i);
       assert.equal(polity.marker.length, 2);
-      assert.ok(polity.rings.length >= 1,
-        `${polity.id}: at least one landmass ring`);
-      for (const ring of polity.rings) {
-        assert.ok(ring.length >= 4);
-        assert.deepEqual(ring[0], ring.at(-1),
-          `${polity.id}: polygon ring must close`);
+      assert.ok(polity.polygons.length >= 1,
+        `${polity.id}: at least one landmass polygon`);
+      for (const polygon of polity.polygons) {
+        for (const ring of polygon) {
+          assert.ok(ring.length >= 4);
+          assert.deepEqual(ring[0], ring.at(-1),
+            `${polity.id}: polygon ring must close`);
+        }
       }
       assert.ok(polity.nameHe && polity.capitalHe && polity.yearsHe
         && polity.summaryHe);

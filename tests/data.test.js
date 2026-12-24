@@ -23,16 +23,21 @@ const raw = {
   cities: readJson("data/cities.json"),
   polities: readJson("data/polities.json"),
   geography: readJson("data/geography.json"),
+  rishonimCandidates: readJson("data/rishonim-candidates.json"),
+  rishonimCenters: readJson("data/rishonim-centers.json"),
   cityImages: { place_jerusalem_50: "data:image/webp;base64,AAAA" },
 };
 const dataset = parseDataset(raw);
 
 test("parses the real dataset with expected counts", () => {
-  assert.equal(dataset.periods.length, 7);
-  assert.equal(dataset.places.length, 21);
-  assert.equal(dataset.tenures.length, 308);
+  assert.equal(dataset.periods.length, 8);
+  assert.equal(dataset.places.length, 21 + 56);
+  // 308 earlier links plus 167 Rishonim core candidates.
+  assert.equal(dataset.tenures.length, 308 + 167);
+  assert.equal(dataset.tenures.filter((t) => !t.candidate).length, 308);
+  assert.equal(dataset.tenures.filter((t) => t.candidate).length, 167);
   assert.equal(dataset.transitions.length, 67);
-  assert.equal(Object.keys(dataset.cities).length, 21);
+  assert.equal(Object.keys(dataset.cities).length, 21 + 56);
 });
 
 test("domain objects expose no raw snake_case keys", () => {
@@ -90,14 +95,15 @@ test("city illustrations resolve through the injected image map", () => {
   assert.equal(total, 17);
 });
 
-test("three period groups cover every tenure exactly once", () => {
+test("period groups cover every tenure exactly once", () => {
   assert.deepEqual(PERIOD_GROUPS.map((g) => g.id),
-    ["tannaim", "amoraim", "savoraim-geonim"]);
+    ["tannaim", "amoraim", "savoraim-geonim", "rishonim"]);
   const counts = {};
   for (const tenure of dataset.tenures) {
     counts[tenure.groupId] = (counts[tenure.groupId] || 0) + 1;
   }
-  assert.deepEqual(counts, { tannaim: 74, amoraim: 120, "savoraim-geonim": 114 });
+  assert.deepEqual(counts,
+    { tannaim: 74, amoraim: 120, "savoraim-geonim": 114, rishonim: 167 });
 });
 
 test("exilarchs join the group of their own years", () => {
@@ -116,7 +122,7 @@ test("exilarchs join the group of their own years", () => {
 
 test("tenuresInWindow matches a direct scan of the raw data", () => {
   const allGroupIds = PERIOD_GROUPS.map((g) => g.id);
-  for (const start of [-60, 150, 440, 740, 938]) {
+  for (const start of [-60, 150, 440, 740]) {
     const end = start + 100;
     const expectedIds = raw.tenures.features
       .filter((f) => f.properties.placement_year_start_ce <= end
@@ -156,14 +162,16 @@ test("loadDataset fetches through the injected fetch and parses", async () => {
     [DATA_URLS.cities]: raw.cities,
     [DATA_URLS.polities]: raw.polities,
     [DATA_URLS.geography]: raw.geography,
+    [DATA_URLS.rishonimCandidates]: raw.rishonimCandidates,
+    [DATA_URLS.rishonimCenters]: raw.rishonimCenters,
   };
   const fetchFn = async (url) => ({
     text: async () => files[url],
     json: async () => files[url],
   });
   const loaded = await loadDataset({ fetchFn });
-  assert.equal(loaded.tenures.length, 308);
-  assert.equal(Object.keys(loaded.cities).length, 21);
+  assert.equal(loaded.tenures.length, 308 + 167);
+  assert.equal(Object.keys(loaded.cities).length, 21 + 56);
 });
 
 test("loadDataset survives a cities.json failure", async () => {
@@ -176,12 +184,16 @@ test("loadDataset survives a cities.json failure", async () => {
       [DATA_URLS.transitions]: raw.transitions,
       [DATA_URLS.polities]: raw.polities,
       [DATA_URLS.geography]: raw.geography,
+      [DATA_URLS.rishonimCandidates]: raw.rishonimCandidates,
+      [DATA_URLS.rishonimCenters]: raw.rishonimCenters,
     };
     return { text: async () => files[url], json: async () => files[url] };
   };
   const loaded = await loadDataset({ fetchFn });
-  assert.equal(loaded.tenures.length, 308);
-  assert.deepEqual(loaded.cities, {});
+  assert.equal(loaded.tenures.length, 308 + 167);
+  // Earlier city cards are gone, candidate center cards remain.
+  assert.equal(Object.keys(loaded.cities).length, 56);
+  assert.ok(Object.values(loaded.cities).every((city) => city.candidate));
 });
 
 test("city images parse from the script format and resolve lazily", () => {

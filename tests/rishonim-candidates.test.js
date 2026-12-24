@@ -1,8 +1,9 @@
-// Rishonim preparation scaffold: the candidate list under data/ is
-// unapproved working data (see docs/rishonim-preparation.md). These
-// tests pin its shape and, just as importantly, that it stays out of
-// the live app: no loading code, no presentation code, and no change
-// to the live links or periods.
+// Rishonim candidate layer: the candidate list under data/ is
+// unapproved working data (see docs/rishonim-preparation.md), now
+// integrated into the live map as a clearly marked candidate
+// period. These tests pin its shape, that the earlier 308 links
+// and the graph are unchanged, and that only the data layer
+// references the raw candidate files.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -77,21 +78,23 @@ test("rishonim candidates: region counts match the preparation summary", () => {
   });
 });
 
-test("rishonim preparation does not change the live links or periods", () => {
+test("rishonim layer does not change the earlier links or the graph", () => {
   const graph = JSON.parse(read("data/graph.json"));
-  assert.equal(graph.nodes.length, 308, "live link count must stay 308");
-  assert.equal(graph.periods.length, 7, "live period count must stay 7");
+  assert.equal(graph.nodes.length, 308, "graph link count must stay 308");
+  assert.equal(graph.periods.length, 7, "graph period count must stay 7");
   assert.deepEqual(graph.periods.map((p) => p.id), [
     "period_01", "period_02", "period_03", "period_04",
     "period_05", "period_06", "period_07",
   ]);
   const periodRows = read("data/periods.csv").trim().split(/\r?\n/);
-  assert.equal(periodRows.length, 8, "periods.csv: header plus 7 periods");
+  assert.equal(periodRows.length, 9, "periods.csv: header plus 8 periods");
+  assert.match(periodRows.at(-1), /^period_08,/);
 });
 
-test("rishonim candidates feed only the simulation, never the live pages", () => {
-  // The separate simulation page may load the unapproved candidate
-  // list through the data layer; the live map and graph must not.
+test("only the data layer references the raw candidate files", () => {
+  // The live map consumes normalized candidate tenures through the
+  // data layer; presentation code never touches the raw files, and
+  // the graph does not load the candidate layer yet.
   const allowed = new Set(["src/data/load.js", "src/data/rishonim.js", "src/data/rishonim-load.js"]);
   const codeFiles = [
     ...walk(join(root, "src")),
@@ -103,6 +106,6 @@ test("rishonim candidates feed only the simulation, never the live pages", () =>
     assert.ok(!read(relPath).includes("rishonim-candidates"),
       `${relPath} must not reference the unapproved candidate list`);
   }
-  assert.doesNotMatch(read("src/main.js"), /rishonim/);
+  assert.doesNotMatch(read("src/main.js"), /rishonim-candidates/);
   assert.doesNotMatch(read("src/graph.js"), /rishonim/);
 });

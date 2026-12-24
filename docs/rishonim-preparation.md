@@ -1,13 +1,15 @@
 # Rishonim period preparation
 
-Status: preparation only, 2026-12-24. This document and
-`data/rishonim-candidates.json` are a working scaffold for a future
-Rishonim (medieval) period. Nothing here is loaded by the app: no live
-period, sage, button, or layer was added, and the live dataset is
-unchanged (308 links, 7 periods). The candidate list is unapproved
-working data, not publishable map data. Every row still needs identity,
-years, place, and teacher verification against sources before it can
-become a link.
+Status: integrated as a candidate layer on the branch, 2026-12-24.
+The core candidates (167 sages at 56 centers) are loaded by the live
+map as the Rishonim period group (period_08, timeline to 1492),
+clearly marked in the interface as candidates under source review,
+not an approved edition. The earlier 308 links are unchanged, and
+the graph does not load the candidate layer yet. The candidate list
+is still unapproved working data: every row needs identity, years,
+place, and teacher verification against sources before it can be
+treated as an approved link. The former separate simulation page
+redirects to the integrated map.
 
 The full research reports behind this summary (definition and sources,
 four regional surveys, data model and risks) are kept outside this

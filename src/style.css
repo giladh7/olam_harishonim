@@ -11,6 +11,7 @@ body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
 #panel h1 { margin: 0; font-size: 20px; }
 #panel h2 { margin: 16px 0 6px; font-size: 14px; color: #444; }
 .sub { margin: 4px 0 12px; color: #555; font-size: 13px; }
+.candidate-note { margin: 8px 0 0; padding: 6px 8px; background: #f3e2cf; border-radius: 8px; color: #6b3d1e; font-size: 12px; }
 .year-row { display: flex; align-items: center; gap: 12px; }
 #play {
   width: 40px; height: 40px; border-radius: 50%; border: 0;

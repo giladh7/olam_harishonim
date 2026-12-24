@@ -1,8 +1,8 @@
 // Data layer: loading. Fetches the raw files and hands them to the parsers.
 // The presentation layer asks for a parsed dataset and never sees raw files.
 
-import { parseDataset, parseGraph, parseCityImageScript } from "./parse.js?v=30";
-import { parseRishonimSimulation } from "./rishonim.js?v=30";
+import { parseDataset, parseGraph, parseCityImageScript } from "./parse.js?v=31";
+import { parseRishonimSimulation } from "./rishonim.js?v=31";
 
 export const DATA_URLS = {
   periods: "data/periods.csv",
@@ -12,12 +12,15 @@ export const DATA_URLS = {
   cities: "data/cities.json",
   polities: "data/polities.json",
   geography: "data/geography.json",
+  rishonimCandidates: "data/rishonim-candidates.json",
+  rishonimCenters: "data/rishonim-centers.json",
   graph: "data/graph.json",
   cityImage: (stem) => `data/city-images/${stem}.js`,
 };
 
 export async function loadDataset({ urls = DATA_URLS, fetchFn = fetch, cityImages = {} } = {}) {
-  const [periodsCsv, places, tenures, transitions, cities, polities, geography] = await Promise.all([
+  const [periodsCsv, places, tenures, transitions, cities, polities, geography,
+    rishonimCandidates, rishonimCenters] = await Promise.all([
     fetchFn(urls.periods).then((res) => res.text()),
     fetchFn(urls.places).then((res) => res.json()),
     fetchFn(urls.tenures).then((res) => res.json()),
@@ -37,8 +40,19 @@ export async function loadDataset({ urls = DATA_URLS, fetchFn = fetch, cityImage
       console.warn("geography.json failed to load", error);
       return { rivers: [] };
     }),
+    // The Rishonim candidate layer is an enhancement too: if it
+    // fails, the earlier map still loads exactly as before.
+    fetchFn(urls.rishonimCandidates).then((res) => res.json()).catch((error) => {
+      console.warn("rishonim candidates failed to load", error);
+      return null;
+    }),
+    fetchFn(urls.rishonimCenters).then((res) => res.json()).catch((error) => {
+      console.warn("rishonim centers failed to load", error);
+      return null;
+    }),
   ]);
-  return parseDataset({ periodsCsv, places, tenures, transitions, cities, polities, geography, cityImages });
+  return parseDataset({ periodsCsv, places, tenures, transitions, cities,
+    polities, geography, rishonimCandidates, rishonimCenters, cityImages });
 }
 
 // Lazy: one illustration file, fetched only when its city card opens.
@@ -51,8 +65,9 @@ export async function loadGraph({ url = DATA_URLS.graph, fetchFn = fetch } = {})
   return parseGraph(await fetchFn(url).then((res) => res.json()));
 }
 
-// Simulation page only: unapproved Rishonim candidates plus centers.
-// The live map and graph never call this.
+// Legacy simulation loader, kept for its timeout tests. The live
+// map loads the candidate layer through loadDataset above; the
+// simulation page itself now redirects to the integrated map.
 export async function loadRishonimSimulation({ fetchFn = fetch } = {}) {
   const [candidates, centers] = await Promise.all([
     fetchFn("data/rishonim-candidates.json").then((res) => res.json()),

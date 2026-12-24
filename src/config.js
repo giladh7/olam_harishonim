@@ -42,12 +42,13 @@ export const CONFIG = {
     tannaim: "#a06a1f",
     amoraim: "#2f5d7a",
     "savoraim-geonim": "#8a4a63",
+    rishonim: "#8a4a2b",
   },
   fallbackGroupColor: "#666666",
 
   // --- Timeline ---
   yearMin: -60,
-  yearMax: 1038,
+  yearMax: 1492, // through the Rishonim candidate layer
   // The slider drags a window of this many years, not a single year.
   // The slider value is the window start.
   windowSizeYears: 100,
@@ -155,8 +156,10 @@ export const CONFIG = {
     yearMax: 1040,
   },
 
-  // --- Rishonim simulation page defaults ---
-  // Separate simulation page only; the live map never reads these.
+  // --- Rishonim candidate layer ---
+  // Core candidates under source review, integrated into the live
+  // map as the Rishonim period group. The old simulation page now
+  // redirects to the integrated map; these bounds document the layer.
   simulation: {
     yearMin: 1038,
     yearMax: 1492,
@@ -178,7 +181,7 @@ export const CONFIG = {
     showTransitionArcs: false, // arcs between successive centers
     showPolities: true, // schematic ruling territories for the window start year
     // Period groups shown on the map (ids from src/data/groups.js).
-    periodGroups: ["tannaim", "amoraim", "savoraim-geonim"],
+    periodGroups: ["tannaim", "amoraim", "savoraim-geonim", "rishonim"],
     activeListOpen: false, // active-sages list starts collapsed
   },
 };

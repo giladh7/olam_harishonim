@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>מפת הדורות — אגרת רב שרירא גאון</title>
   <link href="vendor/maplibre-gl.css" rel="stylesheet" />
-  <link href="src/style.css?v=30" rel="stylesheet" />
+  <link href="src/style.css?v=31" rel="stylesheet" />
 </head>
 <body>
   <div id="map"></div>
@@ -27,13 +27,14 @@
       </div>
     </div>
     <input id="year" type="range" min="-60" max="938" step="1" value="150" aria-label="חלון שנים" />
-    <div class="ticks"><span>60 לפנה״ס</span><span>500</span><span>1038</span></div>
+    <div class="ticks"><span>60 לפנה״ס</span><span>500</span><span>1038</span><span>1492</span></div>
 
     <button id="active-toggle" type="button" aria-expanded="false" aria-controls="active-list">
       <span id="active-toggle-label">פעילים בחלון הנבחר</span>
       <span class="chevron" aria-hidden="true">▾</span>
     </button>
     <ul id="active-list" hidden></ul>
+    <p id="rishonim-note" class="candidate-note" hidden></p>
 
     <section id="city-card" hidden></section>
 
@@ -53,7 +54,7 @@
   </div>
 
   <script src="vendor/maplibre-gl.js"></script>
-  <script type="module" src="src/main.js?v=30"></script>
+  <script type="module" src="src/main.js?v=31"></script>
   <script data-goatcounter="https://olam-harishonim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

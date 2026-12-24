@@ -1,6 +1,6 @@
-// Rishonim simulation page: separate from the live map and graph,
-// clearly labeled as an unapproved simulation, fed only by the
-// candidate list and the simulation center list.
+// Rishonim candidate layer: core candidates integrated into the
+// live map as a marked candidate period; the old simulation page
+// redirects to the integrated map.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -49,37 +49,65 @@ test("simulation sample years each show centers across the world", () => {
   }
 });
 
-test("simulation page is labeled and separate from the live pages", () => {
+test("simulation page redirects to the integrated map", () => {
   const page = read("rishonim-simulation.html");
-  assert.match(page, /rishonim-simulation\.js/);
+  assert.match(page, /url=index\.html\?year=1150/);
   assert.doesNotMatch(read("index.html"), /rishonim-simulation/);
   assert.doesNotMatch(read("graph.html"), /rishonim-simulation/);
-  assert.doesNotMatch(read("src/main.js"), /rishonim/);
   assert.doesNotMatch(read("src/graph.js"), /rishonim/);
   const strings = read("src/ui/strings.js");
-  assert.match(strings, /SIM_STRINGS/);
+  assert.match(strings, /rishonimCandidateNote/);
 });
 
-test("simulation page never renders blank when modules are stale", () => {
-  const page = read("rishonim-simulation.html");
-  // Static fallback text is visible even if no script runs.
-  assert.match(page, /Simulation for review only/);
-  assert.match(page, /Loading simulation/);
-  assert.match(page, /id="fallback-list"/);
-  const script = read("src/rishonim-simulation.js");
-  // No static named imports from shared modules that a preview host
-  // may serve stale without the simulation exports.
-  assert.doesNotMatch(script, /^import .*from "\.\/config\.js/m);
-  assert.doesNotMatch(script, /^import .*from "\.\/ui\/strings\.js/m);
-  assert.doesNotMatch(script, /^import .*from "\.\/data\/load\.js/m);
-  // Shared config is optional, and a missing map falls back to a list.
-  assert.match(script, /import\("\.\/config\.js/);
-  assert.match(script, /renderFallbackList/);
-  assert.match(script, /map unavailable, showing list fallback/);
-  // Hebrew UI strings ship as data values in their own new file.
-  const strings = JSON.parse(read("data/rishonim-simulation-strings.json"));
-  for (const key of ["banner", "heading", "loading", "loadError", "fallbackList", "mapLoading", "mapTimeout", "mapFallbackStyle"]) {
-    assert.ok(strings[key], key);
+test("integrated layer: candidate tenures on world centers", async () => {
+  const { parseRishonimLayer } = await import("../src/data/rishonim.js");
+  const layer = parseRishonimLayer(candidates, centers, "label");
+  assert.equal(layer.tenures.length, 167);
+  assert.equal(layer.places.length, 56);
+  assert.equal(Object.keys(layer.cities).length, 56);
+  const placeIds = new Set(layer.places.map((place) => place.id));
+  const slugs = new Set();
+  for (const tenure of layer.tenures) {
+    assert.equal(tenure.periodId, "period_08");
+    assert.equal(tenure.groupId, "rishonim");
+    assert.equal(tenure.candidate, true);
+    assert.ok(placeIds.has(tenure.placeId), tenure.id);
+    assert.ok(tenure.placementStartYear <= tenure.placementEndYear);
+    assert.ok(!slugs.has(tenure.slug), `duplicate slug ${tenure.slug}`);
+    slugs.add(tenure.slug);
+    // Display years are sourced only: never the activity estimate.
+    if (tenure.startYear != null && tenure.endYear != null) {
+      assert.ok(tenure.startYear <= tenure.endYear, tenure.id);
+    }
+  }
+  const lons = layer.places.map((place) => place.coordinates[0]);
+  assert.ok(Math.min(...lons) < -5, "western centers present");
+  assert.ok(Math.max(...lons) > 40, "eastern centers present");
+});
+
+test("integrated layer: sample years and windows", async () => {
+  const { parseRishonimLayer } = await import("../src/data/rishonim.js");
+  const { tenuresInWindow } = await import("../src/data/queries.js");
+  const layer = parseRishonimLayer(candidates, centers, "label");
+  // At the sample year itself, and in the map's 100-year window
+  // starting at that year: [centers, sages, windowCenters, windowSages].
+  const expected = {
+    1050: [12, 21, 28, 60],
+    1150: [18, 28, 34, 83],
+    1250: [17, 29, 29, 54],
+    1350: [8, 9, 24, 33],
+    1450: [13, 16, 14, 19],
+  };
+  for (const [year, [centersAtYear, sagesAtYear, windowCenters,
+      windowSages]] of Object.entries(expected)) {
+    const snapshot = simulationAtYear(dataset, Number(year));
+    assert.equal(snapshot.byCenter.size, centersAtYear, `${year} centers`);
+    assert.equal(snapshot.active.length, sagesAtYear, `${year} sages`);
+    const inWindow = tenuresInWindow(layer.tenures,
+      Number(year), Number(year) + 100, ["rishonim"]);
+    assert.equal(new Set(inWindow.map((t) => t.placeId)).size,
+      windowCenters, `${year} window centers`);
+    assert.equal(inWindow.length, windowSages, `${year} window sages`);
   }
 });
 
@@ -91,24 +119,4 @@ test("simulation data loading times out instead of hanging forever", async () =>
     loadRishonimSimulationPage({ fetchFn: hanging, timeoutMs: 20 }), /timeout/);
   const ok = async () => ({ ok: true, json: async () => ({ a: 1 }) });
   assert.deepEqual(await fetchJsonWithTimeout(ok, "data/x.json", 1000), { a: 1 });
-});
-
-test("simulation renders before external steps and falls back with status", () => {
-  const script = read("src/rishonim-simulation.js");
-  const init = script.slice(script.indexOf("async function init()"));
-  // First render happens before the shared-config import, so a slow
-  // preview host cannot leave the page on its loading text.
-  assert.ok(init.indexOf("render();") < init.indexOf('import("./config.js'),
-    "render before config import");
-  // Every external step has a deadline.
-  for (const marker of ["CONFIG_TIMEOUT_MS", "RTL_TIMEOUT_MS",
-      "MAP_LOAD_TIMEOUT_MS", "withTimeout("]) {
-    assert.match(script, new RegExp(marker.replace(/[()]/g, "\\$&")), marker);
-  }
-  // The list is hidden only once a map really loaded, and a hung
-  // basemap falls back to a plain inline style with markers.
-  assert.match(script, /if \(mapReady\)/);
-  assert.match(script, /plainStyle\(\)/);
-  assert.match(script, /"timeout" : "error"/);
-  assert.match(read("rishonim-simulation.html"), /id="map-status"/);
 });

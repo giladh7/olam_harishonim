@@ -8,7 +8,8 @@
 //
 // No DOM, no window, no MapLibre: pure functions, testable under Node.
 
-import { groupIdForPeriod } from "./groups.js?v=30";
+import { groupIdForPeriod } from "./groups.js?v=31";
+import { parseRishonimLayer } from "./rishonim.js?v=31";
 
 function requireFeatures(geojson, label) {
   if (!geojson || !Array.isArray(geojson.features)) {
@@ -210,12 +211,27 @@ export function parseGeography(raw) {
 
 export function parseDataset(raw) {
   const periods = parsePeriodsCsv(raw.periodsCsv);
+  const places = parsePlaces(raw.places);
+  const tenures = parseTenures(raw.tenures, periods);
+  const cities = parseCities(raw.cities, raw.cityImages);
+  // Rishonim core candidates, integrated as period_08 tenures on
+  // their centers across the world. Optional raw input: without it
+  // the earlier dataset parses exactly as before.
+  if (Array.isArray(raw.rishonimCandidates)
+      && Array.isArray(raw.rishonimCenters)) {
+    const period = periods.find((candidate) => candidate.id === "period_08");
+    const layer = parseRishonimLayer(
+      raw.rishonimCandidates, raw.rishonimCenters, period?.nameHe || "");
+    places.push(...layer.places);
+    tenures.push(...layer.tenures);
+    Object.assign(cities, layer.cities);
+  }
   return {
     periods,
-    places: parsePlaces(raw.places),
-    tenures: parseTenures(raw.tenures, periods),
+    places,
+    tenures,
     transitions: parseTransitions(raw.transitions, periods),
-    cities: parseCities(raw.cities, raw.cityImages),
+    cities,
     polities: parsePolities(raw.polities),
     geography: parseGeography(raw.geography),
   };

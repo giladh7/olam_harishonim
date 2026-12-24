@@ -1,8 +1,8 @@
-// Data layer: Rishonim simulation dataset. Parses the unapproved
-// candidate list and the simulation center list into normalized
-// domain objects. This feeds only the separate simulation page; the
-// live map and graph never load it (see
-// tests/rishonim-candidates.test.js).
+// Data layer: Rishonim candidate dataset. Parses the candidate list
+// (under source review, not an approved edition) and the center list
+// into normalized domain objects. The core candidates are integrated
+// into the live map as the Rishonim period group, clearly marked as
+// candidates; the graph does not load them yet.
 
 const CORE_FITS = new Set([
   "core", "core-shared", "core-early", "pre-bridge/core-early",
@@ -79,13 +79,26 @@ export function parseRishonimSimulation(candidates, centers) {
     if (!centerId) continue;
     sages.push({
       id: `sim-${index}`,
+      index,
       name: row.name_he,
+      nameLatin: row.name_latin,
       centerId,
       start: years.start,
       end: years.end,
+      birthYear: firstYear(row.birth_year),
+      deathYear: firstYear(row.death_year),
+      floruit: row.floruit,
       teachers: splitNames(row.teachers),
+      students: splitNames(row.students),
       works: row.works,
       source: row.source,
+      sourceUrl: row.source_url,
+      confidenceIdentity: row.confidence_identity,
+      confidenceYears: row.confidence_years,
+      confidencePlace: row.confidence_place,
+      notes: row.notes,
+      region: row.region,
+      beitMidrash: row.beit_midrash,
     });
   }
 
@@ -116,4 +129,115 @@ export function simulationAtYear(dataset, year) {
   const activeIds = new Set(active.map((sage) => sage.id));
   const links = dataset.links.filter((link) => activeIds.has(link.toId));
   return { active, byCenter, links };
+}
+
+function slugifyLatin(text) {
+  const slug = String(text ?? "")
+    .replace(/\([^)]*\)/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || "sage";
+}
+
+// Integrated map layer: core candidates as ordinary tenures on
+// ordinary places, so search, clusters, city clicks, the active
+// list, and deep links work exactly as for the earlier periods.
+// Display years are the sourced birth/death years only (null when
+// the source gives none); the estimated activity span is used only
+// for window placement, never presented as sourced years. Every
+// tenure is flagged candidate so the UI can mark the layer as
+// under source review.
+export function parseRishonimLayer(candidates, centers, periodLabelHe) {
+  const dataset = parseRishonimSimulation(candidates, centers);
+  const usedCenterIds = new Set(dataset.sages.map((sage) => sage.centerId));
+  const centerById = new Map(dataset.centers.map((c) => [c.id, c]));
+  const placeIdOf = (centerId) => `place_rishonim-${centerId}`;
+
+  const places = dataset.centers
+    .filter((center) => usedCenterIds.has(center.id))
+    .map((center) => ({
+      id: placeIdOf(center.id),
+      nameHe: center.name,
+      nameEn: center.id,
+      regionHe: "",
+      modernName: "",
+      identificationNote: "",
+      locationConfidence: "",
+      tenureCount: dataset.sages.filter((s) => s.centerId === center.id).length,
+      coordinates: [center.lon, center.lat],
+      candidate: true,
+    }));
+
+  const usedSlugs = new Set();
+  const tenures = dataset.sages.map((sage) => {
+    const center = centerById.get(sage.centerId);
+    let slug = slugifyLatin(sage.nameLatin);
+    if (usedSlugs.has(slug)) slug = `${slug}-${sage.index}`;
+    usedSlugs.add(slug);
+    return {
+      id: `rishonim-tenure-${sage.index}`,
+      personId: `rishonim-${sage.index}`,
+      slug,
+      nameHe: sage.name,
+      nameEn: sage.nameLatin,
+      periodId: "period_08",
+      groupId: "rishonim",
+      periodLabelHe,
+      generationOrder: 10000 + sage.start,
+      roleHe: sage.beitMidrash || "",
+      placeId: placeIdOf(sage.centerId),
+      placeLabelHe: center.name,
+      placeLabelEn: center.id,
+      regionHe: sage.region || "",
+      startYear: sage.birthYear,
+      endYear: sage.deathYear,
+      midYear: Math.round((sage.start + sage.end) / 2),
+      placementStartYear: sage.start,
+      placementEndYear: sage.end,
+      dateConfidence: sage.confidenceYears,
+      locationConfidence: sage.confidencePlace,
+      yearsSource: sage.source,
+      teacherOrPredecessorName: sage.teachers.join("; "),
+      successorName: sage.students.join("; "),
+      notes: sage.notes || "",
+      yeshivaHe: sage.beitMidrash || "",
+      yeshivaConfidence: sage.confidencePlace,
+      generationBand: "",
+      sourceParagraph: -1,
+      sourceParagraphHe: "",
+      coordinates: [center.lon, center.lat],
+      candidate: true,
+      works: sage.works || "",
+      source: sage.source,
+      sourceUrl: sage.sourceUrl,
+    };
+  });
+
+  // Minimal city cards for the centers, so double click and search
+  // behave as for earlier cities. Sources are the candidate rows'
+  // own source URLs at that center; no summary is invented.
+  const cities = {};
+  for (const place of places) {
+    const centerId = place.id.replace("place_rishonim-", "");
+    const sources = [...new Set(dataset.sages
+      .filter((sage) => sage.centerId === centerId)
+      .map((sage) => sage.sourceUrl).filter(Boolean))].slice(0, 5);
+    cities[place.id] = {
+      placeId: place.id,
+      nameHe: place.nameHe,
+      periodLabelHe,
+      jewishPresenceHe: "",
+      torahCenterYearsHe: "",
+      summaryHe: "",
+      keyFactsHe: [],
+      confidence: "",
+      uncertaintyNoteHe: "",
+      illustrations: [],
+      sources,
+      candidate: true,
+    };
+  }
+
+  return { places, tenures, cities, links: dataset.links };
 }

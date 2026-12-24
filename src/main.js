@@ -5,18 +5,18 @@
 // references raw schema fields. Hebrew text comes from src/ui/strings.js
 // and from data values on the domain objects.
 
-import { CONFIG } from "./config.js?v=30";
-import { loadDataset, loadCityImage } from "./data/load.js?v=30";
-import { illustrationStems } from "./data/parse.js?v=30";
-import { PERIOD_GROUPS } from "./data/groups.js?v=30";
-import { tenuresInWindow, indexById, searchDataset, citySages, citySagesInWindow, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=30";
-import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, citySagesInWindowLabel } from "./ui/strings.js?v=30";
-import { escapeHtml } from "./ui/html.js?v=30";
-import { activeListHtml } from "./ui/active-list.js?v=30";
-import { cityCardHtml } from "./ui/city-card.js?v=30";
-import { chooseMapHit } from "./ui/hit-test.js?v=30";
-import { aggregateActivePlaces } from "./ui/place-clusters.js?v=30";
-import { createCityClickTracker } from "./ui/city-click.js?v=30";
+import { CONFIG } from "./config.js?v=31";
+import { loadDataset, loadCityImage } from "./data/load.js?v=31";
+import { illustrationStems } from "./data/parse.js?v=31";
+import { PERIOD_GROUPS } from "./data/groups.js?v=31";
+import { tenuresInWindow, indexById, searchDataset, citySages, citySagesInWindow, resolveSage, resolvePlaceId, politiesForYear } from "./data/queries.js?v=31";
+import { STRINGS, formatYearRange, activeCountLabel, iggeretSourceLabel, polityLegendLabel, citySagesInWindowLabel } from "./ui/strings.js?v=31";
+import { escapeHtml } from "./ui/html.js?v=31";
+import { activeListHtml } from "./ui/active-list.js?v=31";
+import { cityCardHtml } from "./ui/city-card.js?v=31";
+import { chooseMapHit } from "./ui/hit-test.js?v=31";
+import { aggregateActivePlaces } from "./ui/place-clusters.js?v=31";
+import { createCityClickTracker } from "./ui/city-click.js?v=31";
 
 const state = {
   windowStart: CONFIG.defaultWindowStart,
@@ -268,6 +268,15 @@ async function init() {
     document.getElementById("active-label").textContent = activeCountLabel(active.length);
     document.getElementById("active-toggle-label").textContent = activeCountLabel(active.length);
     document.getElementById("active-list").innerHTML = activeListHtml(active, groupColor);
+    // The Rishonim layer is candidate data under source review;
+    // say so whenever the selected window reaches it.
+    const note = document.getElementById("rishonim-note");
+    if (note) {
+      const show = state.groupIds.has("rishonim") && windowEnd() > 1038
+        && active.some((tenure) => tenure.candidate);
+      note.hidden = !show;
+      note.textContent = STRINGS.rishonimCandidateNote;
+    }
     document.querySelectorAll("#active-list li").forEach((li) => {
       li.addEventListener("click", () => selectSage(li.dataset.sage, true));
     });
@@ -317,14 +326,18 @@ async function init() {
 
   function sagePopup(tenure) {
     if (state.popup) state.popup.remove();
-    const source = tenure.sourceParagraph >= 0 && tenure.sourceParagraphHe
-      ? iggeretSourceLabel(tenure.sourceParagraphHe)
-      : STRINGS.notFromIggeret;
+    const source = tenure.candidate
+      ? `${STRINGS.rishonimCandidateNote} · ${STRINGS.rishonimSourceLabel}: ${tenure.source || ""}`
+      : tenure.sourceParagraph >= 0 && tenure.sourceParagraphHe
+        ? iggeretSourceLabel(tenure.sourceParagraphHe)
+        : STRINGS.notFromIggeret;
+    const works = tenure.candidate && tenure.works
+      ? `<br><small>${escapeHtml(STRINGS.rishonimWorksLabel)}: ${escapeHtml(tenure.works)}</small>` : "";
     state.popup = new maplibregl.Popup({ offset: 10 })
       .setLngLat(tenure.coordinates)
       .setHTML(`<div dir="rtl"><b>${escapeHtml(tenure.nameHe)}</b><br>
         ${escapeHtml(tenure.periodLabelHe)} · ${escapeHtml(tenure.roleHe)}<br>${escapeHtml(tenure.placeLabelHe)}, ${escapeHtml(formatYearRange(tenure.startYear, tenure.endYear))}<br>
-        <small>${escapeHtml(tenure.notes || "")}</small><br>
+        <small>${escapeHtml(tenure.notes || "")}</small>${works}<br>
         <small>${escapeHtml(source)}</small></div>`)
       .addTo(map);
     state.popup.on("close", () => {
@@ -423,6 +436,13 @@ async function init() {
     }
     renderActiveList();
     buildSearch();
+    // A deep link into the Rishonim centuries opens on the whole
+    // Mediterranean world, Spain to Babylonia, not only the
+    // Land of Israel to Babylonia opening view.
+    if (state.windowStart > 1038 && !urlParams.get("sage")) {
+      map.flyTo({ center: CONFIG.simulation.center,
+        zoom: CONFIG.simulation.zoom });
+    }
     const sageParam = urlParams.get("sage");
     const placeParam = urlParams.get("place");
     if (sageParam && selectSage(sageParam, true)) { /* sage opened */ }

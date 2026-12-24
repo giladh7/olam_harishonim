@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rishonim simulation</title>
   <link href="vendor/maplibre-gl.css" rel="stylesheet" />
-  <link href="src/rishonim-simulation.css?v=29" rel="stylesheet" />
+  <link href="src/rishonim-simulation.css?v=30" rel="stylesheet" />
 </head>
 <body>
   <div id="map"></div>
@@ -20,6 +20,7 @@
     <input id="year" type="range" step="1" />
     <div id="sample-years"></div>
     <p id="counts">Loading simulation...</p>
+    <p class="sub" id="map-status" hidden></p>
     <section id="center-card" hidden></section>
     <section id="fallback-list" hidden></section>
     <section id="legend"></section>
@@ -27,6 +28,6 @@
     <noscript><p class="sub">This simulation needs JavaScript.</p></noscript>
   </aside>
   <script src="vendor/maplibre-gl.js"></script>
-  <script type="module" src="src/rishonim-simulation.js?v=29"></script>
+  <script type="module" src="src/rishonim-simulation.js?v=30"></script>
 </body>
 </html>

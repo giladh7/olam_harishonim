@@ -10,6 +10,9 @@ import { fileURLToPath } from "node:url";
 import {
   parseRishonimSimulation, simulationAtYear,
 } from "../src/data/rishonim.js";
+import {
+  fetchJsonWithTimeout, loadRishonimSimulationPage,
+} from "../src/data/rishonim-load.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (relPath) => readFileSync(join(root, relPath), "utf8");
@@ -70,12 +73,42 @@ test("simulation page never renders blank when modules are stale", () => {
   assert.doesNotMatch(script, /^import .*from "\.\/ui\/strings\.js/m);
   assert.doesNotMatch(script, /^import .*from "\.\/data\/load\.js/m);
   // Shared config is optional, and a missing map falls back to a list.
-  assert.match(script, /await import\("\.\/config\.js/);
+  assert.match(script, /import\("\.\/config\.js/);
   assert.match(script, /renderFallbackList/);
   assert.match(script, /map unavailable, showing list fallback/);
   // Hebrew UI strings ship as data values in their own new file.
   const strings = JSON.parse(read("data/rishonim-simulation-strings.json"));
-  for (const key of ["banner", "heading", "loading", "loadError", "fallbackList"]) {
+  for (const key of ["banner", "heading", "loading", "loadError", "fallbackList", "mapLoading", "mapTimeout", "mapFallbackStyle"]) {
     assert.ok(strings[key], key);
   }
+});
+
+test("simulation data loading times out instead of hanging forever", async () => {
+  const hanging = () => new Promise(() => {});
+  await assert.rejects(
+    fetchJsonWithTimeout(hanging, "data/x.json", 20), /timeout/);
+  await assert.rejects(
+    loadRishonimSimulationPage({ fetchFn: hanging, timeoutMs: 20 }), /timeout/);
+  const ok = async () => ({ ok: true, json: async () => ({ a: 1 }) });
+  assert.deepEqual(await fetchJsonWithTimeout(ok, "data/x.json", 1000), { a: 1 });
+});
+
+test("simulation renders before external steps and falls back with status", () => {
+  const script = read("src/rishonim-simulation.js");
+  const init = script.slice(script.indexOf("async function init()"));
+  // First render happens before the shared-config import, so a slow
+  // preview host cannot leave the page on its loading text.
+  assert.ok(init.indexOf("render();") < init.indexOf('import("./config.js'),
+    "render before config import");
+  // Every external step has a deadline.
+  for (const marker of ["CONFIG_TIMEOUT_MS", "RTL_TIMEOUT_MS",
+      "MAP_LOAD_TIMEOUT_MS", "withTimeout("]) {
+    assert.match(script, new RegExp(marker.replace(/[()]/g, "\\$&")), marker);
+  }
+  // The list is hidden only once a map really loaded, and a hung
+  // basemap falls back to a plain inline style with markers.
+  assert.match(script, /if \(mapReady\)/);
+  assert.match(script, /plainStyle\(\)/);
+  assert.match(script, /"timeout" : "error"/);
+  assert.match(read("rishonim-simulation.html"), /id="map-status"/);
 });

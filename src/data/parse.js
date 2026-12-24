@@ -8,7 +8,7 @@
 //
 // No DOM, no window, no MapLibre: pure functions, testable under Node.
 
-import { groupIdForPeriod } from "./groups.js?v=29";
+import { groupIdForPeriod } from "./groups.js?v=30";
 
 function requireFeatures(geojson, label) {
   if (!geojson || !Array.isArray(geojson.features)) {
